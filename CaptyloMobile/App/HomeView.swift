@@ -65,9 +65,18 @@ struct HomeView: View {
         case .missing:
             Text("Mowę rozpoznaje model na tym iPhonie, bez internetu i bez konta. Trzeba go raz pobrać (około 630 MB, najlepiej przez Wi-Fi).")
             Button("Pobierz model mowy") { model.load() }
-        case .downloading(let fraction):
-            ProgressView(value: fraction) {
-                Text("Pobieram model mowy… \(Int(fraction * 100))%")
+        case .downloading(let megabytes):
+            ProgressView(value: Double(min(megabytes, SpeechModel.downloadSize)), total: Double(SpeechModel.downloadSize)) {
+                if megabytes == 0 {
+                    Text("Łączę się z serwerem…")
+                } else {
+                    Text("Pobrano \(megabytes) z \(SpeechModel.downloadSize) MB")
+                }
+            }
+            if model.isStalled {
+                Text("Od 20 sekund nic się nie pobiera. Wyłącz VPN lub blokadę reklam, zmień sieć (Wi-Fi albo dane komórkowe) i spróbuj ponownie.")
+                    .foregroundStyle(.red)
+                Button("Spróbuj ponownie") { model.restart() }
             }
             Text("Nie zamykaj aplikacji. Przerwane pobieranie można dokończyć później.")
                 .font(.footnote)
@@ -83,6 +92,11 @@ struct HomeView: View {
         case .failed:
             Text("Nie udało się pobrać lub uruchomić modelu mowy. Sprawdź internet i wolne miejsce.")
                 .foregroundStyle(.red)
+            if let reason = model.failureReason {
+                Text(reason)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
             Button("Spróbuj ponownie") { model.load() }
         }
     }

@@ -254,6 +254,17 @@
         }
       }
     },
+    "Od 20 sekund nic się nie pobiera. Wyłącz VPN lub blokadę reklam, zmień sieć (Wi-Fi albo dane komórkowe) i spróbuj ponownie.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing has arrived for 20 seconds. Turn off your VPN or ad blocker, switch the network (Wi-Fi or mobile data) and try again."
+          }
+        }
+      }
+    },
     "Otwórz Ustawienia": {
       "extractionState": "manual",
       "localizations": {
@@ -276,17 +287,6 @@
         }
       }
     },
-    "Pobieram model mowy… %lld%%": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Downloading the speech model… %lld%%"
-          }
-        }
-      }
-    },
     "Pobierz model mowy": {
       "extractionState": "manual",
       "localizations": {
@@ -294,6 +294,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Download the speech model"
+          }
+        }
+      }
+    },
+    "Pobrano %lld z %lld MB": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld of %2$lld MB downloaded"
           }
         }
       }
@@ -470,6 +481,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "space"
+          }
+        }
+      }
+    },
+    "Łączę się z serwerem…": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connecting to the server…"
           }
         }
       }
