@@ -281,6 +281,8 @@ schemes:
         CaptyloMobileTests: [test]
     run:
       config: Debug
+      # Run the app, not the keyboard: without this Xcode may pick the extension and ask for a host app.
+      executable: CaptyloMobile
     test:
       config: Debug
       targets:
