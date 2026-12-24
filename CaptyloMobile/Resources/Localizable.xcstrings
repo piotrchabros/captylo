@@ -1,0 +1,941 @@
+{
+  "sourceLanguage": "pl",
+  "strings": {
+    "1. Ustawienia > Ogólne > Klawiatura > Klawiatury > Dodaj nową klawiaturę > Captylo.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1. Settings > General > Keyboard > Keyboards > Add New Keyboard > Captylo."
+          }
+        }
+      }
+    },
+    "2. Stuknij Captylo na liście i włącz „Pozwól na pełny dostęp”. Bez niego klawiatura nie połączy się z aplikacją.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2. Tap Captylo in the list and turn on “Allow Full Access”. Without it the keyboard cannot reach the app."
+          }
+        }
+      }
+    },
+    "3. Podczas pisania przełącz klawiaturę ikoną globu i stuknij mikrofon.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3. While typing, switch keyboards with the globe key and tap the microphone."
+          }
+        }
+      }
+    },
+    "Adres e-mail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E-mail address"
+          }
+        }
+      }
+    },
+    "Angielski": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "English"
+          }
+        }
+      }
+    },
+    "Anuluj": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        }
+      }
+    },
+    "Auto": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auto"
+          }
+        }
+      }
+    },
+    "Automatycznie (polski i angielski)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatic (Polish and English)"
+          }
+        }
+      }
+    },
+    "Brak dostępu do chmury. Dodaj klucz albo włącz Pro w Ustawieniach.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No cloud access. Add a key or turn on Pro in Settings."
+          }
+        }
+      }
+    },
+    "Brak połączenia z internetem.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No internet connection."
+          }
+        }
+      }
+    },
+    "Błąd serwera (%lld).": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server error (%lld)."
+          }
+        }
+      }
+    },
+    "Błąd sieci: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Network error: %@"
+          }
+        }
+      }
+    },
+    "Captylo nie ma dostępu do mikrofonu. Włącz go w Ustawieniach.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Captylo has no access to the microphone. Turn it on in Settings."
+          }
+        }
+      }
+    },
+    "Chmura": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cloud"
+          }
+        }
+      }
+    },
+    "Chmura nie jest dostępna bez klucza albo Pro, użyto modelu lokalnego.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The cloud needs a key or Pro, so the local model was used."
+          }
+        }
+      }
+    },
+    "Chmura nie odpowiedziała, użyto modelu lokalnego.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The cloud did not respond, the local model was used."
+          }
+        }
+      }
+    },
+    "Coś poszło nie tak.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Something went wrong."
+          }
+        }
+      }
+    },
+    "Dopóki sesja trwa, Captylo trzyma mikrofon w tle (pomarańczowa kropka), ale wysyła dźwięk tylko wtedy, gdy stukniesz mikrofon na klawiaturze. Sesja kończy się sama po 10 minutach bez dyktowania.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "While the session lasts, Captylo keeps the microphone open in the background (the orange dot), but sends audio only when you tap the microphone on the keyboard. The session ends by itself after 10 minutes without dictation."
+          }
+        }
+      }
+    },
+    "Dyktowanie jest włączone": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dictation is on"
+          }
+        }
+      }
+    },
+    "Dyktuj": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dictate"
+          }
+        }
+      }
+    },
+    "Gotowa, czeka na klawiaturę": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ready, waiting for the keyboard"
+          }
+        }
+      }
+    },
+    "Jak w systemie (%@)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Same as macOS (%@)"
+          }
+        }
+      }
+    },
+    "Jak włączyć klawiaturę": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How to turn on the keyboard"
+          }
+        }
+      }
+    },
+    "Język": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Language"
+          }
+        }
+      }
+    },
+    "Język dyktowania": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dictation language"
+          }
+        }
+      }
+    },
+    "Klawiatura Captylo działa z Captylo Pro.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Captylo keyboard works with Captylo Pro."
+          }
+        }
+      }
+    },
+    "Klawiatura Captylo działa z Captylo Pro. Zaloguj się w aplikacji Captylo.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Captylo keyboard works with Captylo Pro. Sign in in the Captylo app."
+          }
+        }
+      }
+    },
+    "Klawiatura Captylo działa z kontem Captylo Pro.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Captylo keyboard works with a Captylo Pro account."
+          }
+        }
+      }
+    },
+    "Kod z e-maila": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Code from the e-mail"
+          }
+        }
+      }
+    },
+    "Konto": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Account"
+          }
+        }
+      }
+    },
+    "Limit chmury w tym miesiącu jest wyczerpany.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This month's cloud limit is used up."
+          }
+        }
+      }
+    },
+    "Limit chmury w tym miesiącu jest wyczerpany. Captylo użyje modelu lokalnego.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This month's cloud limit is used up. Captylo will use the local model."
+          }
+        }
+      }
+    },
+    "Lokalnie": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Local"
+          }
+        }
+      }
+    },
+    "Masz już Pro.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You already have Pro."
+          }
+        }
+      }
+    },
+    "Mikrofon jest niedostępny.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The microphone is not available."
+          }
+        }
+      }
+    },
+    "Mikrofon przestał działać.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The microphone stopped working."
+          }
+        }
+      }
+    },
+    "Model lokalny jeszcze się przygotowuje, tym razem użyto chmury.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The local model is still being prepared, so the cloud handled this one."
+          }
+        }
+      }
+    },
+    "Nagranie jest za duże, aby wysłać je do chmury.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The recording is too large to send to the cloud."
+          }
+        }
+      }
+    },
+    "Następna klawiatura": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next keyboard"
+          }
+        }
+      }
+    },
+    "Nic nie usłyszałem.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I did not hear anything."
+          }
+        }
+      }
+    },
+    "Nie udało się odczytać sesji z pęku kluczy. Spróbuj ponownie.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not read the session from the keychain. Try again."
+          }
+        }
+      }
+    },
+    "Nie udało się uruchomić mikrofonu.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not start the microphone."
+          }
+        }
+      }
+    },
+    "Nie udało się wysłać kodu. Spróbuj za chwilę.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The code could not be sent. Try again in a moment."
+          }
+        }
+      }
+    },
+    "Nie udało się zapisać klucza w pęku kluczy (kod %@).": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not save the key in the keychain (code %@)."
+          }
+        }
+      }
+    },
+    "Nie udało się zapisać klucza w pęku kluczy: %@ (kod %@).": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not save the key in the keychain: %1$@ (code %2$@)."
+          }
+        }
+      }
+    },
+    "Nieprawidłowa odpowiedź serwera.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invalid server response."
+          }
+        }
+      }
+    },
+    "Nieprawidłowy klucz API": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invalid API key"
+          }
+        }
+      }
+    },
+    "Nowa linia": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New line"
+          }
+        }
+      }
+    },
+    "Otwórz Ustawienia": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Settings"
+          }
+        }
+      }
+    },
+    "Otwórz aplikację Captylo i włącz dyktowanie.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open the Captylo app and turn on dictation."
+          }
+        }
+      }
+    },
+    "Plan: Free": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plan: Free"
+          }
+        }
+      }
+    },
+    "Plan: Pro": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plan: Pro"
+          }
+        }
+      }
+    },
+    "Polski": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Polish"
+          }
+        }
+      }
+    },
+    "Poprzednia płatność wciąż czeka. Zaktualizuj kartę zamiast kupować drugi raz.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The last payment is still pending. Update your card instead of buying again."
+          }
+        }
+      }
+    },
+    "Przekroczono czas oczekiwania na odpowiedź serwera.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The server took too long to respond."
+          }
+        }
+      }
+    },
+    "Przekroczono limit zapytań. Spróbuj ponownie za chwilę.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rate limit reached. Try again in a moment."
+          }
+        }
+      }
+    },
+    "Przepisuję…": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transcribing…"
+          }
+        }
+      }
+    },
+    "Pęk kluczy nie odpowiedział na czas.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The keychain did not respond in time."
+          }
+        }
+      }
+    },
+    "Serwer Captylo nie odpowiada. Spróbuj za chwilę.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Captylo server is not answering. Try again in a moment."
+          }
+        }
+      }
+    },
+    "Serwer zwrócił pustą transkrypcję.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The server returned an empty transcript."
+          }
+        }
+      }
+    },
+    "Sesja dyktowania": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dictation session"
+          }
+        }
+      }
+    },
+    "Stuknij i mów": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap and speak"
+          }
+        }
+      }
+    },
+    "Stuknij mikrofon, aby włączyć dyktowanie w aplikacji Captylo.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap the microphone to turn on dictation in the Captylo app."
+          }
+        }
+      }
+    },
+    "Słucham…": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listening…"
+          }
+        }
+      }
+    },
+    "Słucham… %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listening… %@"
+          }
+        }
+      }
+    },
+    "Ten kod nie pasuje albo wygasł.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This code does not match or has expired."
+          }
+        }
+      }
+    },
+    "To konto nie ma jeszcze subskrypcji.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This account has no subscription yet."
+          }
+        }
+      }
+    },
+    "To nie wygląda na adres e-mail.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That does not look like an e-mail address."
+          }
+        }
+      }
+    },
+    "Usuń": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete"
+          }
+        }
+      }
+    },
+    "Wróć do aplikacji, w której piszesz (gest w lewym górnym rogu albo przesunięcie po dolnej krawędzi), i stuknij mikrofon na klawiaturze Captylo.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Go back to the app you were typing in (the link in the top left corner or a swipe along the bottom edge) and tap the microphone on the Captylo keyboard."
+          }
+        }
+      }
+    },
+    "Wyloguj": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign out"
+          }
+        }
+      }
+    },
+    "Wysłaliśmy kod na %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We sent a code to %@."
+          }
+        }
+      }
+    },
+    "Wyłącz dyktowanie": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn off dictation"
+          }
+        }
+      }
+    },
+    "Wyłączona": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Off"
+          }
+        }
+      }
+    },
+    "Wyślij kod": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send code"
+          }
+        }
+      }
+    },
+    "Włącz dyktowanie": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn on dictation"
+          }
+        }
+      }
+    },
+    "Włącz „Pozwól na pełny dostęp” dla klawiatury Captylo w Ustawieniach.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn on “Allow Full Access” for the Captylo keyboard in Settings."
+          }
+        }
+      }
+    },
+    "Zakończ dyktowanie": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop dictation"
+          }
+        }
+      }
+    },
+    "Zaloguj": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in"
+          }
+        }
+      }
+    },
+    "Zaloguj się kontem Captylo. Klawiatura korzysta z chmury Captylo Pro.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in with your Captylo account. The keyboard uses the Captylo Pro cloud."
+          }
+        }
+      }
+    },
+    "Zaloguj się ponownie.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Please sign in again."
+          }
+        }
+      }
+    },
+    "Zaloguj się w aplikacji Captylo.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in in the Captylo app."
+          }
+        }
+      }
+    },
+    "Zaloguj się, aby dyktować.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in to dictate."
+          }
+        }
+      }
+    },
+    "Zmień adres": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change address"
+          }
+        }
+      }
+    },
+    "spacja": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "space"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

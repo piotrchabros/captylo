@@ -86,6 +86,14 @@ struct TranscriptionElevenLabsTests {
         #expect(throws: STTError.empty) { try ElevenLabsSTT.parseText(Data(#"{}"#.utf8)) }
     }
 
+    @Test func parsesTranscriptWithDetectedLanguage() throws {
+        let full = try ElevenLabsSTT.parseTranscript(Data(#"{"text":" Hello there ","language_code":"eng","language_probability":0.97}"#.utf8))
+        #expect(full == ElevenLabsSTT.Transcript(text: "Hello there", languageCode: "eng", languageProbability: 0.97))
+        let bare = try ElevenLabsSTT.parseTranscript(Data(#"{"text":"Cześć","language_code":"  "}"#.utf8))
+        #expect(bare == ElevenLabsSTT.Transcript(text: "Cześć", languageCode: nil, languageProbability: nil))
+        #expect(throws: STTError.empty) { try ElevenLabsSTT.parseTranscript(Data(#"{"text":"  ","language_code":"pol"}"#.utf8)) }
+    }
+
     @Test func mapsStatusCodes() {
         #expect(ElevenLabsSTT.mapStatus(200, body: Data()) == nil)
         #expect(ElevenLabsSTT.mapStatus(401, body: Data()) == .unauthorized)

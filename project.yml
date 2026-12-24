@@ -3,6 +3,7 @@ options:
   bundleIdPrefix: com.captylo
   deploymentTarget:
     macOS: "14.4"
+    iOS: "17.0"
   xcodeVersion: "26.0"
   developmentLanguage: pl
   createIntermediateGroups: true
@@ -147,7 +148,142 @@ targets:
         TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Captylo.app/Contents/MacOS/Captylo"
         BUNDLE_LOADER: "$(TEST_HOST)"
 
+  # iOS: the Captylo app that records for the Captylo keyboard (CaptyloMobile/, see the
+  # "iOS keyboard" section of docs/architecture.md). It compiles a few pure Mac files by path
+  # (the cloud STT client, the account client and their types); the Mac target is unchanged.
+  CaptyloMobile:
+    type: application
+    platform: iOS
+    sources:
+      - path: CaptyloMobile/App
+      - path: CaptyloMobile/Shared
+      - path: CaptyloMobile/Resources
+      - path: Captylo/App/Log.swift
+      - path: Captylo/App/AppLanguage.swift
+      - path: Captylo/Networking/HTTP.swift
+      - path: Captylo/Networking/KeyStore.swift
+      - path: Captylo/Account/AccountClient.swift
+      - path: Captylo/Account/AccountInfo.swift
+      - path: Captylo/Account/AccountError.swift
+      - path: Captylo/Account/CloudCredential.swift
+      - path: Captylo/Transcription/ElevenLabsSTT.swift
+      - path: Captylo/Transcription/TranscriptionTypes.swift
+      - path: Captylo/Transcription/TranscriptionLanguages.swift
+    dependencies:
+      - target: CaptyloKeyboard
+    entitlements:
+      path: CaptyloMobile/App/CaptyloMobile.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.captylo.ios]
+    info:
+      path: CaptyloMobile/App/Info.plist
+      properties:
+        CFBundleName: Captylo
+        CFBundleDisplayName: Captylo
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: pl
+        CFBundleLocalizations: [pl, en]
+        NSMicrophoneUsageDescription: Captylo nagrywa Twój głos, gdy stukniesz mikrofon na klawiaturze Captylo, aby zamienić go na tekst.
+        ITSAppUsesNonExemptEncryption: false
+        # The engine keeps running while a dictation session lasts (DictationSession).
+        UIBackgroundModes: [audio]
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        CFBundleURLTypes:
+          - CFBundleURLName: com.captylo.ios
+            CFBundleURLSchemes: [captylo]
+    settings:
+      base:
+        PRODUCT_NAME: CaptyloMobile
+        PRODUCT_MODULE_NAME: CaptyloMobile
+        PRODUCT_BUNDLE_IDENTIFIER: com.captylo.ios
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_IDENTITY: "Apple Development"
+        ENABLE_HARDENED_RUNTIME: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: ""
+        SUPPORTED_PLATFORMS: "iphoneos iphonesimulator"
+
+  CaptyloKeyboard:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: CaptyloMobile/Keyboard
+      - path: CaptyloMobile/Shared
+      - path: CaptyloMobile/Resources
+    entitlements:
+      path: CaptyloMobile/Keyboard/CaptyloKeyboard.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.captylo.ios]
+    info:
+      path: CaptyloMobile/Keyboard/Info.plist
+      properties:
+        CFBundleName: CaptyloKeyboard
+        CFBundleDisplayName: Captylo
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: pl
+        CFBundleLocalizations: [pl, en]
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.keyboard-service
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).KeyboardViewController
+          NSExtensionAttributes:
+            IsASCIICapable: false
+            PrefersRightToLeft: false
+            PrimaryLanguage: pl-PL
+            # "Pozwól na pełny dostęp": needed for the App Group shared with the app.
+            RequestsOpenAccess: true
+    settings:
+      base:
+        PRODUCT_NAME: CaptyloKeyboard
+        PRODUCT_MODULE_NAME: CaptyloKeyboard
+        PRODUCT_BUNDLE_IDENTIFIER: com.captylo.ios.keyboard
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_IDENTITY: "Apple Development"
+        ENABLE_HARDENED_RUNTIME: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: ""
+        APPLICATION_EXTENSION_API_ONLY: YES
+        SUPPORTED_PLATFORMS: "iphoneos iphonesimulator"
+
+  CaptyloMobileTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: CaptyloMobileTests
+    dependencies:
+      - target: CaptyloMobile
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.captylo.ios.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_IDENTITY: "Apple Development"
+        ENABLE_HARDENED_RUNTIME: NO
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/CaptyloMobile.app/CaptyloMobile"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+
 schemes:
+  CaptyloMobile:
+    build:
+      targets:
+        CaptyloMobile: all
+        CaptyloKeyboard: all
+        CaptyloMobileTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - CaptyloMobileTests
+    archive:
+      config: Release
   Captylo:
     build:
       targets:

@@ -1,0 +1,29 @@
+{
+  "sourceLanguage": "pl",
+  "strings": {
+    "CFBundleDisplayName": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Captylo"
+          }
+        }
+      }
+    },
+    "NSMicrophoneUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Captylo records your voice when you tap the microphone on the Captylo keyboard, to turn it into text."
+          }
+        }
+      },
+      "comment": "Privacy - Microphone Usage Description"
+    }
+  },
+  "version": "1.0"
+}

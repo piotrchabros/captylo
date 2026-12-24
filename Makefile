@@ -14,7 +14,7 @@ SIGN_PASSWORD_FILE := $(HOME)/.claude/secrets/captylo-dev-keychain.key
 # name, so one Developer ID Application certificate in the login Keychain is enough.
 DIST_IDENTITY ?= Developer ID Application
 
-.PHONY: gen build test release sign install run clean reset-tcc check help dist dist-dry publish publish-check
+.PHONY: gen build test build-ios test-ios release sign install run clean reset-tcc check help dist dist-dry publish publish-check
 
 gen:
 	xcodegen generate
@@ -24,6 +24,17 @@ build: gen
 
 test: gen
 	$(XCODEBUILD) -configuration Debug CODE_SIGN_IDENTITY="-" test 2>&1 | $(XCPRETTY)
+
+# iOS app + Captylo keyboard (CaptyloMobile/): simulator builds, no signing. IOS_SIM names the
+# simulator for the tests (xcrun simctl list devices available).
+IOS_SIM ?= iPhone 17
+IOS_XCODEBUILD := xcodebuild -project $(PROJECT) -scheme CaptyloMobile -derivedDataPath "$(DERIVED)" -skipPackagePluginValidation -skipMacroValidation CODE_SIGNING_ALLOWED=NO
+
+build-ios: gen
+	$(IOS_XCODEBUILD) -configuration Debug -destination 'generic/platform=iOS Simulator' build 2>&1 | grep -E 'error:|warning: .*CaptyloMobile|BUILD (SUCCEEDED|FAILED)'
+
+test-ios: gen
+	$(IOS_XCODEBUILD) -configuration Debug -destination 'platform=iOS Simulator,name=$(IOS_SIM)' test 2>&1 | grep -E 'error:|✘|TEST (SUCCEEDED|FAILED)|Test run with'
 
 release: gen
 	$(XCODEBUILD) -configuration Release CODE_SIGN_IDENTITY="-" build 2>&1 | $(XCPRETTY)
@@ -108,6 +119,7 @@ clean:
 
 help:
 	@echo "gen build test release install run check reset-tcc clean"
+	@echo "build-ios test-ios        iOS app and Captylo keyboard on the simulator (IOS_SIM=\"iPhone 17\")"
 	@echo "dist VERSION=x.y.z      Developer ID release into dist/ (sign, notarize, DMG, appcast)"
 	@echo "dist-dry VERSION=x.y.z  the same with Captylo Dev, no notarization, nothing leaves the Mac"
 	@echo "publish VERSION=x.y.z   upload the DMG and the site (appcast), GitHub release; asks first"
