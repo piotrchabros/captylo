@@ -77,6 +77,27 @@ struct Lexicon: Sendable {
         }
     }
 
+    /// How often each letter (a...z) follows the prefix, per million words of each language. An
+    /// empty prefix reads the whole list.
+    func nextLetters(_ prefix: [UInt8]) -> (polish: [Double], english: [Double]) {
+        data.withUnsafeBytes { bytes in
+            var polish = [Double](repeating: 0, count: 26)
+            var english = polish
+            var index = lowerBound(prefix, bytes)
+            while index < count, compare(index, prefix, bytes, prefix: true) == 0 {
+                defer { index += 1 }
+                let record = offset(index, bytes)
+                guard Int(bytes[record]) > prefix.count else { continue }
+                let letter = Int(bytes[record + 1 + prefix.count]) - Int(UInt8(ascii: "a"))
+                guard polish.indices.contains(letter) else { continue }
+                let frequency = frequencies(record, bytes)
+                if let value = frequency.0 { polish[letter] += pow(10, value - 3) }
+                if let value = frequency.1 { english[letter] += pow(10, value - 3) }
+            }
+            return (polish, english)
+        }
+    }
+
     // MARK: Records
 
     private func offset(_ index: Int, _ bytes: UnsafeRawBufferPointer) -> Int {

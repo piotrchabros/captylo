@@ -35,6 +35,24 @@ struct TypingTests {
         #expect(layout.index(at: CGPoint(x: 5, y: -5)).map { layout.keys[$0].character } == "q")
     }
 
+    @Test func aLikelyLetterReachesIntoItsNeighbour() throws {
+        let layout = KeyLayout(page: .letters, size: size, showsGlobe: false)
+        let odds = Dictionary(uniqueKeysWithValues: "abcdefghijklmnopqrstuvwxyz".map { (String($0), $0 == "e" ? 0.9 : 0.004) })
+        func letter(_ x: CGFloat, _ y: CGFloat, _ odds: [String: Double]?) -> String? {
+            layout.index(at: CGPoint(x: x, y: y), odds: odds).flatMap { layout.keys[$0].character }
+        }
+        let w = try #require(layout.keys.first { $0.character == "w" }).cell
+        #expect(letter(w.maxX - 4, w.midY, nil) == "w")
+        #expect(letter(w.maxX - 4, w.midY, odds) == "e")
+        // The middle of a key stays that key, however unlikely.
+        #expect(letter(w.midX, w.midY, odds) == "w")
+        #expect(letter(w.maxX - 11, w.midY, odds) == "w")
+        for key in layout.keys where key.character == nil {
+            let index = layout.index(at: CGPoint(x: key.cell.midX, y: key.cell.minY + 1), odds: odds)
+            #expect(index.map { layout.keys[$0].kind } == key.kind)
+        }
+    }
+
     @Test func bubblesStayInsideTheKeyboard() {
         let layout = KeyLayout(page: .letters, size: size, showsGlobe: false)
         for key in layout.keys {

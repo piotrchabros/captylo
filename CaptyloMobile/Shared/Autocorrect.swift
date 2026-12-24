@@ -140,6 +140,29 @@ struct Autocorrect: Sendable {
         return Guess(correction: correction.map { style.apply(to: $0) }, suggestions: Array(shown.prefix(limit)))
     }
 
+    // MARK: The next letter
+
+    /// How likely each letter comes next in the word being typed ("" before its first letter),
+    /// for `KeyLayout.index(at:odds:)`. Nil when no known word goes on from here: then only the
+    /// place of the tap counts.
+    func nextLetters(after word: String, context: [String], start: (polish: [Double], english: [Double])? = nil) -> [String: Double]? {
+        guard let key = Lexicon.key(word), !key.isEmpty || start != nil else { return nil }
+        let next = key.isEmpty ? start! : lexicon.nextLetters(key)
+        let lean = lean(context)
+        let counts = zip(next.polish, next.english).map { $0 * pow(10, lean) + $1 * pow(10, -lean) }
+        let total = counts.reduce(0, +)
+        guard total > 0 else { return nil }
+        // A share for every letter, since names and slang are in no list.
+        var odds: [String: Double] = [:]
+        for (index, count) in counts.enumerated() {
+            let letter = String(UnicodeScalar(UInt8(ascii: "a") + UInt8(index)))
+            odds[letter] = (1 - Self.surprise) * count / total + Self.surprise / 26
+        }
+        return odds
+    }
+
+    private static let surprise = 0.1
+
     private static let polishLetters: Set<Character> = Set("ąćęłńóśźż")
 
     /// Someone who typed "ą" meant it: a word without it is unlikely. Added letters cost

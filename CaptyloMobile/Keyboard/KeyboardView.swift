@@ -15,9 +15,10 @@ struct KeyboardView: View {
             if model.typing.page == .emoji {
                 EmojiPanel { model.handle($0) }
             } else {
-                KeyGrid(page: model.typing.page, shift: model.typing.shift, showsGlobe: model.showsGlobe) { event in
-                    model.handle(event)
-                }
+                KeyGrid(
+                    page: model.typing.page, shift: model.typing.shift, showsGlobe: model.showsGlobe,
+                    nextLetters: { model.nextLetters() }, onEvent: { model.handle($0) }
+                )
                 // The top row's letter bubbles rise over the bar.
                 .zIndex(1)
             }

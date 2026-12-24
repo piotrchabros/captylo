@@ -33,6 +33,17 @@ struct AutocorrectTests {
         #expect(try correction("zolw", learned: ["zolw"]) == nil)
     }
 
+    @Test func knowsWhichLettersComeNext() throws {
+        let url = try #require(Bundle(for: Token.self).url(forResource: "lexicon", withExtension: "bin"))
+        let autocorrect = Autocorrect(lexicon: try #require(Lexicon(url: url)))
+        for (word, letter) in [("przykła", "d"), ("becau", "s")] {
+            let odds = try #require(autocorrect.nextLetters(after: word, context: []))
+            #expect(try #require(odds[letter]) > 0.8)
+            #expect(try #require(odds["x"]) > 0)
+        }
+        #expect(autocorrect.nextLetters(after: "xqzw", context: []) == nil)
+    }
+
     @Test func findsTheWordBeforeTheCursor() {
         #expect(Autocorrect.typed(before: "Ala ma „kota")?.word == "kota")
         #expect(Autocorrect.typed(before: "biało-czerwony")?.word == "czerwony")

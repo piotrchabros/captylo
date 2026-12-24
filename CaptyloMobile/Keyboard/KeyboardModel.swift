@@ -49,6 +49,8 @@ final class KeyboardModel {
     /// The marks that end a word for good. Not "@", "/", digits or a hyphen: those build addresses,
     /// codes and compounds.
     private static let endingMarks: Set<Character> = Set(".,?!:;…)\"”")
+    /// How words begin; read once in the background, since it takes the whole word list.
+    @ObservationIgnored private var wordStart: (polish: [Double], english: [Double])?
     private static let learnedKey = "autocorrect.learned"
     private static let learnedLimit = 1_000
 
@@ -57,6 +59,12 @@ final class KeyboardModel {
         autocorrect = Bundle.main.url(forResource: "lexicon", withExtension: "bin")
             .flatMap(Lexicon.init(url:)).map(Autocorrect.init(lexicon:))
         learned = Set(UserDefaults.standard.stringArray(forKey: Self.learnedKey) ?? [])
+        if let lexicon = autocorrect?.lexicon {
+            Task { [weak self] in
+                let start = await Task.detached(priority: .utility) { lexicon.nextLetters([]) }.value
+                self?.wordStart = start
+            }
+        }
     }
 
     func appear(startsWithNumbers: Bool) {
@@ -207,6 +215,21 @@ final class KeyboardModel {
         guard isAutocorrectOn, let actions, actions.allowsCorrection() else { return nil }
         if let next = actions.textAfter()?.first, Autocorrect.isLetter(next) { return nil }
         return Autocorrect.typed(before: actions.textBefore())
+    }
+
+    /// Which letters likely come next, so their keys catch taps beside them. Off together with
+    /// autocorrect.
+    func nextLetters() -> [String: Double]? {
+        guard isAutocorrectOn, let autocorrect, let actions, actions.allowsCorrection() else { return nil }
+        if let next = actions.textAfter()?.first, Autocorrect.isLetter(next) { return nil }
+        let before = actions.textBefore() ?? ""
+        if let typed = Autocorrect.typed(before: before) {
+            return autocorrect.nextLetters(after: typed.word, context: typed.context)
+        }
+        // A new word, but not inside an address or a number.
+        guard before.last.map({ $0.isWhitespace || "\"„“«([".contains($0) }) ?? true else { return nil }
+        let context = before.suffix(120).split { !Autocorrect.isLetter($0) }.suffix(5).map(String.init)
+        return autocorrect.nextLetters(after: "", context: context, start: wordStart)
     }
 
     private func suggest() {

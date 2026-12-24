@@ -20,6 +20,8 @@ struct KeyGrid: UIViewRepresentable {
     let page: KeyPage
     let shift: TypingState.Shift
     let showsGlobe: Bool
+    /// Asked at each touch, not passed as a value: the letter before may be typed by that touch.
+    let nextLetters: @MainActor () -> [String: Double]?
     let onEvent: @MainActor (KeyEvent) -> Void
 
     func makeUIView(context: Context) -> KeyGridView {
@@ -28,6 +30,7 @@ struct KeyGrid: UIViewRepresentable {
 
     func updateUIView(_ view: KeyGridView, context: Context) {
         view.onEvent = onEvent
+        view.nextLetters = nextLetters
         view.show(page: page, shift: shift, showsGlobe: showsGlobe)
     }
 }
@@ -47,9 +50,10 @@ final class KeyGridView: UIView {
 
     private static let holdDelay: Duration = .milliseconds(300)
     /// How far a finger may leave its key before the press moves to the next key.
-    private static let slack: CGFloat = 10
+    private static let slack = KeyLayout.reach
 
     var onEvent: (@MainActor (KeyEvent) -> Void)?
+    var nextLetters: (@MainActor () -> [String: Double]?)?
 
     private var page = KeyPage.letters
     private var shift = TypingState.Shift.off
@@ -125,7 +129,8 @@ final class KeyGridView: UIView {
             for (other, press) in presses where layout.keys[press.index].character != nil {
                 finish(other, commit: true)
             }
-            guard let index = layout.index(at: touch.location(in: self)) else { continue }
+            let odds = page == .letters ? nextLetters?() : nil
+            guard let index = layout.index(at: touch.location(in: self), odds: odds) else { continue }
             switch layout.keys[index].kind {
             case .shift:
                 onEvent?(.shift)
