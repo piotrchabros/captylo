@@ -17,6 +17,7 @@ struct TypingTests {
             }
         }
         #expect(keys.contains { $0.kind == .globe } == globe)
+        #expect(keys.contains { $0.kind == .page(.emoji) })
         #expect(keys.contains { $0.kind == .delete } && keys.contains { $0.kind == .newline })
     }
 

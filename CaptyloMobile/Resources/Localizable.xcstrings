@@ -45,6 +45,17 @@
         }
       }
     },
+    "Autokorekta (polski i angielski)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autocorrect (Polish and English)"
+          }
+        }
+      }
+    },
     "Captylo nie ma dostępu do mikrofonu. Włącz go w Ustawieniach.": {
       "extractionState": "manual",
       "localizations": {
@@ -96,6 +107,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dictate"
+          }
+        }
+      }
+    },
+    "Emoji": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Emoji"
           }
         }
       }
@@ -309,6 +331,17 @@
         }
       }
     },
+    "Pisanie": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Typing"
+          }
+        }
+      }
+    },
     "Pobierz model mowy": {
       "extractionState": "manual",
       "localizations": {
@@ -338,6 +371,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Polish letters: hold a, c, e, l, n, o, s or z. Holding x also types ź."
+          }
+        }
+      }
+    },
+    "Poprawia słowo po spacji lub znaku. Usuń zaraz po poprawce przywraca to, co wpisano, i zapamiętuje to słowo.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Corrects a word after a space or a mark. Delete right after a correction brings back what you typed and remembers the word."
           }
         }
       }

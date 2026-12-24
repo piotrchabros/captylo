@@ -6,6 +6,7 @@ enum KeyEvent {
     /// Lowercase: the model applies shift, because its state is newer than the drawn one when
     /// two touches overlap ("Ab" typed fast).
     case insert(String)
+    case emoji(String)
     case shift
     case page(KeyPage)
     case globe
@@ -307,8 +308,17 @@ private final class KeyView: UIView {
             text = String(localized: "spacja")
             accessibilityLabel = text
         case .page(let page):
-            text = page == .letters ? "ABC" : page == .numbers ? "123" : "#+="
-            accessibilityLabel = page == .letters ? String(localized: "Litery") : String(localized: "Cyfry i znaki")
+            switch page {
+            case .letters:
+                text = "ABC"
+                accessibilityLabel = String(localized: "Litery")
+            case .numbers, .symbols:
+                text = page == .numbers ? "123" : "#+="
+                accessibilityLabel = String(localized: "Cyfry i znaki")
+            case .emoji:
+                symbol = "face.smiling"
+                accessibilityLabel = String(localized: "Emoji")
+            }
         case .shift:
             symbol = shift == .off ? "shift" : shift == .on ? "shift.fill" : "capslock.fill"
             accessibilityLabel = String(localized: "Wielkie litery")

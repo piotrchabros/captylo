@@ -6,6 +6,7 @@ struct SharedStore: @unchecked Sendable {
     private enum Key {
         static let state = "keyboard.state"
         static let heartbeat = "keyboard.heartbeat"
+        static let autocorrect = "keyboard.autocorrect"
         static let consumedTakeID = "keyboard.consumedTakeID"
     }
 
@@ -51,6 +52,13 @@ struct SharedStore: @unchecked Sendable {
         guard let heartbeat else { return false }
         let age = now.timeIntervalSince(heartbeat)
         return age >= -1 && age <= SharedSession.heartbeatTimeout
+    }
+
+    /// On unless the user turned it off in the app; without full access the keyboard cannot
+    /// read the switch and corrects.
+    var isAutocorrectOn: Bool {
+        get { defaults.object(forKey: Key.autocorrect) as? Bool ?? true }
+        nonmutating set { defaults.set(newValue, forKey: Key.autocorrect) }
     }
 
     /// The last take the keyboard handled (inserted or showed the error of), across keyboard instances.

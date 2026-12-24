@@ -198,7 +198,7 @@ targets:
         DEVELOPMENT_TEAM: USVBY46RX3
         CODE_SIGN_IDENTITY: "Apple Development"
         ENABLE_HARDENED_RUNTIME: NO
-        ASSETCATALOG_COMPILER_APPICON_NAME: ""
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         SUPPORTED_PLATFORMS: "iphoneos iphonesimulator"
 
   CaptyloKeyboard:
@@ -206,6 +206,9 @@ targets:
     platform: iOS
     sources:
       - path: CaptyloMobile/Keyboard
+        excludes: [Data]
+      - path: CaptyloMobile/Keyboard/Data
+        buildPhase: resources
       - path: CaptyloMobile/Shared
       - path: CaptyloMobile/Resources
     entitlements:
@@ -250,6 +253,8 @@ targets:
     platform: iOS
     sources:
       - path: CaptyloMobileTests
+      - path: CaptyloMobile/Keyboard/Data/lexicon.bin
+        buildPhase: resources
     dependencies:
       - target: CaptyloMobile
     settings:

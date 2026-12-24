@@ -1,9 +1,10 @@
 import Foundation
 import Observation
 
-/// The keyboard's state: typing (`TypingState`) and dictation. It never records and never talks to the network: it sends commands to
-/// the app (`SessionCommand`), reads `KeyboardState` from the App Group and inserts each
-/// finished take once (`SharedStore.consumedTakeID`).
+/// The keyboard's state: typing (`TypingState`, `Autocorrect`) and dictation. It never records
+/// and never talks to the network: it sends commands to the app (`SessionCommand`), reads
+/// `KeyboardState` from the App Group and inserts each finished take once
+/// (`SharedStore.consumedTakeID`).
 @MainActor
 @Observable
 final class KeyboardModel {
@@ -21,22 +22,51 @@ final class KeyboardModel {
 
     private(set) var display: Display = .needsSession
     private(set) var typing = TypingState()
+    /// The words offered in the bar, best first.
+    private(set) var suggestions: [String] = []
+    /// The one of them that the next space or mark puts in by itself.
+    private(set) var correction: String?
     var showsGlobe = true
 
     @ObservationIgnored var actions: KeyboardActions?
     @ObservationIgnored private let store: SharedStore
+    @ObservationIgnored private let autocorrect: Autocorrect?
+    @ObservationIgnored private var isAutocorrectOn = true
+    /// Words the user kept after a correction, and names from the contacts.
+    @ObservationIgnored private var learned: Set<String>
+    @ObservationIgnored private var names: Set<String> = []
+    /// The last correction, while a delete right after it can still take it back.
+    @ObservationIgnored private var undo: (typed: String, inserted: String)?
+    /// The letters typed since the last space: the field's text must end with them before a
+    /// correction may replace anything.
+    @ObservationIgnored private var run = ""
+    /// A tapped suggestion added the space before the cursor; a mark typed next takes its place.
+    @ObservationIgnored private var endsWithOwnSpace = false
     @ObservationIgnored private var notifier: DarwinNotifier?
     @ObservationIgnored private var pollTask: Task<Void, Never>?
     @ObservationIgnored private var deleteTask: Task<Void, Never>?
 
+    /// The marks that end a word for good. Not "@", "/", digits or a hyphen: those build addresses,
+    /// codes and compounds.
+    private static let endingMarks: Set<Character> = Set(".,?!:;…)\"”")
+    private static let learnedKey = "autocorrect.learned"
+    private static let learnedLimit = 1_000
+
     init(store: SharedStore) {
         self.store = store
+        autocorrect = Bundle.main.url(forResource: "lexicon", withExtension: "bin")
+            .flatMap(Lexicon.init(url:)).map(Autocorrect.init(lexicon:))
+        learned = Set(UserDefaults.standard.stringArray(forKey: Self.learnedKey) ?? [])
     }
 
     func appear(startsWithNumbers: Bool) {
         typing = TypingState()
         typing.page = startsWithNumbers ? .numbers : .letters
         syncShift()
+        isAutocorrectOn = store.isAutocorrectOn
+        run = ""
+        undo = nil
+        suggest()
         notifier = DarwinNotifier(names: [SharedSession.stateChanged]) { [weak self] _ in
             self?.syncState()
         }
@@ -91,21 +121,31 @@ final class KeyboardModel {
     func handle(_ event: KeyEvent) {
         guard let actions else { return }
         if case .space = event {
+            endsWithOwnSpace = false
+            correctWord(before: " ")
             if typing.spaceTapped(before: actions.textBefore()) {
                 actions.deleteBackward()
                 enter(". ")
             } else {
                 enter(" ")
             }
+            run = ""
+            suggest()
             return
         }
         typing.otherKeyTapped()
         switch event {
         case .insert(let text):
-            enter(typing.cased(text))
+            type(typing.cased(text))
+        case .emoji(let emoji):
+            run = ""
+            undo = nil
+            enter(emoji)
         case .newline:
             typing.page = .letters
+            correctWord(before: "\n")
             enter("\n")
+            run = ""
         case .shift:
             typing.shiftTapped()
         case .page(let page):
@@ -119,12 +159,112 @@ final class KeyboardModel {
         case .space:
             break
         }
+        suggest()
+    }
+
+    /// A letter grows the word, anything else ends it and may correct it.
+    private func type(_ text: String) {
+        if text.allSatisfy({ Autocorrect.isLetter($0) || Autocorrect.isApostrophe($0) }) {
+            undo = nil
+            run += text
+        } else {
+            undo = nil
+            if text.allSatisfy(Self.endingMarks.contains) {
+                if endsWithOwnSpace, actions?.textBefore()?.last == " " {
+                    actions?.deleteBackward()
+                }
+                correctWord(before: text)
+            }
+            run = ""
+        }
+        endsWithOwnSpace = false
+        enter(text)
+    }
+
+    // MARK: Autocorrect
+
+    /// The names in the user's contacts are not mistakes.
+    func addNames(_ names: [String]) {
+        self.names = Set(names.flatMap { $0.lowercased().split(separator: " ").map(String.init) })
+    }
+
+    /// Puts the suggestion in place of the word being typed, with a space.
+    func suggestionTapped(_ suggestion: String) {
+        guard let typed = wordAtCursor() else { return }
+        if suggestion == typed.word {
+            learn(suggestion)
+        }
+        replace(typed.word, with: suggestion)
+        enter(" ")
+        endsWithOwnSpace = true
+        run = ""
+        undo = nil
+        suggest()
+    }
+
+    /// The word before the cursor, unless the cursor stands inside a word or the field says no.
+    private func wordAtCursor() -> Autocorrect.Typed? {
+        guard isAutocorrectOn, let actions, actions.allowsCorrection() else { return nil }
+        if let next = actions.textAfter()?.first, Autocorrect.isLetter(next) { return nil }
+        return Autocorrect.typed(before: actions.textBefore())
+    }
+
+    private func suggest() {
+        guard let autocorrect, let typed = wordAtCursor() else {
+            suggestions = []
+            correction = nil
+            return
+        }
+        let guess = autocorrect.guess(typed, learned: learned.union(names))
+        correction = wasTyped(typed) ? guess.correction : nil
+        // With a correction the typed word comes first, so one tap keeps it.
+        suggestions = correction == nil ? guess.suggestions : Array(([typed.word] + guess.suggestions).prefix(3))
+    }
+
+    /// The word ends with what was just typed here. False for a word the cursor was only moved
+    /// to, and when the field reports its text late.
+    private func wasTyped(_ typed: Autocorrect.Typed) -> Bool {
+        !run.isEmpty && (typed.word.hasSuffix(run) || run.hasSuffix(typed.word))
+    }
+
+    private func correctWord(before mark: String) {
+        undo = nil
+        guard let autocorrect, let typed = wordAtCursor(), wasTyped(typed),
+              let fixed = autocorrect.guess(typed, learned: learned.union(names)).correction else { return }
+        replace(typed.word, with: fixed)
+        undo = (typed.word, fixed + mark)
+    }
+
+    private func replace(_ word: String, with text: String) {
+        guard let actions else { return }
+        for _ in word {
+            actions.deleteBackward()
+        }
+        actions.insert(text)
+    }
+
+    /// Delete right after a correction brings back what was typed, and the word is kept from
+    /// then on.
+    private func undoCorrection() -> Bool {
+        guard let undo else { return false }
+        self.undo = nil
+        guard let before = actions?.textBefore(), before.hasSuffix(undo.inserted) else { return false }
+        replace(undo.inserted, with: undo.typed)
+        learn(undo.typed)
+        return true
+    }
+
+    private func learn(_ word: String) {
+        guard learned.insert(word.lowercased()).inserted else { return }
+        let list = (UserDefaults.standard.stringArray(forKey: Self.learnedKey) ?? []) + [word.lowercased()]
+        UserDefaults.standard.set(Array(list.suffix(Self.learnedLimit)), forKey: Self.learnedKey)
     }
 
     /// The system says the text or the cursor changed.
     func textDidChange() {
         guard let actions else { return }
         typing.systemReportedChange(before: actions.textBefore(), capitalization: actions.capitalization())
+        suggest()
     }
 
     private func enter(_ text: String) {
@@ -140,12 +280,19 @@ final class KeyboardModel {
     /// One delete at once, then repeats while held.
     private func startDeleting() {
         guard deleteTask == nil else { return }
-        actions?.deleteBackward()
+        endsWithOwnSpace = false
+        if undoCorrection() {
+            run = ""
+        } else {
+            actions?.deleteBackward()
+            if !run.isEmpty { run.removeLast() }
+        }
         syncShift()
         deleteTask = Task { [weak self] in
             try? await Task.sleep(for: .milliseconds(450))
             while !Task.isCancelled {
                 self?.actions?.deleteBackward()
+                self?.run = ""
                 self?.syncShift()
                 try? await Task.sleep(for: .milliseconds(80))
             }
@@ -177,6 +324,9 @@ final class KeyboardModel {
                 let fresh = state.finishedAt.map { Date.now.timeIntervalSince($0) <= SharedSession.resultFreshness } ?? false
                 if fresh, state.phase == .done, let text = state.text {
                     enter(TextInsertion.text(text, before: actions?.textBefore()))
+                    run = ""
+                    undo = nil
+                    suggest()
                 } else if fresh, state.phase == .failed, let message = state.errorMessage {
                     display = .message(message)
                     return

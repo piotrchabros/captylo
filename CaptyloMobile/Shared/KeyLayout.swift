@@ -1,7 +1,8 @@
 import Foundation
 
 enum KeyPage: Equatable, Sendable {
-    case letters, numbers, symbols
+    /// `emoji` has no keys here: `EmojiPanel` shows it.
+    case letters, numbers, symbols, emoji
 }
 
 /// One key: what it does and where it is. `cell` is the whole touch area (cells leave no dead
@@ -36,6 +37,7 @@ struct KeyLayout: Equatable, Sendable {
     init(page: KeyPage, size: CGSize, showsGlobe: Bool) {
         guard size.width > 0, size.height > 0 else { return }
         let rows = Self.rows(page: page, showsGlobe: showsGlobe)
+        guard !rows.isEmpty else { return }
         let height = size.height / CGFloat(rows.count)
         let unit = size.width / 10
         for (index, row) in rows.enumerated() {
@@ -77,10 +79,12 @@ struct KeyLayout: Equatable, Sendable {
         let delete = Item(kind: .delete, units: 1.5)
         let marks = keys([".", ",", "?", "!", "'"], units: 1.4)
         let pageKey = Key.Kind.page(page == .letters ? .numbers : .letters)
-        let start = showsGlobe
-            ? [Item(kind: pageKey, units: 1.25), Item(kind: .globe, units: 1.25)]
-            : [Item(kind: pageKey, units: 2.5)]
-        let bottom = start + [Item(kind: .space, units: 5), Item(kind: .newline, units: 2.5)]
+        let globe = showsGlobe ? [Item(kind: .globe, units: 1.25)] : []
+        let bottom = [Item(kind: pageKey, units: 1.25)] + globe + [
+            Item(kind: .page(.emoji), units: 1.25),
+            Item(kind: .space, units: showsGlobe ? 4 : 5),
+            Item(kind: .newline, units: showsGlobe ? 2.25 : 2.5),
+        ]
         switch page {
         case .letters:
             return [letters("qwertyuiop"), letters("asdfghjkl"),
@@ -91,6 +95,8 @@ struct KeyLayout: Equatable, Sendable {
         case .symbols:
             return [letters("[]{}#%^*+="), letters("_\\|~<>€$£•"),
                     [Item(kind: .page(.numbers), units: 1.5)] + marks + [delete], bottom]
+        case .emoji:
+            return []
         }
     }
 

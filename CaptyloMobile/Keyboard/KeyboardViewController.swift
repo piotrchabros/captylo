@@ -16,6 +16,8 @@ final class KeyboardViewController: UIInputViewController {
             insert: { [weak self] text in self?.textDocumentProxy.insertText(text) },
             deleteBackward: { [weak self] in self?.textDocumentProxy.deleteBackward() },
             textBefore: { [weak self] in self?.textDocumentProxy.documentContextBeforeInput },
+            textAfter: { [weak self] in self?.textDocumentProxy.documentContextAfterInput },
+            allowsCorrection: { [weak self] in self?.allowsCorrection ?? false },
             capitalization: { [weak self] in self?.capitalization ?? .none },
             nextKeyboard: { [weak self] in self?.advanceToNextInputMode() },
             openApp: { [weak self] in
@@ -24,6 +26,12 @@ final class KeyboardViewController: UIInputViewController {
             },
             hasFullAccess: { [weak self] in self?.hasFullAccess ?? false }
         )
+
+        // `@Sendable`: the system does not promise to call back on the main thread.
+        requestSupplementaryLexicon { @Sendable [weak model] lexicon in
+            let names = lexicon.entries.map(\.documentText)
+            Task { @MainActor in model?.addNames(names) }
+        }
 
         let host = UIHostingController(rootView: KeyboardView(model: model))
         host.view.backgroundColor = .clear
@@ -63,6 +71,14 @@ final class KeyboardViewController: UIInputViewController {
         case .words: return .words
         case .allCharacters: return .all
         default: return .sentences
+        }
+    }
+
+    private var allowsCorrection: Bool {
+        if (textDocumentProxy.autocorrectionType ?? .default) == .no { return false }
+        switch textDocumentProxy.keyboardType ?? .default {
+        case .emailAddress, .URL: return false
+        default: return true
         }
     }
 

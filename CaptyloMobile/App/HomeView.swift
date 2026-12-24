@@ -6,6 +6,7 @@ struct HomeView: View {
     let model: SpeechModel
     let session: DictationSession
     @Binding var openedFromKeyboard: Bool
+    @State private var isAutocorrectOn = SharedStore.appGroup().isAutocorrectOn
 
     var body: some View {
         Form {
@@ -38,6 +39,16 @@ struct HomeView: View {
                     Text(error).foregroundStyle(.red)
                 }
                 Text("Dopóki sesja trwa, Captylo trzyma mikrofon w tle (pomarańczowa kropka), ale słucha tylko wtedy, gdy stukniesz mikrofon na klawiaturze. Nagranie nie opuszcza telefonu. Sesja kończy się sama po 10 minutach bez dyktowania.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+
+            Section("Pisanie") {
+                Toggle("Autokorekta (polski i angielski)", isOn: $isAutocorrectOn)
+                    .onChange(of: isAutocorrectOn) { _, isOn in
+                        SharedStore.appGroup().isAutocorrectOn = isOn
+                    }
+                Text("Poprawia słowo po spacji lub znaku. Usuń zaraz po poprawce przywraca to, co wpisano, i zapamiętuje to słowo.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }

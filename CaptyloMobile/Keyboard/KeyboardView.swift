@@ -12,22 +12,30 @@ struct KeyboardView: View {
         VStack(spacing: 0) {
             bar
                 .frame(height: Self.barHeight)
-            KeyGrid(page: model.typing.page, shift: model.typing.shift, showsGlobe: model.showsGlobe) { event in
-                model.handle(event)
+            if model.typing.page == .emoji {
+                EmojiPanel { model.handle($0) }
+            } else {
+                KeyGrid(page: model.typing.page, shift: model.typing.shift, showsGlobe: model.showsGlobe) { event in
+                    model.handle(event)
+                }
+                // The top row's letter bubbles rise over the bar.
+                .zIndex(1)
             }
-            // The top row's letter bubbles rise over the bar.
-            .zIndex(1)
         }
     }
 
     private var bar: some View {
         HStack(spacing: 8) {
-            status
-                .font(.footnote)
-                .foregroundStyle(.secondary)
-                .lineLimit(2)
-                .minimumScaleFactor(0.8)
-                .frame(maxWidth: .infinity, alignment: .leading)
+            if model.suggestions.isEmpty || isBusy {
+                status
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.8)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            } else {
+                suggestions
+            }
 
             if isBusy {
                 Button {
@@ -60,6 +68,28 @@ struct KeyboardView: View {
             .accessibilityLabel(isListening ? Text("Zakończ dyktowanie") : Text("Dyktuj"))
         }
         .padding(.horizontal, 8)
+    }
+
+    /// Up to three words; the one the next space puts in is filled.
+    private var suggestions: some View {
+        HStack(spacing: 4) {
+            ForEach(model.suggestions, id: \.self) { word in
+                Button {
+                    model.suggestionTapped(word)
+                } label: {
+                    Text(verbatim: word)
+                        .font(.callout)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                        .padding(.horizontal, 4)
+                        .frame(maxWidth: .infinity, minHeight: 38)
+                        .background(word == model.correction ? Color.accentColor.opacity(0.25) : Color.clear, in: RoundedRectangle(cornerRadius: 8))
+                        .contentShape(Rectangle())
+                }
+                .foregroundStyle(.primary)
+            }
+        }
+        .frame(maxWidth: .infinity)
     }
 
     @ViewBuilder
