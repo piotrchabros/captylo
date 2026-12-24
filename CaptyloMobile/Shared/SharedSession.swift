@@ -42,39 +42,6 @@ enum SessionCommand: String, CaseIterable, Sendable {
     }
 }
 
-/// The dictation language: auto detect (Polish and English expected), or one pinned language.
-enum LanguageMode: String, Codable, CaseIterable, Sendable {
-    case auto
-    case polish = "pl"
-    case english = "en"
-
-    /// The `language_code` of the request; nil lets the cloud detect it.
-    var requestLanguage: String? {
-        switch self {
-        case .auto: return nil
-        case .polish, .english: return rawValue
-        }
-    }
-
-    /// The keyboard's chip cycles auto -> PL -> EN.
-    var next: LanguageMode {
-        switch self {
-        case .auto: return .polish
-        case .polish: return .english
-        case .english: return .auto
-        }
-    }
-
-    /// Short label of the keyboard's chip; language codes are never translated.
-    var shortLabel: String {
-        switch self {
-        case .auto: return String(localized: "Auto")
-        case .polish: return "PL"
-        case .english: return "EN"
-        }
-    }
-}
-
 /// The state the app writes and the keyboard reads.
 struct KeyboardState: Codable, Sendable, Equatable {
     enum Phase: String, Codable, Sendable {

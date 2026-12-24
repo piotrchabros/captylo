@@ -20,7 +20,6 @@ final class KeyboardModel {
     }
 
     private(set) var display: Display = .needsSession
-    private(set) var languageMode: LanguageMode
     var showsGlobe = true
 
     @ObservationIgnored var actions: KeyboardActions?
@@ -31,11 +30,9 @@ final class KeyboardModel {
 
     init(store: SharedStore) {
         self.store = store
-        languageMode = store.languageMode
     }
 
     func appear() {
-        languageMode = store.languageMode
         notifier = DarwinNotifier(names: [SharedSession.stateChanged]) { [weak self] _ in
             self?.syncState()
         }
@@ -83,11 +80,6 @@ final class KeyboardModel {
     func cancelTapped() {
         DarwinNotifier.post(SessionCommand.cancel.notificationName)
         display = store.isSessionAlive() ? .ready : .needsSession
-    }
-
-    func cycleLanguage() {
-        languageMode = languageMode.next
-        store.languageMode = languageMode
     }
 
     func insertSpace() {

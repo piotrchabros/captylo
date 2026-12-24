@@ -6,8 +6,6 @@ struct SharedStore: @unchecked Sendable {
     private enum Key {
         static let state = "keyboard.state"
         static let heartbeat = "keyboard.heartbeat"
-        static let languageMode = "keyboard.languageMode"
-        static let lastDetectedLanguage = "keyboard.lastDetectedLanguage"
         static let consumedTakeID = "keyboard.consumedTakeID"
     }
 
@@ -53,17 +51,6 @@ struct SharedStore: @unchecked Sendable {
         guard let heartbeat else { return false }
         let age = now.timeIntervalSince(heartbeat)
         return age >= -1 && age <= SharedSession.heartbeatTimeout
-    }
-
-    var languageMode: LanguageMode {
-        get { defaults.string(forKey: Key.languageMode).flatMap(LanguageMode.init(rawValue:)) ?? .auto }
-        nonmutating set { defaults.set(newValue.rawValue, forKey: Key.languageMode) }
-    }
-
-    /// "pl" or "en", the language of the last take; the fallback when detection goes elsewhere.
-    var lastDetectedLanguage: String? {
-        get { defaults.string(forKey: Key.lastDetectedLanguage) }
-        nonmutating set { defaults.set(newValue, forKey: Key.lastDetectedLanguage) }
     }
 
     /// The last take the keyboard handled (inserted or showed the error of), across keyboard instances.

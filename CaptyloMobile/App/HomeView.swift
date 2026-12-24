@@ -3,10 +3,9 @@ import UIKit
 
 @MainActor
 struct HomeView: View {
-    let account: MobileAccount
+    let model: SpeechModel
     let session: DictationSession
     @Binding var openedFromKeyboard: Bool
-    @State private var languageMode = SharedStore.appGroup().languageMode
 
     var body: some View {
         Form {
@@ -16,6 +15,10 @@ struct HomeView: View {
                         .foregroundStyle(.green)
                     Text("Wróć do aplikacji, w której piszesz (gest w lewym górnym rogu albo przesunięcie po dolnej krawędzi), i stuknij mikrofon na klawiaturze Captylo.")
                 }
+            }
+
+            Section("Model mowy") {
+                modelStatus
             }
 
             Section("Sesja dyktowania") {
@@ -29,25 +32,14 @@ struct HomeView: View {
                     Button("Włącz dyktowanie") {
                         Task { await session.start() }
                     }
-                    .disabled(!account.isPro)
+                    .disabled(!model.canDictate)
                 }
                 if let error = session.lastError {
                     Text(error).foregroundStyle(.red)
                 }
-                Text("Dopóki sesja trwa, Captylo trzyma mikrofon w tle (pomarańczowa kropka), ale wysyła dźwięk tylko wtedy, gdy stukniesz mikrofon na klawiaturze. Sesja kończy się sama po 10 minutach bez dyktowania.")
+                Text("Dopóki sesja trwa, Captylo trzyma mikrofon w tle (pomarańczowa kropka), ale słucha tylko wtedy, gdy stukniesz mikrofon na klawiaturze. Nagranie nie opuszcza telefonu. Sesja kończy się sama po 10 minutach bez dyktowania.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
-            }
-
-            Section("Język") {
-                Picker("Język dyktowania", selection: $languageMode) {
-                    Text("Automatycznie (polski i angielski)").tag(LanguageMode.auto)
-                    Text("Polski").tag(LanguageMode.polish)
-                    Text("Angielski").tag(LanguageMode.english)
-                }
-                .onChange(of: languageMode) { _, mode in
-                    SharedStore.appGroup().languageMode = mode
-                }
             }
 
             Section("Jak włączyć klawiaturę") {
@@ -60,25 +52,38 @@ struct HomeView: View {
                     }
                 }
             }
-
-            Section("Konto") {
-                if let info = account.info {
-                    Text(info.email)
-                    Text(account.isPro ? String(localized: "Plan: Pro") : String(localized: "Plan: Free"))
-                        .foregroundStyle(.secondary)
-                }
-                if !account.isPro {
-                    Text("Klawiatura Captylo działa z kontem Captylo Pro.")
-                        .foregroundStyle(.secondary)
-                }
-                Button("Wyloguj", role: .destructive) {
-                    session.end()
-                    Task { await account.signOut() }
-                }
-            }
         }
-        .task {
-            await account.refresh()
+        .onChange(of: model.isBusy, initial: true) { _, busy in
+            // A locked phone would suspend the app and pause the download.
+            UIApplication.shared.isIdleTimerDisabled = busy
+        }
+    }
+
+    @ViewBuilder
+    private var modelStatus: some View {
+        switch model.stage {
+        case .missing:
+            Text("Mowę rozpoznaje model na tym iPhonie, bez internetu i bez konta. Trzeba go raz pobrać (około 630 MB, najlepiej przez Wi-Fi).")
+            Button("Pobierz model mowy") { model.load() }
+        case .downloading(let fraction):
+            ProgressView(value: fraction) {
+                Text("Pobieram model mowy… \(Int(fraction * 100))%")
+            }
+            Text("Nie zamykaj aplikacji. Przerwane pobieranie można dokończyć później.")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+        case .preparing:
+            HStack(spacing: 10) {
+                ProgressView()
+                Text("Przygotowuję model mowy. Za pierwszym razem może to potrwać kilka minut.")
+            }
+        case .ready:
+            Label("Gotowy, działa bez internetu", systemImage: "checkmark.circle.fill")
+                .foregroundStyle(.green)
+        case .failed:
+            Text("Nie udało się pobrać lub uruchomić modelu mowy. Sprawdź internet i wolne miejsce.")
+                .foregroundStyle(.red)
+            Button("Spróbuj ponownie") { model.load() }
         }
     }
 

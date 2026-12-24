@@ -21,7 +21,7 @@ final class DictationSession {
     private(set) var status: Status = .off
     private(set) var lastError: String?
 
-    @ObservationIgnored private let account: MobileAccount
+    @ObservationIgnored private let model: SpeechModel
     @ObservationIgnored private let store: SharedStore
     @ObservationIgnored private let recorder = AudioRecorder()
     @ObservationIgnored private var notifier: DarwinNotifier?
@@ -32,8 +32,8 @@ final class DictationSession {
     @ObservationIgnored private var lastActivity = Date()
     @ObservationIgnored private var takeID: Int
 
-    init(account: MobileAccount, store: SharedStore) {
-        self.account = account
+    init(model: SpeechModel, store: SharedStore) {
+        self.model = model
         self.store = store
         takeID = store.readState().takeID
         // A session from a previous launch is gone.
@@ -54,12 +54,8 @@ final class DictationSession {
     func start() async {
         guard status == .off else { return }
         lastError = nil
-        guard account.token != nil else {
-            lastError = String(localized: "Zaloguj się, aby dyktować.")
-            return
-        }
-        guard account.isPro else {
-            lastError = String(localized: "Klawiatura Captylo działa z Captylo Pro.")
+        guard model.canDictate else {
+            lastError = String(localized: "Najpierw pobierz model mowy.")
             return
         }
         guard await AVAudioApplication.requestRecordPermission() else {
@@ -199,32 +195,21 @@ final class DictationSession {
             fail(String(localized: "Nic nie usłyszałem."))
             return
         }
-        guard let token = account.token else {
-            fail(String(localized: "Zaloguj się w aplikacji Captylo."))
-            return
-        }
-        let mode = store.languageMode
-        let fallback = LanguagePolicy.fallbackLanguage(lastDetected: store.lastDetectedLanguage)
         do {
-            let wav = await Task.detached(priority: .userInitiated) {
-                WAVEncoder.data(samples: samples, sampleRate: AudioRecorder.sampleRate)
-            }.value
-            let result = try await RelayTranscriber(token: token).transcribe(wav: wav, audioSeconds: seconds, mode: mode, fallback: fallback)
+            let text = try await model.transcriber().transcribe(samples)
             guard !Task.isCancelled, status == .transcribing else { return }
-            if let language = result.language {
-                store.lastDetectedLanguage = language
+            guard !text.isEmpty else {
+                fail(String(localized: "Nic nie usłyszałem."))
+                return
             }
             takeID += 1
             status = .ready
-            publish(KeyboardState(phase: .done, takeID: takeID, text: result.text, finishedAt: .now))
-        } catch is CancellationError {
-            return
-        } catch let error as STTError {
-            guard !Task.isCancelled else { return }
-            fail(Self.message(for: error))
+            lastError = nil
+            publish(KeyboardState(phase: .done, takeID: takeID, text: text, finishedAt: .now))
         } catch {
-            guard !Task.isCancelled else { return }
-            fail(STTError.network(error.localizedDescription).errorDescription ?? "")
+            guard !Task.isCancelled, status == .transcribing else { return }
+            Log.transcription.error("Keyboard take failed: \(error.localizedDescription, privacy: .public)")
+            fail(String(localized: "Nie udało się zamienić mowy na tekst. Spróbuj ponownie."))
         }
     }
 
@@ -240,19 +225,5 @@ final class DictationSession {
     private func publish(_ state: KeyboardState) {
         store.writeState(state)
         DarwinNotifier.post(SharedSession.stateChanged)
-    }
-
-    /// The Mac texts mention the local model; the phone has none.
-    static func message(for error: STTError) -> String {
-        switch error {
-        case .empty:
-            return String(localized: "Nic nie usłyszałem.")
-        case .quotaExceeded:
-            return String(localized: "Limit chmury w tym miesiącu jest wyczerpany.")
-        case .missingKey, .unauthorized:
-            return String(localized: "Klawiatura Captylo działa z Captylo Pro. Zaloguj się w aplikacji Captylo.")
-        default:
-            return error.errorDescription ?? String(localized: "Coś poszło nie tak.")
-        }
     }
 }

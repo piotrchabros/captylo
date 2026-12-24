@@ -148,9 +148,9 @@ targets:
         TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Captylo.app/Contents/MacOS/Captylo"
         BUNDLE_LOADER: "$(TEST_HOST)"
 
-  # iOS: the Captylo app that records for the Captylo keyboard (CaptyloMobile/, see the
-  # "iOS keyboard" section of docs/architecture.md). It compiles a few pure Mac files by path
-  # (the cloud STT client, the account client and their types); the Mac target is unchanged.
+  # iOS: the Captylo app that records and transcribes on the phone for the Captylo keyboard
+  # (CaptyloMobile/, see the "iOS keyboard" section of docs/architecture.md). Of the Mac code it
+  # compiles only Log.swift; the Mac target is unchanged.
   CaptyloMobile:
     type: application
     platform: iOS
@@ -159,18 +159,10 @@ targets:
       - path: CaptyloMobile/Shared
       - path: CaptyloMobile/Resources
       - path: Captylo/App/Log.swift
-      - path: Captylo/App/AppLanguage.swift
-      - path: Captylo/Networking/HTTP.swift
-      - path: Captylo/Networking/KeyStore.swift
-      - path: Captylo/Account/AccountClient.swift
-      - path: Captylo/Account/AccountInfo.swift
-      - path: Captylo/Account/AccountError.swift
-      - path: Captylo/Account/CloudCredential.swift
-      - path: Captylo/Transcription/ElevenLabsSTT.swift
-      - path: Captylo/Transcription/TranscriptionTypes.swift
-      - path: Captylo/Transcription/TranscriptionLanguages.swift
     dependencies:
       - target: CaptyloKeyboard
+      # Only the app links the speech model; a keyboard extension has too little memory for it.
+      - package: FluidAudio
     entitlements:
       path: CaptyloMobile/App/CaptyloMobile.entitlements
       properties:

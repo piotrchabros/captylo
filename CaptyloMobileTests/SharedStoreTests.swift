@@ -28,11 +28,9 @@ struct SharedStoreTests {
         #expect(!store.isSessionAlive(now: now))
     }
 
-    @Test func keepsTheLanguageModeAndTheConsumedTake() {
+    @Test func keepsTheConsumedTake() {
         let store = makeStore()
-        #expect(store.languageMode == .auto)
-        store.languageMode = .english
-        #expect(store.languageMode == .english)
+        #expect(store.consumedTakeID == 0)
         store.consumedTakeID = 7
         #expect(store.consumedTakeID == 7)
     }

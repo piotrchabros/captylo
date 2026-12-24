@@ -34,28 +34,6 @@
         }
       }
     },
-    "Adres e-mail": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "E-mail address"
-          }
-        }
-      }
-    },
-    "Angielski": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "English"
-          }
-        }
-      }
-    },
     "Anuluj": {
       "extractionState": "manual",
       "localizations": {
@@ -63,72 +41,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cancel"
-          }
-        }
-      }
-    },
-    "Auto": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Auto"
-          }
-        }
-      }
-    },
-    "Automatycznie (polski i angielski)": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Automatic (Polish and English)"
-          }
-        }
-      }
-    },
-    "Brak dostępu do chmury. Dodaj klucz albo włącz Pro w Ustawieniach.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No cloud access. Add a key or turn on Pro in Settings."
-          }
-        }
-      }
-    },
-    "Brak połączenia z internetem.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No internet connection."
-          }
-        }
-      }
-    },
-    "Błąd serwera (%lld).": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Server error (%lld)."
-          }
-        }
-      }
-    },
-    "Błąd sieci: %@": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Network error: %@"
           }
         }
       }
@@ -144,57 +56,13 @@
         }
       }
     },
-    "Chmura": {
+    "Dopóki sesja trwa, Captylo trzyma mikrofon w tle (pomarańczowa kropka), ale słucha tylko wtedy, gdy stukniesz mikrofon na klawiaturze. Nagranie nie opuszcza telefonu. Sesja kończy się sama po 10 minutach bez dyktowania.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cloud"
-          }
-        }
-      }
-    },
-    "Chmura nie jest dostępna bez klucza albo Pro, użyto modelu lokalnego.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The cloud needs a key or Pro, so the local model was used."
-          }
-        }
-      }
-    },
-    "Chmura nie odpowiedziała, użyto modelu lokalnego.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The cloud did not respond, the local model was used."
-          }
-        }
-      }
-    },
-    "Coś poszło nie tak.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Something went wrong."
-          }
-        }
-      }
-    },
-    "Dopóki sesja trwa, Captylo trzyma mikrofon w tle (pomarańczowa kropka), ale wysyła dźwięk tylko wtedy, gdy stukniesz mikrofon na klawiaturze. Sesja kończy się sama po 10 minutach bez dyktowania.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "While the session lasts, Captylo keeps the microphone open in the background (the orange dot), but sends audio only when you tap the microphone on the keyboard. The session ends by itself after 10 minutes without dictation."
+            "value": "While the session runs, Captylo keeps the microphone on in the background (orange dot), but listens only after you tap the microphone on the keyboard. The recording never leaves your phone. The session ends by itself after 10 minutes without dictation."
           }
         }
       }
@@ -232,13 +100,13 @@
         }
       }
     },
-    "Jak w systemie (%@)": {
+    "Gotowy, działa bez internetu": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Same as macOS (%@)"
+            "value": "Ready, works offline"
           }
         }
       }
@@ -250,127 +118,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "How to turn on the keyboard"
-          }
-        }
-      }
-    },
-    "Język": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Language"
-          }
-        }
-      }
-    },
-    "Język dyktowania": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dictation language"
-          }
-        }
-      }
-    },
-    "Klawiatura Captylo działa z Captylo Pro.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The Captylo keyboard works with Captylo Pro."
-          }
-        }
-      }
-    },
-    "Klawiatura Captylo działa z Captylo Pro. Zaloguj się w aplikacji Captylo.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The Captylo keyboard works with Captylo Pro. Sign in in the Captylo app."
-          }
-        }
-      }
-    },
-    "Klawiatura Captylo działa z kontem Captylo Pro.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The Captylo keyboard works with a Captylo Pro account."
-          }
-        }
-      }
-    },
-    "Kod z e-maila": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Code from the e-mail"
-          }
-        }
-      }
-    },
-    "Konto": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Account"
-          }
-        }
-      }
-    },
-    "Limit chmury w tym miesiącu jest wyczerpany.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This month's cloud limit is used up."
-          }
-        }
-      }
-    },
-    "Limit chmury w tym miesiącu jest wyczerpany. Captylo użyje modelu lokalnego.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This month's cloud limit is used up. Captylo will use the local model."
-          }
-        }
-      }
-    },
-    "Lokalnie": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Local"
-          }
-        }
-      }
-    },
-    "Masz już Pro.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "You already have Pro."
           }
         }
       }
@@ -397,24 +144,35 @@
         }
       }
     },
-    "Model lokalny jeszcze się przygotowuje, tym razem użyto chmury.": {
+    "Model mowy": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The local model is still being prepared, so the cloud handled this one."
+            "value": "Speech model"
           }
         }
       }
     },
-    "Nagranie jest za duże, aby wysłać je do chmury.": {
+    "Mowę rozpoznaje model na tym iPhonie, bez internetu i bez konta. Trzeba go raz pobrać (około 630 MB, najlepiej przez Wi-Fi).": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The recording is too large to send to the cloud."
+            "value": "A model on this iPhone recognizes your speech, with no internet and no account. It has to be downloaded once (about 630 MB, best over Wi-Fi)."
+          }
+        }
+      }
+    },
+    "Najpierw pobierz model mowy.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download the speech model first."
           }
         }
       }
@@ -441,13 +199,13 @@
         }
       }
     },
-    "Nie udało się odczytać sesji z pęku kluczy. Spróbuj ponownie.": {
+    "Nie udało się pobrać lub uruchomić modelu mowy. Sprawdź internet i wolne miejsce.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Could not read the session from the keychain. Try again."
+            "value": "Could not download or start the speech model. Check your internet connection and free space."
           }
         }
       }
@@ -463,57 +221,24 @@
         }
       }
     },
-    "Nie udało się wysłać kodu. Spróbuj za chwilę.": {
+    "Nie udało się zamienić mowy na tekst. Spróbuj ponownie.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The code could not be sent. Try again in a moment."
+            "value": "Could not turn your speech into text. Try again."
           }
         }
       }
     },
-    "Nie udało się zapisać klucza w pęku kluczy (kod %@).": {
+    "Nie zamykaj aplikacji. Przerwane pobieranie można dokończyć później.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Could not save the key in the keychain (code %@)."
-          }
-        }
-      }
-    },
-    "Nie udało się zapisać klucza w pęku kluczy: %@ (kod %@).": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Could not save the key in the keychain: %1$@ (code %2$@)."
-          }
-        }
-      }
-    },
-    "Nieprawidłowa odpowiedź serwera.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Invalid server response."
-          }
-        }
-      }
-    },
-    "Nieprawidłowy klucz API": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Invalid API key"
+            "value": "Keep the app open. An interrupted download can be finished later."
           }
         }
       }
@@ -551,68 +276,24 @@
         }
       }
     },
-    "Plan: Free": {
+    "Pobieram model mowy… %lld%%": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plan: Free"
+            "value": "Downloading the speech model… %lld%%"
           }
         }
       }
     },
-    "Plan: Pro": {
+    "Pobierz model mowy": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plan: Pro"
-          }
-        }
-      }
-    },
-    "Polski": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Polish"
-          }
-        }
-      }
-    },
-    "Poprzednia płatność wciąż czeka. Zaktualizuj kartę zamiast kupować drugi raz.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The last payment is still pending. Update your card instead of buying again."
-          }
-        }
-      }
-    },
-    "Przekroczono czas oczekiwania na odpowiedź serwera.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The server took too long to respond."
-          }
-        }
-      }
-    },
-    "Przekroczono limit zapytań. Spróbuj ponownie za chwilę.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rate limit reached. Try again in a moment."
+            "value": "Download the speech model"
           }
         }
       }
@@ -628,35 +309,13 @@
         }
       }
     },
-    "Pęk kluczy nie odpowiedział na czas.": {
+    "Przygotowuję model mowy. Za pierwszym razem może to potrwać kilka minut.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The keychain did not respond in time."
-          }
-        }
-      }
-    },
-    "Serwer Captylo nie odpowiada. Spróbuj za chwilę.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The Captylo server is not answering. Try again in a moment."
-          }
-        }
-      }
-    },
-    "Serwer zwrócił pustą transkrypcję.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The server returned an empty transcript."
+            "value": "Preparing the speech model. The first time can take a few minutes."
           }
         }
       }
@@ -668,6 +327,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dictation session"
+          }
+        }
+      }
+    },
+    "Spróbuj ponownie": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try again"
           }
         }
       }
@@ -716,39 +386,6 @@
         }
       }
     },
-    "Ten kod nie pasuje albo wygasł.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This code does not match or has expired."
-          }
-        }
-      }
-    },
-    "To konto nie ma jeszcze subskrypcji.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This account has no subscription yet."
-          }
-        }
-      }
-    },
-    "To nie wygląda na adres e-mail.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "That does not look like an e-mail address."
-          }
-        }
-      }
-    },
     "Usuń": {
       "extractionState": "manual",
       "localizations": {
@@ -771,28 +408,6 @@
         }
       }
     },
-    "Wyloguj": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sign out"
-          }
-        }
-      }
-    },
-    "Wysłaliśmy kod na %@.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "We sent a code to %@."
-          }
-        }
-      }
-    },
     "Wyłącz dyktowanie": {
       "extractionState": "manual",
       "localizations": {
@@ -811,17 +426,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Off"
-          }
-        }
-      }
-    },
-    "Wyślij kod": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Send code"
           }
         }
       }
@@ -855,72 +459,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Stop dictation"
-          }
-        }
-      }
-    },
-    "Zaloguj": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sign in"
-          }
-        }
-      }
-    },
-    "Zaloguj się kontem Captylo. Klawiatura korzysta z chmury Captylo Pro.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sign in with your Captylo account. The keyboard uses the Captylo Pro cloud."
-          }
-        }
-      }
-    },
-    "Zaloguj się ponownie.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Please sign in again."
-          }
-        }
-      }
-    },
-    "Zaloguj się w aplikacji Captylo.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sign in in the Captylo app."
-          }
-        }
-      }
-    },
-    "Zaloguj się, aby dyktować.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sign in to dictate."
-          }
-        }
-      }
-    },
-    "Zmień adres": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Change address"
           }
         }
       }

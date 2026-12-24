@@ -55,13 +55,6 @@ struct ElevenLabsSTT: Sendable {
         try Self.parseText(await upload(request, options: .dictation))
     }
 
-    /// A take with the language the cloud heard (the iOS keyboard checks it when the request
-    /// left the language to auto detect).
-    @concurrent
-    func transcribeDetected(_ request: STTRequest) async throws -> Transcript {
-        try Self.parseTranscript(await upload(request, options: .dictation))
-    }
-
     /// A meeting track: the words with their times (seconds from the start of the file), for
     /// the transcript that replaces the live one. `request.wav` may hold any format Scribe reads
     /// (`options.mimeType`).
@@ -290,37 +283,6 @@ struct ElevenLabsSTT: Sendable {
         let text = (decoded.text ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty else { throw STTError.empty }
         return text
-    }
-
-    /// The text plus `$.language_code` and `$.language_probability` of the answer, as sent
-    /// (the vendor writes ISO 639-3 such as "pol"; `LanguagePolicy` on iOS normalizes it).
-    struct Transcript: Sendable, Equatable {
-        var text: String
-        var languageCode: String?
-        var languageProbability: Double?
-    }
-
-    /// Like `parseText`, keeping the detected language; whitespace-only text is `STTError.empty`.
-    static func parseTranscript(_ data: Data) throws -> Transcript {
-        struct Response: Decodable {
-            let text: String?
-            let language_code: String?
-            let language_probability: Double?
-        }
-        let decoded: Response
-        do {
-            decoded = try JSONDecoder().decode(Response.self, from: data)
-        } catch {
-            throw invalidResponse
-        }
-        let text = (decoded.text ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !text.isEmpty else { throw STTError.empty }
-        let code = decoded.language_code?.trimmingCharacters(in: .whitespacesAndNewlines)
-        return Transcript(
-            text: text,
-            languageCode: (code?.isEmpty ?? true) ? nil : code,
-            languageProbability: decoded.language_probability
-        )
     }
 
     /// One recognized word of a `timestamps_granularity=word` answer, times in seconds.

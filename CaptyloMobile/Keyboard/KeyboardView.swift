@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A dictation keyboard: language chip, a big mic, then globe, space, delete and return. For
+/// A dictation keyboard: the status, a big mic, then globe, space, delete and return. For
 /// typing letters the user switches to another keyboard with the globe.
 @MainActor
 struct KeyboardView: View {
@@ -9,13 +9,8 @@ struct KeyboardView: View {
     var body: some View {
         VStack(spacing: 10) {
             HStack {
-                Button(model.languageMode.shortLabel) {
-                    model.cycleLanguage()
-                }
-                .font(.footnote.weight(.semibold))
-                .frame(minWidth: 52, minHeight: 32)
-                .background(.thinMaterial, in: Capsule())
-                .accessibilityLabel(Text("Język dyktowania"))
+                // Balances the cancel button, so the status stays centered.
+                Color.clear.frame(width: 52, height: 32)
 
                 Spacer(minLength: 8)
                 status
