@@ -7,6 +7,7 @@ struct SharedStore: @unchecked Sendable {
         static let state = "keyboard.state"
         static let heartbeat = "keyboard.heartbeat"
         static let autocorrect = "keyboard.autocorrect"
+        static let spokenEdits = "keyboard.spokenEdits"
         static let consumedTakeID = "keyboard.consumedTakeID"
     }
 
@@ -59,6 +60,12 @@ struct SharedStore: @unchecked Sendable {
     var isAutocorrectOn: Bool {
         get { defaults.object(forKey: Key.autocorrect) as? Bool ?? true }
         nonmutating set { defaults.set(newValue, forKey: Key.autocorrect) }
+    }
+
+    /// Whether "a nie, jednak ..." changes the text (`SpokenEdits`); on unless turned off.
+    var areSpokenEditsOn: Bool {
+        get { defaults.object(forKey: Key.spokenEdits) as? Bool ?? true }
+        nonmutating set { defaults.set(newValue, forKey: Key.spokenEdits) }
     }
 
     /// The last take the keyboard handled (inserted or showed the error of), across keyboard instances.

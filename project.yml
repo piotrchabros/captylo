@@ -150,7 +150,7 @@ targets:
 
   # iOS: the Captylo app that records and transcribes on the phone for the Captylo keyboard
   # (CaptyloMobile/, see the "iOS keyboard" section of docs/architecture.md). Of the Mac code it
-  # compiles only Log.swift; the Mac target is unchanged.
+  # compiles only Log.swift and the shared text rules (SpokenEdits, TextInsertion).
   CaptyloMobile:
     type: application
     platform: iOS
@@ -159,6 +159,8 @@ targets:
       - path: CaptyloMobile/Shared
       - path: CaptyloMobile/Resources
       - path: Captylo/App/Log.swift
+      - path: Captylo/Text/SpokenEdits.swift
+      - path: Captylo/Text/TextInsertion.swift
     dependencies:
       - target: CaptyloKeyboard
       # Only the app links the speech model; a keyboard extension has too little memory for it.
@@ -210,6 +212,8 @@ targets:
       - path: CaptyloMobile/Keyboard/Data
         buildPhase: resources
       - path: CaptyloMobile/Shared
+      - path: Captylo/Text/SpokenEdits.swift
+      - path: Captylo/Text/TextInsertion.swift
       - path: CaptyloMobile/Resources
     entitlements:
       path: CaptyloMobile/Keyboard/CaptyloKeyboard.entitlements

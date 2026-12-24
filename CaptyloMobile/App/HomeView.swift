@@ -6,6 +6,7 @@ struct HomeView: View {
     let model: SpeechModel
     let session: DictationSession
     @Binding var openedFromKeyboard: Bool
+    @State private var areSpokenEditsOn = SharedStore.appGroup().areSpokenEditsOn
     @State private var isAutocorrectOn = SharedStore.appGroup().isAutocorrectOn
 
     var body: some View {
@@ -39,6 +40,16 @@ struct HomeView: View {
                     Text(error).foregroundStyle(.red)
                 }
                 Text("Dopóki sesja trwa, Captylo trzyma mikrofon w tle (pomarańczowa kropka), ale słucha tylko wtedy, gdy stukniesz mikrofon na klawiaturze. Nagranie nie opuszcza telefonu. Sesja kończy się sama po 10 minutach bez dyktowania.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+
+            Section("Dyktowanie") {
+                Toggle("Poprawki głosem", isOn: $areSpokenEditsOn)
+                    .onChange(of: areSpokenEditsOn) { _, isOn in
+                        SharedStore.appGroup().areSpokenEditsOn = isOn
+                    }
+                Text("Powiedz „a nie, jednak na dziesiątą” albo „zmień poprzednie zdanie na…”, a tekst sam się zmieni. Usuń zaraz po zmianie przywraca to, co powiedziano.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }

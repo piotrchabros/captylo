@@ -24,6 +24,23 @@ enum KeySynth {
         await command(KeyboardLayout.keyCodeForC(), name: "Cmd+C")
     }
 
+    /// Delete (Backspace) once: removes the selection a spoken correction made.
+    static func deleteKey() async -> Bool {
+        guard AXIsProcessTrusted() else { return false }
+        let source = CGEventSource(stateID: .privateState)
+        // `kVK_Delete`.
+        guard let down = CGEvent(keyboardEventSource: source, virtualKey: 0x33, keyDown: true),
+              let up = CGEvent(keyboardEventSource: source, virtualKey: 0x33, keyDown: false) else { return false }
+        for event in [down, up] {
+            event.flags = []
+            event.setIntegerValueField(.eventSourceUserData, value: SyntheticEventMarker.value)
+        }
+        down.post(tap: .cghidEventTap)
+        try? await Task.sleep(for: eventGap)
+        up.post(tap: .cghidEventTap)
+        return true
+    }
+
     private static func command(_ keyCode: CGKeyCode, name: String) async -> Bool {
         guard AXIsProcessTrusted() else {
             Log.output.warning("\(name, privacy: .public) not posted: Accessibility not trusted")

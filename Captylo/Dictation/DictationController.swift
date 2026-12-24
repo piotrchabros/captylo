@@ -312,7 +312,9 @@ final class DictationController: RecorderCoordinator {
             // Words spelled out loud replace the misheard word and drop the letters; the pairs
             // are learned after the paste.
             let spelling = SpellingDetector.apply(result.text)
-            let text = env.dictionary.processor.process(spelling.text, language: env.settings.transcriptionLanguage)
+            let said = env.dictionary.processor.process(spelling.text, language: env.settings.transcriptionLanguage)
+            let (text, fieldEdit) = await applySpokenEdits(said, destination: take.destination)
+            try Task.checkCancellation()
             guard !text.isEmpty else {
                 env.toasts.showInfo(DictationError.emptyResult.errorDescription ?? "")
                 discard(take)
@@ -332,7 +334,10 @@ final class DictationController: RecorderCoordinator {
             var finalText = text
             // AI off: no mode and no note. AI on: the row always names the mode, and a note
             // says why there is no AI version (too short, no key, deadline, HTTP error...).
-            if env.settings.aiEnabled {
+            // A change in the field is already exact: the AI would see half a sentence.
+            if let fieldEdit {
+                finalText = fieldEdit.inserted
+            } else if env.settings.aiEnabled {
                 let mode = env.settings.activeMode
                 if Enhancer.shouldSkip(text, kind: mode.kind) {
                     record.applyEnhancement(.skipped(.tooShort), mode: mode.name)
@@ -357,14 +362,21 @@ final class DictationController: RecorderCoordinator {
                     }
                 }
             }
-            record.wordCount = WordCounter.count(finalText)
+            record.wordCount = WordCounter.count(fieldEdit == nil ? finalText : text)
 
             env.sounds.play(.stop)
             hideWidget()
-            await env.pasteWatcher.willPaste()
-            let delivery = await env.output.deliver(finalText, env.settings.outputSettings)
-            if delivery == .pasted {
-                env.pasteWatcher.didPaste(finalText)
+            let delivery: OutputResult
+            if let fieldEdit {
+                // Not watched: the words changed because the user changed their mind, not because
+                // they were misheard, so there is nothing to learn.
+                delivery = await deliver(fieldEdit, said: text)
+            } else {
+                await env.pasteWatcher.willPaste()
+                delivery = await env.output.deliver(finalText, env.settings.outputSettings)
+                if delivery == .pasted {
+                    env.pasteWatcher.didPaste(finalText)
+                }
             }
             lastDeliveredText = finalText
             if case .copiedOnly(let reason) = delivery {
@@ -403,6 +415,32 @@ final class DictationController: RecorderCoordinator {
             }
             persist(record, fileURL: take.fileURL)
         }
+    }
+
+    // MARK: - Spoken corrections
+
+    /// "Na dziewiątą. A nie, jednak na dziesiątą." The text with corrections of its own words
+    /// made; with an edit when the correction is about words already in the field, and then the
+    /// text is what was said (for the history). A note keeps what was said.
+    private func applySpokenEdits(_ said: String, destination: TakeDestination) async -> (text: String, fieldEdit: SpokenEdits.Edit?) {
+        guard destination == .paste, env.settings.spokenEdits, SpokenEdits.mayEdit(said) else { return (said, nil) }
+        if let before = await env.fieldText.textBeforeCaret(),
+           let edit = SpokenEdits.edit(said, before: before), !edit.removed.isEmpty {
+            return (said, edit)
+        }
+        guard let edit = SpokenEdits.edit(said, before: nil) else { return (said, nil) }
+        return (edit.inserted.trimmingCharacters(in: .whitespacesAndNewlines), nil)
+    }
+
+    /// Replaces the words in the field; an app that does not let them be selected gets what was said.
+    private func deliver(_ edit: SpokenEdits.Edit, said: String) async -> OutputResult {
+        guard await env.fieldText.selectBeforeCaret(edit.removed) else {
+            return await env.output.deliver(said, env.settings.outputSettings)
+        }
+        if edit.inserted.isEmpty, await env.fieldText.deleteSelection() {
+            return .pasted
+        }
+        return await env.output.deliver(edit.inserted, env.settings.outputSettings)
     }
 
     // MARK: - Notes

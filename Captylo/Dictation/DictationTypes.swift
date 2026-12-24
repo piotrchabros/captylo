@@ -289,6 +289,16 @@ protocol PasteWatching: AnyObject {
     func flush()
 }
 
+/// Reaches the text already in the focused field for a spoken correction (module Output).
+@MainActor
+protocol FieldTextReplacing: AnyObject {
+    /// The end of the text before the caret; nil when the app does not show it or words are selected.
+    func textBeforeCaret() async -> String?
+    /// Selects `text`, which `textBeforeCaret` ended with; false leaves the caret where it was.
+    func selectBeforeCaret(_ text: String) async -> Bool
+    func deleteSelection() async -> Bool
+}
+
 /// Pasteboard + synthetic Cmd+V (module Output).
 @MainActor
 protocol TextDelivering: AnyObject {

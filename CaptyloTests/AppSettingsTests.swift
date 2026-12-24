@@ -29,6 +29,7 @@ struct AppSettingsTests {
         #expect(settings.restoreClipboard)
         #expect(settings.trailingSpace)
         #expect(settings.paragraphs)
+        #expect(settings.spokenEdits)
         #expect(settings.saveHistory)
         #expect(!settings.menuBarOnly)
         #expect(settings.audioRetentionDays == 0)

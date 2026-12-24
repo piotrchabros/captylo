@@ -89,6 +89,17 @@
         }
       }
     },
+    "Dyktowanie": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dictation"
+          }
+        }
+      }
+    },
     "Dyktowanie jest włączone": {
       "extractionState": "manual",
       "localizations": {
@@ -382,6 +393,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Corrects a word after a space or a mark. Delete right after a correction brings back what you typed and remembers the word."
+          }
+        }
+      }
+    },
+    "Poprawki głosem": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spoken corrections"
+          }
+        }
+      }
+    },
+    "Powiedz „a nie, jednak na dziesiątą” albo „zmień poprzednie zdanie na…”, a tekst sam się zmieni. Usuń zaraz po zmianie przywraca to, co powiedziano.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Say “no, wait, at ten” or “change the last sentence to…” and the text changes. Delete right after a change brings back what you said."
           }
         }
       }

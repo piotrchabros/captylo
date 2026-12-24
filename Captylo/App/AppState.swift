@@ -532,6 +532,7 @@ final class AppState {
                 isEnabled: { settings.learningEnabled },
                 userExcluded: { settings.learningExcludedApps }
             ),
+            fieldText: FieldTextReplacer(),
             output: textOutput,
             widget: widget,
             toasts: toasts,

@@ -24,6 +24,7 @@ final class AppSettings {
         case restoreClipboard
         case trailingSpace
         case paragraphs
+        case spokenEdits
         case saveHistory
         case learningEnabled = "learning.enabled"
         case learningNotifications = "learning.notifications"
@@ -334,6 +335,12 @@ final class AppSettings {
     var paragraphs: Bool {
         get { track(\.paragraphs); return bool(.paragraphs, default: true) }
         set { withMutation(keyPath: \.paragraphs) { defaults.set(newValue, forKey: Key.paragraphs.rawValue) } }
+    }
+
+    /// Whether "a nie, jednak na dziesiątą" changes the text (`SpokenEdits`).
+    var spokenEdits: Bool {
+        get { track(\.spokenEdits); return bool(.spokenEdits, default: true) }
+        set { withMutation(keyPath: \.spokenEdits) { defaults.set(newValue, forKey: Key.spokenEdits.rawValue) } }
     }
 
     /// Snapshot for `TextDelivering.deliver` (restore delay is fixed at 2 s).

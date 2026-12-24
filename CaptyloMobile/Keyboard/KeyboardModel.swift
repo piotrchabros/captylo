@@ -36,6 +36,8 @@ final class KeyboardModel {
     @ObservationIgnored private var learned: Set<String>
     @ObservationIgnored private var names: Set<String> = []
     /// The last correction, while a delete right after it can still take it back.
+    /// A spoken correction, until the next key: delete brings back the words as they were said.
+    @ObservationIgnored private var spokenUndo: (inserted: String, original: String)?
     @ObservationIgnored private var undo: (typed: String, inserted: String)?
     /// The letters typed since the last space: the field's text must end with them before a
     /// correction may replace anything.
@@ -130,6 +132,7 @@ final class KeyboardModel {
         guard let actions else { return }
         if case .space = event {
             endsWithOwnSpace = false
+            spokenUndo = nil
             correctWord(before: " ")
             if typing.spaceTapped(before: actions.textBefore()) {
                 actions.deleteBackward()
@@ -141,6 +144,7 @@ final class KeyboardModel {
             suggest()
             return
         }
+        if case .deleteDown = event {} else { spokenUndo = nil }
         typing.otherKeyTapped()
         switch event {
         case .insert(let text):
@@ -266,6 +270,31 @@ final class KeyboardModel {
         actions.insert(text)
     }
 
+    /// A dictated text, or the change it asks for (`SpokenEdits`).
+    private func insertTake(_ text: String) {
+        let before = actions?.textBefore()
+        let plain = TextInsertion.text(text, before: before)
+        spokenUndo = nil
+        guard store.areSpokenEditsOn, let edit = SpokenEdits.edit(text, before: before) else {
+            enter(plain)
+            return
+        }
+        for _ in edit.removed {
+            actions?.deleteBackward()
+        }
+        enter(edit.inserted)
+        spokenUndo = (edit.inserted, edit.removed + plain)
+    }
+
+    private func undoSpokenEdit() -> Bool {
+        guard let undo = spokenUndo else { return false }
+        spokenUndo = nil
+        // The field may show only the end of a long text.
+        guard !undo.inserted.isEmpty, let before = actions?.textBefore(), before.hasSuffix(undo.inserted) else { return false }
+        replace(undo.inserted, with: undo.original)
+        return true
+    }
+
     /// Delete right after a correction brings back what was typed, and the word is kept from
     /// then on.
     private func undoCorrection() -> Bool {
@@ -304,7 +333,7 @@ final class KeyboardModel {
     private func startDeleting() {
         guard deleteTask == nil else { return }
         endsWithOwnSpace = false
-        if undoCorrection() {
+        if undoSpokenEdit() || undoCorrection() {
             run = ""
         } else {
             actions?.deleteBackward()
@@ -346,7 +375,7 @@ final class KeyboardModel {
                 store.consumedTakeID = state.takeID
                 let fresh = state.finishedAt.map { Date.now.timeIntervalSince($0) <= SharedSession.resultFreshness } ?? false
                 if fresh, state.phase == .done, let text = state.text {
-                    enter(TextInsertion.text(text, before: actions?.textBefore()))
+                    insertTake(text)
                     run = ""
                     undo = nil
                     suggest()

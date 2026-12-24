@@ -172,6 +172,7 @@ struct SettingsView: View {
             GlassToggleRow("Przywracaj schowek", systemImage: "doc.on.clipboard", isOn: $settings.restoreClipboard)
             GlassToggleRow("Spacja po wklejeniu", systemImage: "space", isOn: $settings.trailingSpace)
             GlassToggleRow("Akapity", systemImage: "text.alignleft", isOn: $settings.paragraphs)
+            GlassToggleRow("Poprawki głosem („a nie, jednak…”)", systemImage: "arrow.uturn.backward", isOn: $settings.spokenEdits)
         }
 
         GlassPanel(spacing: 4) {

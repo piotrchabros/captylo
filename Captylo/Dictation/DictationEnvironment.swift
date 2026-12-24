@@ -18,6 +18,8 @@ struct DictationEnvironment {
     let learning: any CorrectionLearning
     /// Watches the pasted text for corrections (Accessibility, read-only).
     let pasteWatcher: any PasteWatching
+    /// Changes text already in the field when the user corrects it aloud.
+    let fieldText: any FieldTextReplacing
     let output: any TextDelivering
     let widget: any RecorderWidgetPresenting
     let toasts: any ToastPresenting

@@ -502,6 +502,7 @@ final class DebugRunner: DebugCommandRunner {
                 "restoreClipboard": settings.restoreClipboard,
                 "trailingSpace": settings.trailingSpace,
                 "paragraphs": settings.paragraphs,
+                "spokenEdits": settings.spokenEdits,
                 "saveHistory": settings.saveHistory,
                 "menuBarOnly": settings.menuBarOnly,
                 "audioRetentionDays": settings.audioRetentionDays,
