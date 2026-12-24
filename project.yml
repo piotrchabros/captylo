@@ -150,7 +150,7 @@ targets:
 
   # iOS: the Captylo app that records and transcribes on the phone for the Captylo keyboard
   # (CaptyloMobile/, see the "iOS keyboard" section of docs/architecture.md). Of the Mac code it
-  # compiles only Log.swift and the shared text rules (SpokenEdits, TextInsertion).
+  # compiles only Log.swift, the shared text rules and the dictionary (the paths below).
   CaptyloMobile:
     type: application
     platform: iOS
@@ -161,6 +161,14 @@ targets:
       - path: Captylo/App/Log.swift
       - path: Captylo/Text/SpokenEdits.swift
       - path: Captylo/Text/TextInsertion.swift
+      - path: Captylo/Text/DictionaryStore.swift
+      - path: Captylo/Text/DictionaryTypes.swift
+      - path: Captylo/Text/DictionaryImportError.swift
+      - path: Captylo/Text/TextProcessor.swift
+      - path: Captylo/Text/ICUPattern.swift
+      - path: Captylo/Transcription/TranscriptionLanguages.swift
+      - path: Captylo/Learning/CorrectionLearner.swift
+      - path: Captylo/Learning/TokenDiff.swift
     dependencies:
       - target: CaptyloKeyboard
       # Only the app links the speech model; a keyboard extension has too little memory for it.
@@ -212,8 +220,17 @@ targets:
       - path: CaptyloMobile/Keyboard/Data
         buildPhase: resources
       - path: CaptyloMobile/Shared
+      - path: Captylo/App/Log.swift
       - path: Captylo/Text/SpokenEdits.swift
       - path: Captylo/Text/TextInsertion.swift
+      - path: Captylo/Text/DictionaryStore.swift
+      - path: Captylo/Text/DictionaryTypes.swift
+      - path: Captylo/Text/DictionaryImportError.swift
+      - path: Captylo/Text/TextProcessor.swift
+      - path: Captylo/Text/ICUPattern.swift
+      - path: Captylo/Transcription/TranscriptionLanguages.swift
+      - path: Captylo/Learning/CorrectionLearner.swift
+      - path: Captylo/Learning/TokenDiff.swift
       - path: CaptyloMobile/Resources
     entitlements:
       path: CaptyloMobile/Keyboard/CaptyloKeyboard.entitlements

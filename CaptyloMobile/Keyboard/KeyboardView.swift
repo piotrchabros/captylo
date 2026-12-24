@@ -27,7 +27,9 @@ struct KeyboardView: View {
 
     private var bar: some View {
         HStack(spacing: 8) {
-            if model.suggestions.isEmpty || isBusy {
+            if let offer = model.offer, !isBusy {
+                teaching(offer)
+            } else if model.suggestions.isEmpty || isBusy {
                 status
                     .font(.footnote)
                     .foregroundStyle(.secondary)
@@ -69,6 +71,33 @@ struct KeyboardView: View {
             .accessibilityLabel(isListening ? Text("Zakończ dyktowanie") : Text("Dyktuj"))
         }
         .padding(.horizontal, 8)
+    }
+
+    /// Asks whether to keep the user's fix of a dictated word for every later take.
+    private func teaching(_ offer: TermCorrection) -> some View {
+        HStack(spacing: 4) {
+            Button {
+                model.offerAccepted()
+            } label: {
+                Text("Zapamiętaj: \(offer.misheard) → \(offer.correct)")
+                    .font(.callout)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.7)
+                    .padding(.horizontal, 8)
+                    .frame(maxWidth: .infinity, minHeight: 38)
+                    .background(Color.accentColor.opacity(0.25), in: RoundedRectangle(cornerRadius: 8))
+                    .contentShape(Rectangle())
+            }
+            Button {
+                model.offerDeclined()
+            } label: {
+                Image(systemName: "xmark")
+                    .frame(width: 38, height: 38)
+                    .contentShape(Rectangle())
+            }
+            .accessibilityLabel(Text("Nie zapamiętuj"))
+        }
+        .foregroundStyle(.primary)
     }
 
     /// Up to three words; the one the next space puts in is filled.

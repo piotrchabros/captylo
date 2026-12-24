@@ -26,6 +26,8 @@ final class KeyboardModel {
     private(set) var suggestions: [String] = []
     /// The one of them that the next space or mark puts in by itself.
     private(set) var correction: String?
+    /// A dictated word the user fixed by hand, to be kept in the dictionary if they tap it.
+    private(set) var offer: TermCorrection?
     var showsGlobe = true
 
     @ObservationIgnored var actions: KeyboardActions?
@@ -35,9 +37,16 @@ final class KeyboardModel {
     /// Words the user kept after a correction, and names from the contacts.
     @ObservationIgnored private var learned: Set<String>
     @ObservationIgnored private var names: Set<String> = []
-    /// The last correction, while a delete right after it can still take it back.
+    @ObservationIgnored private let dictionaryURL: URL
+    /// The correct words of the dictionary: never misheard, and not typing mistakes.
+    @ObservationIgnored private var dictionaryWords: Set<String> = []
+    /// The last takes as they were inserted, newest first, to notice words fixed by hand.
+    @ObservationIgnored private var takes: [String] = []
+    @ObservationIgnored private var declined: Set<TermCorrection> = []
+    @ObservationIgnored private var offerTask: Task<Void, Never>?
     /// A spoken correction, until the next key: delete brings back the words as they were said.
     @ObservationIgnored private var spokenUndo: (inserted: String, original: String)?
+    /// The last correction, while a delete right after it can still take it back.
     @ObservationIgnored private var undo: (typed: String, inserted: String)?
     /// The letters typed since the last space: the field's text must end with them before a
     /// correction may replace anything.
@@ -56,8 +65,9 @@ final class KeyboardModel {
     private static let learnedKey = "autocorrect.learned"
     private static let learnedLimit = 1_000
 
-    init(store: SharedStore) {
+    init(store: SharedStore, dictionaryURL: URL = SharedSession.dictionaryURL) {
         self.store = store
+        self.dictionaryURL = dictionaryURL
         autocorrect = Bundle.main.url(forResource: "lexicon", withExtension: "bin")
             .flatMap(Lexicon.init(url:)).map(Autocorrect.init(lexicon:))
         learned = Set(UserDefaults.standard.stringArray(forKey: Self.learnedKey) ?? [])
@@ -76,6 +86,11 @@ final class KeyboardModel {
         isAutocorrectOn = store.isAutocorrectOn
         run = ""
         undo = nil
+        takes = []
+        offer = nil
+        if actions?.hasFullAccess() ?? false {
+            readDictionary()
+        }
         suggest()
         notifier = DarwinNotifier(names: [SharedSession.stateChanged]) { [weak self] _ in
             self?.syncState()
@@ -94,6 +109,7 @@ final class KeyboardModel {
         notifier = nil
         pollTask?.cancel()
         pollTask = nil
+        offerTask?.cancel()
         stopDeleting()
     }
 
@@ -130,6 +146,8 @@ final class KeyboardModel {
 
     func handle(_ event: KeyEvent) {
         guard let actions else { return }
+        offer = nil
+        defer { watchTakes() }
         if case .space = event {
             endsWithOwnSpace = false
             spokenUndo = nil
@@ -195,6 +213,11 @@ final class KeyboardModel {
 
     // MARK: Autocorrect
 
+    /// The words autocorrect leaves alone.
+    private var kept: Set<String> {
+        learned.union(names).union(dictionaryWords)
+    }
+
     /// The names in the user's contacts are not mistakes.
     func addNames(_ names: [String]) {
         self.names = Set(names.flatMap { $0.lowercased().split(separator: " ").map(String.init) })
@@ -212,6 +235,7 @@ final class KeyboardModel {
         run = ""
         undo = nil
         suggest()
+        watchTakes()
     }
 
     /// The word before the cursor, unless the cursor stands inside a word or the field says no.
@@ -242,7 +266,7 @@ final class KeyboardModel {
             correction = nil
             return
         }
-        let guess = autocorrect.guess(typed, learned: learned.union(names))
+        let guess = autocorrect.guess(typed, learned: kept)
         correction = wasTyped(typed) ? guess.correction : nil
         // With a correction the typed word comes first, so one tap keeps it.
         suggestions = correction == nil ? guess.suggestions : Array(([typed.word] + guess.suggestions).prefix(3))
@@ -257,7 +281,7 @@ final class KeyboardModel {
     private func correctWord(before mark: String) {
         undo = nil
         guard let autocorrect, let typed = wordAtCursor(), wasTyped(typed),
-              let fixed = autocorrect.guess(typed, learned: learned.union(names)).correction else { return }
+              let fixed = autocorrect.guess(typed, learned: kept).correction else { return }
         replace(typed.word, with: fixed)
         undo = (typed.word, fixed + mark)
     }
@@ -277,6 +301,7 @@ final class KeyboardModel {
         spokenUndo = nil
         guard store.areSpokenEditsOn, let edit = SpokenEdits.edit(text, before: before) else {
             enter(plain)
+            takes = Array(([text] + takes).prefix(Self.watchedTakes))
             return
         }
         for _ in edit.removed {
@@ -284,6 +309,8 @@ final class KeyboardModel {
         }
         enter(edit.inserted)
         spokenUndo = (edit.inserted, edit.removed + plain)
+        // What the user changed their mind about is not a misheard word.
+        takes = [edit.inserted]
     }
 
     private func undoSpokenEdit() -> Bool {
@@ -292,6 +319,7 @@ final class KeyboardModel {
         // The field may show only the end of a long text.
         guard !undo.inserted.isEmpty, let before = actions?.textBefore(), before.hasSuffix(undo.inserted) else { return false }
         replace(undo.inserted, with: undo.original)
+        takes = []
         return true
     }
 
@@ -312,11 +340,65 @@ final class KeyboardModel {
         UserDefaults.standard.set(Array(list.suffix(Self.learnedLimit)), forKey: Self.learnedKey)
     }
 
+    // MARK: Teaching the dictionary
+
+    private static let watchedTakes = 5
+
+    private func readDictionary() {
+        let data = DictionaryStore(fileURL: dictionaryURL, paragraphs: false).data
+        let phrases = data.vocabulary + data.replacements.map(\.replacement)
+        dictionaryWords = Set(phrases.flatMap { [$0.lowercased()] + TokenDiff.words($0).map(TokenDiff.key) })
+    }
+
+    /// Looks for a fixed word once the user stops typing.
+    private func watchTakes() {
+        offerTask?.cancel()
+        guard !takes.isEmpty else { return }
+        offerTask = Task { [weak self] in
+            try? await Task.sleep(for: .milliseconds(700))
+            guard !Task.isCancelled else { return }
+            self?.findOffer()
+        }
+    }
+
+    private func findOffer() {
+        guard let actions, actions.hasFullAccess(), let autocorrect else { return }
+        let visible = (actions.textBefore() ?? "") + (actions.textAfter() ?? "")
+        // A message sent right after the fix empties the field: the offer stays.
+        guard !visible.isEmpty else { return }
+        offer = takes.lazy
+            .flatMap { DictionaryTeaching.fixes(delivered: $0, visible: visible, isRealWord: autocorrect.knows) }
+            .first { !declined.contains($0) && !dictionaryWords.contains($0.misheard.lowercased()) }
+    }
+
+    func offerAccepted() {
+        guard let offer else { return }
+        offerDeclined()
+        let error = DictionaryStore(fileURL: dictionaryURL, paragraphs: false).teach(offer)
+        readDictionary()
+        suggestions = []
+        correction = nil
+        let message = Display.message(error ?? String(localized: "Zapamiętałem: \(offer.misheard) → \(offer.correct)"))
+        display = message
+        Task { [weak self] in
+            try? await Task.sleep(for: .seconds(3))
+            guard let self, self.display == message else { return }
+            self.display = self.store.isSessionAlive() ? .ready : .needsSession
+        }
+    }
+
+    /// The same pair is not offered again.
+    func offerDeclined() {
+        if let offer { declined.insert(offer) }
+        offer = nil
+    }
+
     /// The system says the text or the cursor changed.
     func textDidChange() {
         guard let actions else { return }
         typing.systemReportedChange(before: actions.textBefore(), capitalization: actions.capitalization())
         suggest()
+        watchTakes()
     }
 
     private func enter(_ text: String) {

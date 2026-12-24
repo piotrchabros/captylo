@@ -69,6 +69,13 @@ struct Autocorrect: Sendable {
         character == "'" || character == "’"
     }
 
+    /// Whether the word is in the list, in this spelling (capitals aside).
+    func knows(_ word: String) -> Bool {
+        let word = word.trimmingCharacters(in: .punctuationCharacters.union(.symbols)).lowercased()
+        guard let key = Lexicon.key(word), !key.isEmpty else { return false }
+        return lexicon.entries(key).contains { $0.word.lowercased() == word }
+    }
+
     // MARK: Guessing
 
     func guess(_ typed: Typed, learned: Set<String> = [], limit: Int = 3) -> Guess {

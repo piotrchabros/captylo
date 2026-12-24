@@ -196,7 +196,14 @@ final class DictationSession {
             return
         }
         do {
-            let text = try await model.transcriber().transcribe(samples)
+            let heard = try await model.transcriber().transcribe(samples)
+            // Read again for each take: the keyboard may have added a rule meanwhile.
+            let dictionary = DictionaryStore(fileURL: SharedSession.dictionaryURL, paragraphs: false)
+            let rules = dictionary.data.replacements
+            // The user's rules come last: they win over the usual spelling.
+            let text = TextProcessor.applyReplacements(
+                Acronyms(own: rules.map(\.replacement) + dictionary.data.vocabulary).apply(heard), rules: rules
+            )
             guard !Task.isCancelled, status == .transcribing else { return }
             guard !text.isEmpty else {
                 fail(String(localized: "Nic nie usłyszałem."))

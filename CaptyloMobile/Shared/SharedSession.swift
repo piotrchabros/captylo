@@ -20,6 +20,13 @@ enum SharedSession {
     /// a field the user opened much later.
     static let resultFreshness: TimeInterval = 60
 
+    /// The user's words and rules (`DictionaryStore`, the Mac's file format). The app applies them
+    /// to every take; the keyboard adds what the user teaches it. Shared only with full access.
+    static var dictionaryURL: URL {
+        let group = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: appGroup)
+        return (group ?? .documentsDirectory).appending(path: "dictionary.json")
+    }
+
     static func isStartURL(_ url: URL) -> Bool {
         url.scheme?.lowercased() == urlScheme && url.host()?.lowercased() == "keyboard" && url.path() == "/start"
     }

@@ -54,6 +54,15 @@ struct HomeView: View {
                     .foregroundStyle(.secondary)
             }
 
+            Section("Słownik") {
+                NavigationLink("Twoje słowa") {
+                    DictionaryScreen()
+                }
+                Text("Naucz Captylo pisać nazwy po swojemu: popraw podyktowane słowo i stuknij „Zapamiętaj” nad klawiaturą Captylo albo dodaj regułę tutaj.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+
             Section("Pisanie") {
                 Toggle("Autokorekta (polski i angielski)", isOn: $isAutocorrectOn)
                     .onChange(of: isAutocorrectOn) { _, isOn in

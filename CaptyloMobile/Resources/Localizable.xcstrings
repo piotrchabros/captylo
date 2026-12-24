@@ -67,6 +67,17 @@
         }
       }
     },
+    "Co słyszy Captylo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What Captylo hears"
+          }
+        }
+      }
+    },
     "Cyfry i znaki": {
       "extractionState": "manual",
       "localizations": {
@@ -74,6 +85,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Numbers and symbols"
+          }
+        }
+      }
+    },
+    "Dodaj słowo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a word"
           }
         }
       }
@@ -122,6 +144,17 @@
         }
       }
     },
+    "Eksportuj": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export"
+          }
+        }
+      }
+    },
     "Emoji": {
       "extractionState": "manual",
       "localizations": {
@@ -155,6 +188,28 @@
         }
       }
     },
+    "Importuj z pliku": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import from a file"
+          }
+        }
+      }
+    },
+    "Jak ma być zapisane": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How to write it"
+          }
+        }
+      }
+    },
     "Jak włączyć klawiaturę": {
       "extractionState": "manual",
       "localizations": {
@@ -173,6 +228,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Letters"
+          }
+        }
+      }
+    },
+    "Maksymalnie %lld znaków na słowo.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "At most %lld characters per word."
           }
         }
       }
@@ -221,6 +287,17 @@
         }
       }
     },
+    "Na Macu: Słownik > Eksportuj JSON, potem prześlij plik na telefon, na przykład przez AirDrop. Import dodaje reguły i niczego nie usuwa.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On the Mac: Dictionary > Export JSON, then send the file to the phone, for example with AirDrop. An import adds rules and removes nothing."
+          }
+        }
+      }
+    },
     "Najpierw pobierz model mowy.": {
       "extractionState": "manual",
       "localizations": {
@@ -228,6 +305,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Download the speech model first."
+          }
+        }
+      }
+    },
+    "Najprościej podyktuj tu to słowo kilka razy klawiaturą Captylo, każde osobno. Kilka form możesz też wpisać po przecinku.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The easiest way is to dictate the word here a few times with the Captylo keyboard, one take each. You can also type several forms separated by commas."
           }
         }
       }
@@ -243,6 +331,17 @@
         }
       }
     },
+    "Naucz Captylo pisać nazwy po swojemu: popraw podyktowane słowo i stuknij „Zapamiętaj” nad klawiaturą Captylo albo dodaj regułę tutaj.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teach Captylo your spelling of names: fix a dictated word and tap “Remember” above the Captylo keyboard, or add a rule here."
+          }
+        }
+      }
+    },
     "Nic nie usłyszałem.": {
       "extractionState": "manual",
       "localizations": {
@@ -250,6 +349,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "I did not hear anything."
+          }
+        }
+      }
+    },
+    "Nie udało się odczytać pliku.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not read the file."
           }
         }
       }
@@ -287,6 +397,17 @@
         }
       }
     },
+    "Nie udało się zapisać słownika. Zmiany działają tylko do zamknięcia aplikacji.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not save the dictionary. The changes only last until you quit the app."
+          }
+        }
+      }
+    },
     "Nie zamykaj aplikacji. Przerwane pobieranie można dokończyć później.": {
       "extractionState": "manual",
       "localizations": {
@@ -294,6 +415,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Keep the app open. An interrupted download can be finished later."
+          }
+        }
+      }
+    },
+    "Nie zapamiętuj": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Do not remember"
           }
         }
       }
@@ -371,6 +503,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$lld of %2$lld MB downloaded"
+          }
+        }
+      }
+    },
+    "Podaj przynajmniej jedno słowo do zamiany.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter at least one word to replace."
+          }
+        }
+      }
+    },
+    "Podaj tekst zamiany.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter the replacement text."
           }
         }
       }
@@ -485,6 +639,28 @@
         }
       }
     },
+    "Słownik": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dictionary"
+          }
+        }
+      }
+    },
+    "Słowo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Word"
+          }
+        }
+      }
+    },
     "Słucham…": {
       "extractionState": "manual",
       "localizations": {
@@ -503,6 +679,39 @@
           "stringUnit": {
             "state": "translated",
             "value": "Listening… %@"
+          }
+        }
+      }
+    },
+    "To nie jest plik słownika Captylo.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is not a Captylo dictionary file."
+          }
+        }
+      }
+    },
+    "Twoje słowa": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your words"
+          }
+        }
+      }
+    },
+    "U góry pisownia, pod nią to, co Captylo słyszy. Gdy usłyszy taką formę jako całe słowo, wstawi Twoją pisownię.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The spelling is on top, what Captylo hears is under it. When it hears such a form as a whole word, it writes your spelling."
           }
         }
       }
@@ -529,6 +738,17 @@
         }
       }
     },
+    "Wpisz słowo lub frazę.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter a word or phrase."
+          }
+        }
+      }
+    },
     "Wróć do aplikacji, w której piszesz (gest w lewym górnym rogu albo przesunięcie po dolnej krawędzi), i stuknij mikrofon na klawiaturze Captylo.": {
       "extractionState": "manual",
       "localizations": {
@@ -536,6 +756,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Go back to the app you were typing in (the link in the top left corner or a swipe along the bottom edge) and tap the microphone on the Captylo keyboard."
+          }
+        }
+      }
+    },
+    "Wszystkie te słowa są już w słowniku.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All these words are already in the dictionary."
           }
         }
       }
@@ -584,6 +815,59 @@
         }
       }
     },
+    "Zaimportowano %lld nowych pozycji.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Imported %lld new item."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Imported %lld new items."
+                }
+              }
+            }
+          }
+        },
+        "pl": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Zaimportowano %lld nowe pozycje."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Zaimportowano %lld nowych pozycji."
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Zaimportowano %lld nową pozycję."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Zaimportowano %lld nowych pozycji."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "Zakończ dyktowanie": {
       "extractionState": "manual",
       "localizations": {
@@ -591,6 +875,61 @@
           "stringUnit": {
             "state": "translated",
             "value": "Stop dictation"
+          }
+        }
+      }
+    },
+    "Zapamiętaj: %@ → %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remember: %1$@ → %2$@"
+          }
+        }
+      }
+    },
+    "Zapamiętałem: %@ → %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remembered: %1$@ → %2$@"
+          }
+        }
+      }
+    },
+    "Zapisz": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        }
+      }
+    },
+    "np. Captylo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "e.g. Captylo"
+          }
+        }
+      }
+    },
+    "np. kap tylo, kaptilo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "e.g. kap tylo, kaptilo"
           }
         }
       }
@@ -613,6 +952,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Connecting to the server…"
+          }
+        }
+      }
+    },
+    "„%@” jest już używane w innej regule.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” is already used in another rule."
+          }
+        }
+      }
+    },
+    "„%@” jest już w słowniku.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” is already in the dictionary."
           }
         }
       }

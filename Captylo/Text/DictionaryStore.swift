@@ -21,7 +21,7 @@ final class DictionaryStore {
 
     @ObservationIgnored private let fileURL: URL
 
-    init(fileURL: URL = AppPaths.dictionaryJSON, paragraphs: Bool) {
+    init(fileURL: URL, paragraphs: Bool) {
         self.fileURL = fileURL
         self.paragraphs = paragraphs
         let loaded = Self.load(from: fileURL)
