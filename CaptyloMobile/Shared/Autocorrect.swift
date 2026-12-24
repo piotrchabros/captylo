@@ -78,7 +78,9 @@ struct Autocorrect: Sendable {
 
     // MARK: Guessing
 
-    func guess(_ typed: Typed, learned: Set<String> = [], limit: Int = 3) -> Guess {
+    /// - Parameter usual: the user's own frequent words that fit (`WordHabits`), offered before
+    ///   the list's words. They never decide the correction.
+    func guess(_ typed: Typed, learned: Set<String> = [], usual: [String] = [], limit: Int = 3) -> Guess {
         let word = typed.word
         guard let key = Lexicon.key(word), !key.isEmpty, key.count <= 24 else { return Guess() }
         let style = Style(word)
@@ -139,6 +141,7 @@ struct Autocorrect: Sendable {
                 .map(\.word)
                 .filter { accents.isEmpty || $0.lowercased().hasPrefix(lower) }
         }
+        suggestions.insert(contentsOf: usual, at: 0)
         if let correction {
             suggestions.insert(correction, at: 0)
         }

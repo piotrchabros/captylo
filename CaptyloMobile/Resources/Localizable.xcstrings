@@ -56,6 +56,17 @@
         }
       }
     },
+    "Bez zmian": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unchanged"
+          }
+        }
+      }
+    },
     "Captylo nie ma dostępu do mikrofonu. Włącz go w Ustawieniach.": {
       "extractionState": "manual",
       "localizations": {
@@ -166,6 +177,28 @@
         }
       }
     },
+    "Emoji głosem": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Emoji by voice"
+          }
+        }
+      }
+    },
+    "Formalny": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Formal"
+          }
+        }
+      }
+    },
     "Gotowa, czeka na klawiaturę": {
       "extractionState": "manual",
       "localizations": {
@@ -173,6 +206,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ready, waiting for the keyboard"
+          }
+        }
+      }
+    },
+    "Gotowe. Usuń przywraca poprzedni tekst.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done. Delete brings back the previous text."
           }
         }
       }
@@ -221,6 +265,39 @@
         }
       }
     },
+    "Klawiatura liczy słowa, które w niej piszesz, i te najczęstsze podpowiada pierwsze. Zapisuje same słowa, bez zdań, i tylko na tym telefonie. Działa razem z autokorektą.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The keyboard counts the words you type with it and suggests the most frequent ones first. It keeps only words, no sentences, and only on this phone. Works together with autocorrect."
+          }
+        }
+      }
+    },
+    "Klawiatura zapomni je, gdy otworzysz ją następnym razem.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The keyboard forgets them the next time you open it."
+          }
+        }
+      }
+    },
+    "Lista haseł": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "List of phrases"
+          }
+        }
+      }
+    },
     "Litery": {
       "extractionState": "manual",
       "localizations": {
@@ -228,6 +305,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Letters"
+          }
+        }
+      }
+    },
+    "Luźny": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Casual"
           }
         }
       }
@@ -272,6 +360,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Speech model"
+          }
+        }
+      }
+    },
+    "Model stylu jeszcze się pobiera. Spróbuj później.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The style model is still downloading. Try later."
           }
         }
       }
@@ -408,6 +507,17 @@
         }
       }
     },
+    "Nie udało się zmienić stylu, tekst jest bez zmian.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The style could not be changed, the text is as it was."
+          }
+        }
+      }
+    },
     "Nie zamykaj aplikacji. Przerwane pobieranie można dokończyć później.": {
       "extractionState": "manual",
       "localizations": {
@@ -529,6 +639,28 @@
         }
       }
     },
+    "Podpowiadaj najpierw moje słowa": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suggest my words first"
+          }
+        }
+      }
+    },
+    "Podyktowany tekst od razu dostaje wybrany ton. Styl zmienisz też przyciskiem Aa na klawiaturze, a zaznaczony tekst przerobisz, stukając „Formalny” lub „Luźny” nad klawiszami. Usuń zaraz po zmianie przywraca poprzedni tekst. Działa na telefonie, bez internetu, wymaga Apple Intelligence (iPhone 15 Pro lub nowszy, iOS 26). Po polsku model bywa niedokładny, więc sprawdź tekst przed wysłaniem.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dictated text gets the chosen tone right away. You can also change the style with the Aa button on the keyboard, and rewrite selected text by tapping “Formal” or “Casual” above the keys. Delete right after a change brings back the previous text. Works on the phone, without internet, and needs Apple Intelligence (iPhone 15 Pro or later, iOS 26). In Polish the model can be inaccurate, so check the text before you send it."
+          }
+        }
+      }
+    },
     "Polskie litery: przytrzymaj a, c, e, l, n, o, s lub z. Ź wpiszesz też, przytrzymując x.": {
       "extractionState": "manual",
       "localizations": {
@@ -569,6 +701,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Say “no, wait, at ten” or “change the last sentence to…” and the text changes. Delete right after a change brings back what you said."
+          }
+        }
+      }
+    },
+    "Powiedz „wink”, a wstawi się 😉, powiedz „smiley”, a wstawi się 🙂. Własne hasło dodasz w Słowniku: u góry emoji, pod nim słowo.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Say “wink” to get 😉, say “smiley” to get 🙂. Add your own in the Dictionary: the emoji on top, the word below."
           }
         }
       }
@@ -639,6 +782,28 @@
         }
       }
     },
+    "Styl dyktowania": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dictation style"
+          }
+        }
+      }
+    },
+    "Styl tekstu": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Text style"
+          }
+        }
+      }
+    },
     "Słownik": {
       "extractionState": "manual",
       "localizations": {
@@ -683,6 +848,17 @@
         }
       }
     },
+    "Ten iPhone nie obsługuje stylów tekstu.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This iPhone does not support text styles."
+          }
+        }
+      }
+    },
     "To nie jest plik słownika Captylo.": {
       "extractionState": "manual",
       "localizations": {
@@ -690,6 +866,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "This is not a Captylo dictionary file."
+          }
+        }
+      }
+    },
+    "Twoje częste słowa": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your frequent words"
           }
         }
       }
@@ -793,6 +980,17 @@
         }
       }
     },
+    "Włącz Apple Intelligence w Ustawieniach, aby zmieniać styl.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn on Apple Intelligence in Settings to change the style."
+          }
+        }
+      }
+    },
     "Włącz dyktowanie": {
       "extractionState": "manual",
       "localizations": {
@@ -879,6 +1077,17 @@
         }
       }
     },
+    "Zamieniaj nazwy na emoji": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn names into emoji"
+          }
+        }
+      }
+    },
     "Zapamiętaj: %@ → %@": {
       "extractionState": "manual",
       "localizations": {
@@ -908,6 +1117,50 @@
           "stringUnit": {
             "state": "translated",
             "value": "Save"
+          }
+        }
+      }
+    },
+    "Zapomnij moje słowa": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forget my words"
+          }
+        }
+      }
+    },
+    "Zaznacz krótszy tekst (do %lld znaków).": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select a shorter text (up to %lld characters)."
+          }
+        }
+      }
+    },
+    "Zaznaczenie się zmieniło. Zaznacz tekst jeszcze raz.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The selection changed. Select the text again."
+          }
+        }
+      }
+    },
+    "Zmieniam styl…": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Changing the style…"
           }
         }
       }

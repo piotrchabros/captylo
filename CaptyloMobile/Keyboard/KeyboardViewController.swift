@@ -17,6 +17,7 @@ final class KeyboardViewController: UIInputViewController {
             deleteBackward: { [weak self] in self?.textDocumentProxy.deleteBackward() },
             textBefore: { [weak self] in self?.textDocumentProxy.documentContextBeforeInput },
             textAfter: { [weak self] in self?.textDocumentProxy.documentContextAfterInput },
+            selectedText: { [weak self] in self?.textDocumentProxy.selectedText },
             allowsCorrection: { [weak self] in self?.allowsCorrection ?? false },
             capitalization: { [weak self] in self?.capitalization ?? .none },
             nextKeyboard: { [weak self] in self?.advanceToNextInputMode() },
@@ -63,6 +64,11 @@ final class KeyboardViewController: UIInputViewController {
 
     override func textDidChange(_ textInput: (any UITextInput)?) {
         super.textDidChange(textInput)
+        model.textDidChange()
+    }
+
+    override func selectionDidChange(_ textInput: (any UITextInput)?) {
+        super.selectionDidChange(textInput)
         model.textDidChange()
     }
 

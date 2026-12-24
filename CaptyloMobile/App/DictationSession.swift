@@ -201,9 +201,10 @@ final class DictationSession {
             let dictionary = DictionaryStore(fileURL: SharedSession.dictionaryURL, paragraphs: false)
             let rules = dictionary.data.replacements
             // The user's rules come last: they win over the usual spelling.
-            let text = TextProcessor.applyReplacements(
+            let written = TextProcessor.applyReplacements(
                 Acronyms(own: rules.map(\.replacement) + dictionary.data.vocabulary).apply(heard), rules: rules
             )
+            let text = store.isSpokenEmojiOn ? SpokenEmoji.apply(written) : written
             guard !Task.isCancelled, status == .transcribing else { return }
             guard !text.isEmpty else {
                 fail(String(localized: "Nic nie usłyszałem."))

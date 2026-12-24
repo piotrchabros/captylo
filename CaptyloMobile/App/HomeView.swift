@@ -6,7 +6,12 @@ struct HomeView: View {
     let model: SpeechModel
     let session: DictationSession
     @Binding var openedFromKeyboard: Bool
+    @Environment(\.scenePhase) private var scenePhase
     @State private var areSpokenEditsOn = SharedStore.appGroup().areSpokenEditsOn
+    @State private var areWordHabitsOn = SharedStore.appGroup().areWordHabitsOn
+    @State private var areHabitsForgotten = false
+    @State private var isSpokenEmojiOn = SharedStore.appGroup().isSpokenEmojiOn
+    @State private var textStyle = SharedStore.appGroup().textStyle
     @State private var isAutocorrectOn = SharedStore.appGroup().isAutocorrectOn
 
     var body: some View {
@@ -54,6 +59,41 @@ struct HomeView: View {
                     .foregroundStyle(.secondary)
             }
 
+            Section("Emoji głosem") {
+                Toggle("Zamieniaj nazwy na emoji", isOn: $isSpokenEmojiOn)
+                    .onChange(of: isSpokenEmojiOn) { _, isOn in
+                        SharedStore.appGroup().isSpokenEmojiOn = isOn
+                    }
+                NavigationLink("Lista haseł") {
+                    List(SpokenEmoji.all) { item in
+                        LabeledContent {
+                            Text(verbatim: item.emoji)
+                        } label: {
+                            Text(verbatim: item.example)
+                            Text(verbatim: (item.phrases.dropFirst() + item.names.map { "emoji \($0)" }).joined(separator: ", "))
+                        }
+                    }
+                    .navigationTitle("Emoji głosem")
+                }
+                Text("Powiedz „wink”, a wstawi się 😉, powiedz „smiley”, a wstawi się 🙂. Własne hasło dodasz w Słowniku: u góry emoji, pod nim słowo.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+
+            Section("Styl tekstu") {
+                Picker("Styl dyktowania", selection: $textStyle) {
+                    ForEach(TextStyle.allCases, id: \.self) { style in
+                        Text(verbatim: style.name).tag(style)
+                    }
+                }
+                .onChange(of: textStyle) { _, style in
+                    SharedStore.appGroup().textStyle = style
+                }
+                Text("Podyktowany tekst od razu dostaje wybrany ton. Styl zmienisz też przyciskiem Aa na klawiaturze, a zaznaczony tekst przerobisz, stukając „Formalny” lub „Luźny” nad klawiszami. Usuń zaraz po zmianie przywraca poprzedni tekst. Działa na telefonie, bez internetu, wymaga Apple Intelligence (iPhone 15 Pro lub nowszy, iOS 26). Po polsku model bywa niedokładny, więc sprawdź tekst przed wysłaniem.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+
             Section("Słownik") {
                 NavigationLink("Twoje słowa") {
                     DictionaryScreen()
@@ -73,6 +113,23 @@ struct HomeView: View {
                     .foregroundStyle(.secondary)
             }
 
+            Section("Twoje częste słowa") {
+                Toggle("Podpowiadaj najpierw moje słowa", isOn: $areWordHabitsOn)
+                    .onChange(of: areWordHabitsOn) { _, isOn in
+                        SharedStore.appGroup().areWordHabitsOn = isOn
+                    }
+                Button("Zapomnij moje słowa", role: .destructive) {
+                    SharedStore.appGroup().habitsCleared = .now
+                    areHabitsForgotten = true
+                }
+                if areHabitsForgotten {
+                    Text("Klawiatura zapomni je, gdy otworzysz ją następnym razem.")
+                }
+                Text("Klawiatura liczy słowa, które w niej piszesz, i te najczęstsze podpowiada pierwsze. Zapisuje same słowa, bez zdań, i tylko na tym telefonie. Działa razem z autokorektą.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+
             Section("Jak włączyć klawiaturę") {
                 Text("1. Ustawienia > Ogólne > Klawiatura > Klawiatury > Dodaj nową klawiaturę > Captylo.")
                 Text("2. Stuknij Captylo na liście i włącz „Pozwól na pełny dostęp”. Bez niego klawiatura nie połączy się z aplikacją.")
@@ -84,6 +141,10 @@ struct HomeView: View {
                     }
                 }
             }
+        }
+        .onChange(of: scenePhase) { _, phase in
+            // The keyboard may have changed it meanwhile.
+            if phase == .active { textStyle = SharedStore.appGroup().textStyle }
         }
         .onChange(of: model.isBusy, initial: true) { _, busy in
             // A locked phone would suspend the app and pause the download.

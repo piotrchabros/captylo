@@ -248,7 +248,7 @@ final class KeyGridView: UIView {
     }
 }
 
-private enum KeyColor {
+enum KeyColor {
     static let letter = UIColor { traits in
         traits.userInterfaceStyle == .dark ? UIColor(white: 0.42, alpha: 1) : .white
     }

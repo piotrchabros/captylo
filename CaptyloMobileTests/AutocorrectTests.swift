@@ -33,6 +33,19 @@ struct AutocorrectTests {
         #expect(try correction("zolw", learned: ["zolw"]) == nil)
     }
 
+    @Test func offersTheUsersWordsFirst() throws {
+        let url = try #require(Bundle(for: Token.self).url(forResource: "lexicon", withExtension: "bin"))
+        let autocorrect = Autocorrect(lexicon: try #require(Lexicon(url: url)))
+        let typed = Autocorrect.Typed(word: "Pro", context: [], startsSentence: true)
+        let guess = autocorrect.guess(typed, usual: ["prototyp", "Prozac"])
+        #expect(Array(guess.suggestions.prefix(2)) == ["Prototyp", "Prozac"])
+        #expect(guess.suggestions.count == 3)
+        // The correction does not change and stays in front.
+        let fixed = autocorrect.guess(Autocorrect.Typed(word: "zolw", context: [], startsSentence: false), usual: ["zolwik"])
+        #expect(fixed.correction == "żółw")
+        #expect(fixed.suggestions.first == "żółw")
+    }
+
     @Test func knowsWhichLettersComeNext() throws {
         let url = try #require(Bundle(for: Token.self).url(forResource: "lexicon", withExtension: "bin"))
         let autocorrect = Autocorrect(lexicon: try #require(Lexicon(url: url)))

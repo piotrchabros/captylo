@@ -50,7 +50,7 @@ struct EmojiPanel: View {
                 Button {
                     onEvent(.page(.letters))
                 } label: {
-                    Text(verbatim: "ABC").frame(width: 48, height: 40)
+                    KeyFace { Text(verbatim: "ABC").font(.system(size: 16)) }.frame(width: 56)
                 }
                 .accessibilityLabel(Text("Litery"))
                 ForEach(sections.indices, id: \.self) { index in
@@ -60,14 +60,14 @@ struct EmojiPanel: View {
                         } label: {
                             Image(systemName: index == 0 ? "clock" : EmojiCatalog.icons[(index - 1) % EmojiCatalog.icons.count])
                                 .font(.system(size: 15))
-                                .frame(maxWidth: .infinity, minHeight: 40)
+                                .frame(minWidth: 0, maxWidth: .infinity, minHeight: 44)
                                 .foregroundStyle(index == section ? Color.accentColor : Color.secondary)
+                                .touchable()
                         }
                     }
                 }
-                Image(systemName: "delete.left")
-                    .frame(width: 48, height: 40)
-                    .contentShape(Rectangle())
+                KeyFace { Image(systemName: "delete.left").font(.system(size: 18)) }
+                    .frame(width: 56)
                     .gesture(
                         DragGesture(minimumDistance: 0)
                             .updating($isDeleting) { _, isDeleting, _ in isDeleting = true }
@@ -84,7 +84,22 @@ struct EmojiPanel: View {
                     .accessibilityAddTraits(.isButton)
             }
             .foregroundStyle(.primary)
+            .buttonStyle(KeyButtonStyle())
         }
+    }
+}
+
+/// Drawn like the function keys of `KeyGridView`, at the height of a full key row.
+private struct KeyFace<Content: View>: View {
+    @ViewBuilder let content: Content
+
+    var body: some View {
+        content
+            .frame(maxWidth: .infinity)
+            .frame(height: 38)
+            .background(Color(uiColor: KeyColor.function), in: RoundedRectangle(cornerRadius: 5))
+            .padding(3)
+            .touchable()
     }
 }
 

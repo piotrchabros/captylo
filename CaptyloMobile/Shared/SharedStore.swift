@@ -8,6 +8,10 @@ struct SharedStore: @unchecked Sendable {
         static let heartbeat = "keyboard.heartbeat"
         static let autocorrect = "keyboard.autocorrect"
         static let spokenEdits = "keyboard.spokenEdits"
+        static let wordHabits = "keyboard.wordHabits"
+        static let habitsCleared = "keyboard.habitsCleared"
+        static let spokenEmoji = "keyboard.spokenEmoji"
+        static let textStyle = "keyboard.textStyle"
         static let consumedTakeID = "keyboard.consumedTakeID"
     }
 
@@ -66,6 +70,31 @@ struct SharedStore: @unchecked Sendable {
     var areSpokenEditsOn: Bool {
         get { defaults.object(forKey: Key.spokenEdits) as? Bool ?? true }
         nonmutating set { defaults.set(newValue, forKey: Key.spokenEdits) }
+    }
+
+    /// Whether the keyboard counts typed words and offers the usual ones first (`WordHabits`).
+    var areWordHabitsOn: Bool {
+        get { defaults.object(forKey: Key.wordHabits) as? Bool ?? true }
+        nonmutating set { defaults.set(newValue, forKey: Key.wordHabits) }
+    }
+
+    /// When the user asked in the app to forget the words. The keyboard keeps them where the app
+    /// cannot reach, and forgets them the next time it opens.
+    var habitsCleared: Date? {
+        get { defaults.object(forKey: Key.habitsCleared) as? Date }
+        nonmutating set { defaults.set(newValue, forKey: Key.habitsCleared) }
+    }
+
+    /// Whether "wink" writes 😉 (`SpokenEmoji`); on unless turned off.
+    var isSpokenEmojiOn: Bool {
+        get { defaults.object(forKey: Key.spokenEmoji) as? Bool ?? true }
+        nonmutating set { defaults.set(newValue, forKey: Key.spokenEmoji) }
+    }
+
+    /// The tone every dictated text gets (`TextStyle`); `plain` until the user picks one.
+    var textStyle: TextStyle {
+        get { defaults.string(forKey: Key.textStyle).flatMap(TextStyle.init(rawValue:)) ?? .plain }
+        nonmutating set { defaults.set(newValue.rawValue, forKey: Key.textStyle) }
     }
 
     /// The last take the keyboard handled (inserted or showed the error of), across keyboard instances.

@@ -10,6 +10,8 @@ struct KeyboardActions {
     var textBefore: @MainActor () -> String?
     /// The text after the cursor, under the same limits.
     var textAfter: @MainActor () -> String?
+    /// The selected text; typing replaces it.
+    var selectedText: @MainActor () -> String?
     /// False in e-mail and address fields and where the app turned correction off.
     var allowsCorrection: @MainActor () -> Bool
     /// How the field wants capitals.

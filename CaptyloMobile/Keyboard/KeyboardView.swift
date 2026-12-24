@@ -27,7 +27,11 @@ struct KeyboardView: View {
 
     private var bar: some View {
         HStack(spacing: 8) {
-            if let offer = model.offer, !isBusy {
+            if !isBusy, !isMessage, model.selection != nil {
+                styles(TextStyle.rewriting, picked: nil)
+            } else if !isBusy, model.isChoosingStyle {
+                styles(TextStyle.allCases, picked: model.style)
+            } else if let offer = model.offer, !isBusy {
                 teaching(offer)
             } else if model.suggestions.isEmpty || isBusy {
                 status
@@ -52,13 +56,27 @@ struct KeyboardView: View {
                 .accessibilityLabel(Text("Anuluj"))
             }
 
+            if model.canStyle, !isBusy, model.selection == nil {
+                Button {
+                    model.styleButtonTapped()
+                } label: {
+                    Image(systemName: "textformat")
+                        .font(.system(size: 16, weight: .medium))
+                        .foregroundStyle(model.style == .plain ? Color.primary : Color.accentColor)
+                        .frame(width: 40, height: 38)
+                        .touchable()
+                }
+                .accessibilityLabel(Text("Styl tekstu"))
+                .accessibilityValue(Text(verbatim: model.style.name))
+            }
+
             Button {
                 model.micTapped()
             } label: {
                 ZStack {
                     Capsule()
                         .fill(isListening ? Color.red : Color.accentColor)
-                    if model.display == .transcribing {
+                    if model.display == .transcribing || model.display == .rewriting {
                         ProgressView().tint(.white)
                     } else {
                         Image(systemName: isListening ? "stop.fill" : "mic.fill")
@@ -71,6 +89,30 @@ struct KeyboardView: View {
             .accessibilityLabel(isListening ? Text("Zakończ dyktowanie") : Text("Dyktuj"))
         }
         .padding(.horizontal, 8)
+        .buttonStyle(KeyButtonStyle())
+    }
+
+    /// The tones to pick from: for the selected text, or for every take.
+    private func styles(_ styles: [TextStyle], picked: TextStyle?) -> some View {
+        HStack(spacing: 4) {
+            ForEach(styles, id: \.self) { style in
+                Button {
+                    model.styleTapped(style)
+                } label: {
+                    Text(verbatim: style.name)
+                        .font(.callout)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.6)
+                        .padding(.horizontal, 4)
+                        .frame(maxWidth: .infinity, minHeight: 38)
+                        .background(style == picked ? Color.accentColor.opacity(0.25) : Color(uiColor: KeyColor.function), in: RoundedRectangle(cornerRadius: 8))
+                        .contentShape(Rectangle())
+                }
+                .foregroundStyle(.primary)
+                .accessibilityAddTraits(style == picked ? .isSelected : [])
+            }
+        }
+        .frame(maxWidth: .infinity)
     }
 
     /// Asks whether to keep the user's fix of a dictated word for every later take.
@@ -137,6 +179,8 @@ struct KeyboardView: View {
             }
         case .transcribing:
             Text("Przepisuję…")
+        case .rewriting:
+            Text("Zmieniam styl…")
         case .message(let text):
             Text(text)
         }
@@ -147,13 +191,36 @@ struct KeyboardView: View {
         return false
     }
 
+    /// An answer to the last tap comes before the styles of a selection.
+    private var isMessage: Bool {
+        if case .message = model.display { return true }
+        return false
+    }
+
     private var isBusy: Bool {
-        isListening || model.display == .transcribing
+        isListening || model.display == .transcribing || model.display == .rewriting
     }
 
     /// "0:07", minutes and seconds.
     static func elapsed(from start: Date, to now: Date) -> String {
         let seconds = max(0, Int(now.timeIntervalSince(start)))
         return String(format: "%d:%02d", seconds / 60, seconds % 60)
+    }
+}
+
+/// Every button of the keyboard. A style of its own, because the system's "Kształty przycisków"
+/// (Button Shapes) pads the default one: the emoji row then grew wider than the screen and lost
+/// its ABC and delete.
+struct KeyButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .opacity(configuration.isPressed ? 0.5 : 1)
+    }
+}
+
+extension View {
+    /// Takes touches on the whole frame: iOS drops them on fully clear parts of a keyboard.
+    func touchable() -> some View {
+        background(Color.gray.opacity(0.01)).contentShape(Rectangle())
     }
 }

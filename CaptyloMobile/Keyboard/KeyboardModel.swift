@@ -16,6 +16,8 @@ final class KeyboardModel {
         case ready
         case listening(since: Date)
         case transcribing
+        /// The tone of a take or of the selected text is being changed (`TextRewriter`).
+        case rewriting
         /// An error or a hint, until the next tap.
         case message(String)
     }
@@ -28,6 +30,14 @@ final class KeyboardModel {
     private(set) var correction: String?
     /// A dictated word the user fixed by hand, to be kept in the dictionary if they tap it.
     private(set) var offer: TermCorrection?
+    /// The tone of every take.
+    private(set) var style = TextStyle.plain
+    /// The bar shows the styles to pick from.
+    private(set) var isChoosingStyle = false
+    /// The selected text, which a style in the bar rewrites.
+    private(set) var selection: String?
+    /// False on phones without Apple Intelligence.
+    let canStyle = TextRewriter.isSupported
     var showsGlobe = true
 
     @ObservationIgnored var actions: KeyboardActions?
@@ -37,6 +47,10 @@ final class KeyboardModel {
     /// Words the user kept after a correction, and names from the contacts.
     @ObservationIgnored private var learned: Set<String>
     @ObservationIgnored private var names: Set<String> = []
+    /// The words typed most, counted here.
+    @ObservationIgnored private var habits: WordHabits
+    @ObservationIgnored private var areHabitsOn = true
+    @ObservationIgnored private var unsavedHabits = 0
     @ObservationIgnored private let dictionaryURL: URL
     /// The correct words of the dictionary: never misheard, and not typing mistakes.
     @ObservationIgnored private var dictionaryWords: Set<String> = []
@@ -44,10 +58,16 @@ final class KeyboardModel {
     @ObservationIgnored private var takes: [String] = []
     @ObservationIgnored private var declined: Set<TermCorrection> = []
     @ObservationIgnored private var offerTask: Task<Void, Never>?
-    /// A spoken correction, until the next key: delete brings back the words as they were said.
+    @ObservationIgnored private var rewriteTask: Task<Void, Never>?
+    /// The take being rewritten: it must reach the field even when the rewriting fails.
+    @ObservationIgnored private var pendingTake: String?
+    /// A spoken correction or a changed tone, until the next key: delete brings back the words
+    /// as they were.
     @ObservationIgnored private var spokenUndo: (inserted: String, original: String)?
     /// The last correction, while a delete right after it can still take it back.
     @ObservationIgnored private var undo: (typed: String, inserted: String)?
+    /// The word that correction put in.
+    @ObservationIgnored private var corrected = ""
     /// The letters typed since the last space: the field's text must end with them before a
     /// correction may replace anything.
     @ObservationIgnored private var run = ""
@@ -64,6 +84,8 @@ final class KeyboardModel {
     @ObservationIgnored private var wordStart: (polish: [Double], english: [Double])?
     private static let learnedKey = "autocorrect.learned"
     private static let learnedLimit = 1_000
+    private static let habitsKey = "autocorrect.habits"
+    private static let habitsClearedKey = "autocorrect.habitsCleared"
 
     init(store: SharedStore, dictionaryURL: URL = SharedSession.dictionaryURL) {
         self.store = store
@@ -71,6 +93,8 @@ final class KeyboardModel {
         autocorrect = Bundle.main.url(forResource: "lexicon", withExtension: "bin")
             .flatMap(Lexicon.init(url:)).map(Autocorrect.init(lexicon:))
         learned = Set(UserDefaults.standard.stringArray(forKey: Self.learnedKey) ?? [])
+        habits = UserDefaults.standard.data(forKey: Self.habitsKey)
+            .flatMap { try? JSONDecoder().decode(WordHabits.self, from: $0) } ?? WordHabits()
         if let lexicon = autocorrect?.lexicon {
             Task { [weak self] in
                 let start = await Task.detached(priority: .utility) { lexicon.nextLetters([]) }.value
@@ -84,6 +108,15 @@ final class KeyboardModel {
         typing.page = startsWithNumbers ? .numbers : .letters
         syncShift()
         isAutocorrectOn = store.isAutocorrectOn
+        areHabitsOn = store.areWordHabitsOn
+        if let cleared = store.habitsCleared, cleared != UserDefaults.standard.object(forKey: Self.habitsClearedKey) as? Date {
+            habits = WordHabits()
+            saveHabits()
+            UserDefaults.standard.set(cleared, forKey: Self.habitsClearedKey)
+        }
+        style = store.textStyle
+        isChoosingStyle = false
+        syncSelection()
         run = ""
         undo = nil
         takes = []
@@ -111,12 +144,22 @@ final class KeyboardModel {
         pollTask = nil
         offerTask?.cancel()
         stopDeleting()
+        if unsavedHabits > 0 { saveHabits() }
+        rewriteTask?.cancel()
+        rewriteTask = nil
+        if pendingTake != nil {
+            // Not inserted yet: the keyboard's next appearance takes it again while it is fresh.
+            pendingTake = nil
+            store.consumedTakeID -= 1
+        }
+        if display == .rewriting { display = .needsSession }
     }
 
     // MARK: Taps
 
     func micTapped() {
         guard let actions else { return }
+        isChoosingStyle = false
         guard actions.hasFullAccess() else {
             display = .needsFullAccess
             return
@@ -125,7 +168,7 @@ final class KeyboardModel {
         case .listening:
             DarwinNotifier.post(SessionCommand.stop.notificationName)
             display = .transcribing
-        case .transcribing:
+        case .transcribing, .rewriting:
             return
         default:
             if store.isSessionAlive() {
@@ -138,6 +181,12 @@ final class KeyboardModel {
     }
 
     func cancelTapped() {
+        if display == .rewriting {
+            // The take stays as dictated, the selection as it was.
+            rewriteTask?.cancel()
+            finishRewriting(takeAs: nil, isCancelled: true)
+            return
+        }
         DarwinNotifier.post(SessionCommand.cancel.notificationName)
         display = store.isSessionAlive() ? .ready : .needsSession
     }
@@ -147,6 +196,7 @@ final class KeyboardModel {
     func handle(_ event: KeyEvent) {
         guard let actions else { return }
         offer = nil
+        isChoosingStyle = false
         defer { watchTakes() }
         if case .space = event {
             endsWithOwnSpace = false
@@ -230,6 +280,7 @@ final class KeyboardModel {
             learn(suggestion)
         }
         replace(typed.word, with: suggestion)
+        count(suggestion, startsSentence: typed.startsSentence)
         enter(" ")
         endsWithOwnSpace = true
         run = ""
@@ -266,7 +317,8 @@ final class KeyboardModel {
             correction = nil
             return
         }
-        let guess = autocorrect.guess(typed, learned: kept)
+        let usual = areHabitsOn ? habits.matches(typed.word) : []
+        let guess = autocorrect.guess(typed, learned: kept, usual: usual)
         correction = wasTyped(typed) ? guess.correction : nil
         // With a correction the typed word comes first, so one tap keeps it.
         suggestions = correction == nil ? guess.suggestions : Array(([typed.word] + guess.suggestions).prefix(3))
@@ -280,10 +332,30 @@ final class KeyboardModel {
 
     private func correctWord(before mark: String) {
         undo = nil
-        guard let autocorrect, let typed = wordAtCursor(), wasTyped(typed),
-              let fixed = autocorrect.guess(typed, learned: kept).correction else { return }
+        guard let autocorrect, let typed = wordAtCursor(), wasTyped(typed) else { return }
+        guard let fixed = autocorrect.guess(typed, learned: kept).correction else {
+            count(typed.word, startsSentence: typed.startsSentence)
+            return
+        }
+        count(fixed, startsSentence: typed.startsSentence)
         replace(typed.word, with: fixed)
         undo = (typed.word, fixed + mark)
+        corrected = fixed
+    }
+
+    /// A finished word, once per use.
+    private func count(_ word: String, startsSentence: Bool) {
+        guard areHabitsOn, let autocorrect else { return }
+        habits.add(word, isKnown: autocorrect.knows(word), startsSentence: startsSentence)
+        unsavedHabits += 1
+        // iOS may end the keyboard without a word.
+        if unsavedHabits >= 20 { saveHabits() }
+    }
+
+    private func saveHabits() {
+        unsavedHabits = 0
+        guard let data = try? JSONEncoder().encode(habits) else { return }
+        UserDefaults.standard.set(data, forKey: Self.habitsKey)
     }
 
     private func replace(_ word: String, with text: String) {
@@ -300,8 +372,12 @@ final class KeyboardModel {
         let plain = TextInsertion.text(text, before: before)
         spokenUndo = nil
         guard store.areSpokenEditsOn, let edit = SpokenEdits.edit(text, before: before) else {
-            enter(plain)
-            takes = Array(([text] + takes).prefix(Self.watchedTakes))
+            if canStyle, style != .plain {
+                rewriteTake(text)
+            } else {
+                enter(plain)
+                takes = Array(([text] + takes).prefix(Self.watchedTakes))
+            }
             return
         }
         for _ in edit.removed {
@@ -311,6 +387,105 @@ final class KeyboardModel {
         spokenUndo = (edit.inserted, edit.removed + plain)
         // What the user changed their mind about is not a misheard word.
         takes = [edit.inserted]
+    }
+
+    // MARK: Style
+
+    func styleButtonTapped() {
+        if case .message = display { restoreDisplay() }
+        isChoosingStyle.toggle()
+    }
+
+    /// With a selection the style changes that text once; without one it is the tone of every
+    /// take from now on.
+    func styleTapped(_ picked: TextStyle) {
+        isChoosingStyle = false
+        if picked != .plain, let hint = TextRewriter.hint {
+            show(hint)
+            return
+        }
+        if let selection {
+            rewriteSelection(selection, style: picked)
+        } else {
+            style = picked
+            store.textStyle = picked
+        }
+    }
+
+    private func rewriteTake(_ text: String) {
+        pendingTake = text
+        display = .rewriting
+        rewriteTask = Task { [weak self, style] in
+            let changed = await TextRewriter.rewritten(text, style: style)
+            guard !Task.isCancelled else { return }
+            self?.finishRewriting(takeAs: changed)
+        }
+    }
+
+    /// Puts the pending take in, as dictated when there is no changed text.
+    private func finishRewriting(takeAs changed: String?, isCancelled: Bool = false) {
+        rewriteTask = nil
+        restoreDisplay()
+        guard let take = pendingTake else { return }
+        pendingTake = nil
+        let before = actions?.textBefore()
+        let plain = TextInsertion.text(take, before: before)
+        run = ""
+        undo = nil
+        if let changed {
+            let inserted = TextInsertion.text(changed, before: before)
+            enter(inserted)
+            spokenUndo = inserted == plain ? nil : (inserted, plain)
+            // Words the model chose are not misheard ones.
+            takes = []
+        } else {
+            enter(plain)
+            takes = Array(([take] + takes).prefix(Self.watchedTakes))
+            if !isCancelled {
+                show(String(localized: "Nie udało się zmienić stylu, tekst jest bez zmian."))
+            }
+        }
+        suggest()
+    }
+
+    private func rewriteSelection(_ text: String, style: TextStyle) {
+        guard text.count <= TextStyle.maxLength else {
+            show(String(localized: "Zaznacz krótszy tekst (do \(TextStyle.maxLength) znaków)."))
+            return
+        }
+        display = .rewriting
+        rewriteTask = Task { [weak self] in
+            let changed = await TextRewriter.rewritten(text, style: style)
+            guard !Task.isCancelled, let self else { return }
+            self.rewriteTask = nil
+            self.restoreDisplay()
+            guard let changed else {
+                self.show(String(localized: "Nie udało się zmienić stylu, tekst jest bez zmian."))
+                return
+            }
+            // The user may have moved on meanwhile.
+            guard self.actions?.selectedText() == text else {
+                self.show(String(localized: "Zaznaczenie się zmieniło. Zaznacz tekst jeszcze raz."))
+                return
+            }
+            // Spaces around the selected words stay where they were.
+            let inserted = String(text.prefix { $0.isWhitespace }) + changed
+                + String(text.reversed().prefix { $0.isWhitespace }.reversed())
+            self.selection = nil
+            self.run = ""
+            self.undo = nil
+            self.takes = []
+            self.enter(inserted)
+            self.spokenUndo = (inserted, text)
+            self.show(String(localized: "Gotowe. Usuń przywraca poprzedni tekst."))
+            self.suggest()
+        }
+    }
+
+    private func syncSelection() {
+        let text = canStyle ? actions?.selectedText() : nil
+        let fresh = (text ?? "").contains { !$0.isWhitespace } ? text : nil
+        if fresh != selection { selection = fresh }
     }
 
     private func undoSpokenEdit() -> Bool {
@@ -331,6 +506,10 @@ final class KeyboardModel {
         guard let before = actions?.textBefore(), before.hasSuffix(undo.inserted) else { return false }
         replace(undo.inserted, with: undo.typed)
         learn(undo.typed)
+        if areHabitsOn {
+            habits.remove(corrected)
+            unsavedHabits += 1
+        }
         return true
     }
 
@@ -380,11 +559,28 @@ final class KeyboardModel {
         correction = nil
         let message = Display.message(error ?? String(localized: "Zapamiętałem: \(offer.misheard) → \(offer.correct)"))
         display = message
+        fade(message)
+    }
+
+    private func show(_ text: String) {
+        display = .message(text)
+        fade(.message(text))
+    }
+
+    private func fade(_ message: Display) {
         Task { [weak self] in
             try? await Task.sleep(for: .seconds(3))
             guard let self, self.display == message else { return }
-            self.display = self.store.isSessionAlive() ? .ready : .needsSession
+            self.restoreDisplay()
         }
+    }
+
+    private func restoreDisplay() {
+        guard actions?.hasFullAccess() ?? false else {
+            display = .needsFullAccess
+            return
+        }
+        display = store.isSessionAlive() ? .ready : .needsSession
     }
 
     /// The same pair is not offered again.
@@ -396,6 +592,7 @@ final class KeyboardModel {
     /// The system says the text or the cursor changed.
     func textDidChange() {
         guard let actions else { return }
+        syncSelection()
         typing.systemReportedChange(before: actions.textBefore(), capitalization: actions.capitalization())
         suggest()
         watchTakes()
@@ -441,6 +638,8 @@ final class KeyboardModel {
     // MARK: State
 
     private func syncState() {
+        // The take or the selection comes first; `restoreDisplay` catches up after it.
+        guard display != .rewriting else { return }
         guard actions?.hasFullAccess() ?? false else {
             display = .needsFullAccess
             return
@@ -461,6 +660,7 @@ final class KeyboardModel {
                     run = ""
                     undo = nil
                     suggest()
+                    if display == .rewriting { return }
                 } else if fresh, state.phase == .failed, let message = state.errorMessage {
                     display = .message(message)
                     return
@@ -483,7 +683,7 @@ final class KeyboardModel {
             if !alive {
                 display = .needsSession
             }
-        case .needsFullAccess, .message:
+        case .needsFullAccess, .message, .rewriting:
             break
         }
     }
