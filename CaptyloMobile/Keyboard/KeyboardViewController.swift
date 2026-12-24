@@ -29,8 +29,9 @@ final class KeyboardViewController: UIInputViewController {
 
         // `@Sendable`: the system does not promise to call back on the main thread.
         requestSupplementaryLexicon { @Sendable [weak model] lexicon in
-            let names = lexicon.entries.map(\.documentText)
-            Task { @MainActor in model?.addNames(names) }
+            // Read on the main actor, where UIKit keeps the entries; nobody changes them.
+            nonisolated(unsafe) let lexicon = lexicon
+            Task { @MainActor in model?.addNames(lexicon.entries.map { $0.documentText }) }
         }
 
         let host = UIHostingController(rootView: KeyboardView(model: model))
