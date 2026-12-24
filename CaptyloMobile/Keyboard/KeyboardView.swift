@@ -56,7 +56,7 @@ struct KeyboardView: View {
                 .accessibilityLabel(Text("Anuluj"))
             }
 
-            if model.canStyle, !isBusy, model.selection == nil {
+            if !isBusy, model.selection == nil {
                 Button {
                     model.styleButtonTapped()
                 } label: {

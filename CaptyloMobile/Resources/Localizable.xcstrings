@@ -34,6 +34,28 @@
         }
       }
     },
+    "AI ma za dużo zapytań. Tekst jest bez zmian.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The AI has too many requests. The text is unchanged."
+          }
+        }
+      }
+    },
+    "AI nie odpowiada. Tekst jest bez zmian.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The AI does not answer. The text is unchanged."
+          }
+        }
+      }
+    },
     "Anuluj": {
       "extractionState": "manual",
       "localizations": {
@@ -56,6 +78,17 @@
         }
       }
     },
+    "Bez klucza podyktowany tekst zostaje bez zmian.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Without a key dictated text stays as it is."
+          }
+        }
+      }
+    },
     "Bez zmian": {
       "extractionState": "manual",
       "localizations": {
@@ -63,6 +96,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Unchanged"
+          }
+        }
+      }
+    },
+    "Brak internetu. Tekst jest bez zmian.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No internet. The text is unchanged."
+          }
+        }
+      }
+    },
+    "Brak środków na koncie AI. Tekst jest bez zmian.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The AI account is out of credit. The text is unchanged."
           }
         }
       }
@@ -96,6 +151,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Numbers and symbols"
+          }
+        }
+      }
+    },
+    "Dodaj klucz AI w aplikacji Captylo.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add an AI key in the Captylo app."
           }
         }
       }
@@ -287,6 +353,39 @@
         }
       }
     },
+    "Klucz AI": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI key"
+          }
+        }
+      }
+    },
+    "Klucz AI nie działa. Tekst jest bez zmian.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The AI key does not work. The text is unchanged."
+          }
+        }
+      }
+    },
+    "Klucz działa.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The key works."
+          }
+        }
+      }
+    },
     "Lista haseł": {
       "extractionState": "manual",
       "localizations": {
@@ -360,17 +459,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Speech model"
-          }
-        }
-      }
-    },
-    "Model stylu jeszcze się pobiera. Spróbuj później.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The style model is still downloading. Try later."
           }
         }
       }
@@ -474,6 +562,17 @@
         }
       }
     },
+    "Nie udało się sprawdzić klucza. Sprawdź internet i spróbuj ponownie.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not check the key. Check your internet connection and try again."
+          }
+        }
+      }
+    },
     "Nie udało się uruchomić mikrofonu.": {
       "extractionState": "manual",
       "localizations": {
@@ -485,6 +584,17 @@
         }
       }
     },
+    "Nie udało się usunąć klucza.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not delete the key."
+          }
+        }
+      }
+    },
     "Nie udało się zamienić mowy na tekst. Spróbuj ponownie.": {
       "extractionState": "manual",
       "localizations": {
@@ -492,6 +602,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Could not turn your speech into text. Try again."
+          }
+        }
+      }
+    },
+    "Nie udało się zapisać klucza w pęku kluczy (kod %@).": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not save the key in the Keychain (code %@)."
           }
         }
       }
@@ -650,13 +771,13 @@
         }
       }
     },
-    "Podyktowany tekst od razu dostaje wybrany ton. Styl zmienisz też przyciskiem Aa na klawiaturze, a zaznaczony tekst przerobisz, stukając „Formalny” lub „Luźny” nad klawiszami. Usuń zaraz po zmianie przywraca poprzedni tekst. Działa na telefonie, bez internetu, wymaga Apple Intelligence (iPhone 15 Pro lub nowszy, iOS 26). Po polsku model bywa niedokładny, więc sprawdź tekst przed wysłaniem.": {
+    "Podyktowany tekst od razu dostaje wybrany ton. Styl zmienisz też przyciskiem Aa na klawiaturze, a zaznaczony tekst przerobisz, stukając „Formalny” lub „Luźny” nad klawiszami. Usuń zaraz po zmianie przywraca poprzedni tekst.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dictated text gets the chosen tone right away. You can also change the style with the Aa button on the keyboard, and rewrite selected text by tapping “Formal” or “Casual” above the keys. Delete right after a change brings back the previous text. Works on the phone, without internet, and needs Apple Intelligence (iPhone 15 Pro or later, iOS 26). In Polish the model can be inaccurate, so check the text before you send it."
+            "value": "Dictated text gets the chosen tone right away. You can also change the style with the Aa button on the keyboard, or rewrite selected text by tapping “Formal” or “Casual” above the keys. Delete right after a change brings the previous text back."
           }
         }
       }
@@ -749,6 +870,28 @@
         }
       }
     },
+    "Skąd wziąć klucz": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Where to get a key"
+          }
+        }
+      }
+    },
+    "Sprawdź klucz": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check key"
+          }
+        }
+      }
+    },
     "Spróbuj ponownie": {
       "extractionState": "manual",
       "localizations": {
@@ -804,6 +947,17 @@
         }
       }
     },
+    "Styl zmienia AI w chmurze, na Twój klucz i Twój koszt. Do chmury idzie tylko tekst, którego styl zmieniasz: podyktowany, gdy styl jest włączony, albo zaznaczony, gdy stukniesz styl. Nagranie zostaje na telefonie. Przy stylu „Bez zmian” nic nie jest wysyłane. Bez internetu tekst wstawi się tak, jak go podyktowano. Klucz jest w pęku kluczy tego telefonu.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The style is changed by AI in the cloud, with your key and at your cost. Only the text whose style you change goes to the cloud: dictated text while a style is on, or selected text when you tap a style. The recording stays on the phone. With the style “Unchanged” nothing is sent. Without internet the text goes in as dictated. The key is in this phone's Keychain."
+          }
+        }
+      }
+    },
     "Słownik": {
       "extractionState": "manual",
       "localizations": {
@@ -848,13 +1002,24 @@
         }
       }
     },
-    "Ten iPhone nie obsługuje stylów tekstu.": {
+    "Ten klucz nie działa. Usuń go i wklej poprawny.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This iPhone does not support text styles."
+            "value": "This key does not work. Delete it and paste a valid one."
+          }
+        }
+      }
+    },
+    "To klucz do zarządzania kontem, nie do AI. Usuń go i wklej zwykły klucz API.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This key manages the account, it is not for AI. Delete it and paste a regular API key."
           }
         }
       }
@@ -866,6 +1031,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "This is not a Captylo dictionary file."
+          }
+        }
+      }
+    },
+    "To nie wygląda na klucz. Wklej go jeszcze raz.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This does not look like a key. Paste it again."
           }
         }
       }
@@ -903,6 +1079,17 @@
         }
       }
     },
+    "Usunąć klucz?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete the key?"
+          }
+        }
+      }
+    },
     "Usuń": {
       "extractionState": "manual",
       "localizations": {
@@ -914,6 +1101,17 @@
         }
       }
     },
+    "Usuń klucz": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete key"
+          }
+        }
+      }
+    },
     "Wielkie litery": {
       "extractionState": "manual",
       "localizations": {
@@ -921,6 +1119,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Shift"
+          }
+        }
+      }
+    },
+    "Wklej klucz AI": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste the AI key"
           }
         }
       }
@@ -976,17 +1185,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Off"
-          }
-        }
-      }
-    },
-    "Włącz Apple Intelligence w Ustawieniach, aby zmieniać styl.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Turn on Apple Intelligence in Settings to change the style."
           }
         }
       }
@@ -1110,6 +1308,17 @@
         }
       }
     },
+    "Zapisany": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved"
+          }
+        }
+      }
+    },
     "Zapisz": {
       "extractionState": "manual",
       "localizations": {
@@ -1117,6 +1326,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Save"
+          }
+        }
+      }
+    },
+    "Zapisz klucz": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save key"
           }
         }
       }

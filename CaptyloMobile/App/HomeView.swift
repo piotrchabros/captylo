@@ -6,12 +6,10 @@ struct HomeView: View {
     let model: SpeechModel
     let session: DictationSession
     @Binding var openedFromKeyboard: Bool
-    @Environment(\.scenePhase) private var scenePhase
     @State private var areSpokenEditsOn = SharedStore.appGroup().areSpokenEditsOn
     @State private var areWordHabitsOn = SharedStore.appGroup().areWordHabitsOn
     @State private var areHabitsForgotten = false
     @State private var isSpokenEmojiOn = SharedStore.appGroup().isSpokenEmojiOn
-    @State private var textStyle = SharedStore.appGroup().textStyle
     @State private var isAutocorrectOn = SharedStore.appGroup().isAutocorrectOn
 
     var body: some View {
@@ -80,19 +78,7 @@ struct HomeView: View {
                     .foregroundStyle(.secondary)
             }
 
-            Section("Styl tekstu") {
-                Picker("Styl dyktowania", selection: $textStyle) {
-                    ForEach(TextStyle.allCases, id: \.self) { style in
-                        Text(verbatim: style.name).tag(style)
-                    }
-                }
-                .onChange(of: textStyle) { _, style in
-                    SharedStore.appGroup().textStyle = style
-                }
-                Text("Podyktowany tekst od razu dostaje wybrany ton. Styl zmienisz też przyciskiem Aa na klawiaturze, a zaznaczony tekst przerobisz, stukając „Formalny” lub „Luźny” nad klawiszami. Usuń zaraz po zmianie przywraca poprzedni tekst. Działa na telefonie, bez internetu, wymaga Apple Intelligence (iPhone 15 Pro lub nowszy, iOS 26). Po polsku model bywa niedokładny, więc sprawdź tekst przed wysłaniem.")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-            }
+            StyleSection()
 
             Section("Słownik") {
                 NavigationLink("Twoje słowa") {
@@ -141,10 +127,6 @@ struct HomeView: View {
                     }
                 }
             }
-        }
-        .onChange(of: scenePhase) { _, phase in
-            // The keyboard may have changed it meanwhile.
-            if phase == .active { textStyle = SharedStore.appGroup().textStyle }
         }
         .onChange(of: model.isBusy, initial: true) { _, busy in
             // A locked phone would suspend the app and pause the download.

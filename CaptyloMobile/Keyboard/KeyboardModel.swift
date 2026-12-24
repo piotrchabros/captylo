@@ -1,10 +1,10 @@
 import Foundation
 import Observation
 
-/// The keyboard's state: typing (`TypingState`, `Autocorrect`) and dictation. It never records
-/// and never talks to the network: it sends commands to the app (`SessionCommand`), reads
-/// `KeyboardState` from the App Group and inserts each finished take once
-/// (`SharedStore.consumedTakeID`).
+/// The keyboard's state: typing (`TypingState`, `Autocorrect`) and dictation. It never records:
+/// it sends commands to the app (`SessionCommand`), reads `KeyboardState` from the App Group and
+/// inserts each finished take once (`SharedStore.consumedTakeID`). It talks to the network only
+/// to change a text's style (`TextRewriter`).
 @MainActor
 @Observable
 final class KeyboardModel {
@@ -36,8 +36,8 @@ final class KeyboardModel {
     private(set) var isChoosingStyle = false
     /// The selected text, which a style in the bar rewrites.
     private(set) var selection: String?
-    /// False on phones without Apple Intelligence.
-    let canStyle = TextRewriter.isSupported
+    /// The user saved an AI key; without one a style only says where to add it.
+    private(set) var canStyle = false
     var showsGlobe = true
 
     @ObservationIgnored var actions: KeyboardActions?
@@ -114,7 +114,8 @@ final class KeyboardModel {
             saveHabits()
             UserDefaults.standard.set(cleared, forKey: Self.habitsClearedKey)
         }
-        style = store.textStyle
+        canStyle = (actions?.hasFullAccess() ?? false) && AIKey.read() != nil
+        style = canStyle ? store.textStyle : .plain
         isChoosingStyle = false
         syncSelection()
         run = ""
@@ -184,7 +185,7 @@ final class KeyboardModel {
         if display == .rewriting {
             // The take stays as dictated, the selection as it was.
             rewriteTask?.cancel()
-            finishRewriting(takeAs: nil, isCancelled: true)
+            finishRewriting(nil)
             return
         }
         DarwinNotifier.post(SessionCommand.cancel.notificationName)
@@ -400,8 +401,12 @@ final class KeyboardModel {
     /// take from now on.
     func styleTapped(_ picked: TextStyle) {
         isChoosingStyle = false
-        if picked != .plain, let hint = TextRewriter.hint {
-            show(hint)
+        if picked != .plain, !canStyle {
+            guard actions?.hasFullAccess() ?? false else {
+                display = .needsFullAccess
+                return
+            }
+            show(StyleService.Failure.noKey.message)
             return
         }
         if let selection {
@@ -418,12 +423,12 @@ final class KeyboardModel {
         rewriteTask = Task { [weak self, style] in
             let changed = await TextRewriter.rewritten(text, style: style)
             guard !Task.isCancelled else { return }
-            self?.finishRewriting(takeAs: changed)
+            self?.finishRewriting(changed)
         }
     }
 
-    /// Puts the pending take in, as dictated when there is no changed text.
-    private func finishRewriting(takeAs changed: String?, isCancelled: Bool = false) {
+    /// Puts the pending take in, as dictated when there is no changed text (nil: cancelled).
+    private func finishRewriting(_ result: Result<String, StyleService.Failure>?) {
         rewriteTask = nil
         restoreDisplay()
         guard let take = pendingTake else { return }
@@ -432,7 +437,7 @@ final class KeyboardModel {
         let plain = TextInsertion.text(take, before: before)
         run = ""
         undo = nil
-        if let changed {
+        if case .success(let changed) = result {
             let inserted = TextInsertion.text(changed, before: before)
             enter(inserted)
             spokenUndo = inserted == plain ? nil : (inserted, plain)
@@ -441,9 +446,7 @@ final class KeyboardModel {
         } else {
             enter(plain)
             takes = Array(([take] + takes).prefix(Self.watchedTakes))
-            if !isCancelled {
-                show(String(localized: "Nie udało się zmienić stylu, tekst jest bez zmian."))
-            }
+            if case .failure(let failure) = result { show(failure.message) }
         }
         suggest()
     }
@@ -455,12 +458,15 @@ final class KeyboardModel {
         }
         display = .rewriting
         rewriteTask = Task { [weak self] in
-            let changed = await TextRewriter.rewritten(text, style: style)
+            let result = await TextRewriter.rewritten(text, style: style)
             guard !Task.isCancelled, let self else { return }
             self.rewriteTask = nil
             self.restoreDisplay()
-            guard let changed else {
-                self.show(String(localized: "Nie udało się zmienić stylu, tekst jest bez zmian."))
+            let changed: String
+            switch result {
+            case .success(let text): changed = text
+            case .failure(let failure):
+                self.show(failure.message)
                 return
             }
             // The user may have moved on meanwhile.
