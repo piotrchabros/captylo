@@ -1,34 +1,43 @@
 import SwiftUI
 
-/// A dictation keyboard: the status, a big mic, then globe, space, delete and return. For
-/// typing letters the user switches to another keyboard with the globe.
+/// The dictation bar (status, cancel, mic) above a full letter keyboard, so the mic is always
+/// one tap away while typing.
 @MainActor
 struct KeyboardView: View {
+    static let barHeight: CGFloat = 50
+
     let model: KeyboardModel
 
     var body: some View {
-        VStack(spacing: 10) {
-            HStack {
-                // Balances the cancel button, so the status stays centered.
-                Color.clear.frame(width: 52, height: 32)
+        VStack(spacing: 0) {
+            bar
+                .frame(height: Self.barHeight)
+            KeyGrid(page: model.typing.page, shift: model.typing.shift, showsGlobe: model.showsGlobe) { event in
+                model.handle(event)
+            }
+            // The top row's letter bubbles rise over the bar.
+            .zIndex(1)
+        }
+    }
 
-                Spacer(minLength: 8)
-                status
-                    .font(.footnote)
-                    .multilineTextAlignment(.center)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(2)
-                Spacer(minLength: 8)
+    private var bar: some View {
+        HStack(spacing: 8) {
+            status
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .lineLimit(2)
+                .minimumScaleFactor(0.8)
+                .frame(maxWidth: .infinity, alignment: .leading)
 
+            if isBusy {
                 Button {
                     model.cancelTapped()
                 } label: {
                     Image(systemName: "xmark")
-                        .frame(width: 52, height: 32)
+                        .frame(width: 44, height: 38)
                         .background(.thinMaterial, in: Capsule())
                 }
-                .opacity(isBusy ? 1 : 0)
-                .disabled(!isBusy)
+                .foregroundStyle(.primary)
                 .accessibilityLabel(Text("Anuluj"))
             }
 
@@ -36,52 +45,21 @@ struct KeyboardView: View {
                 model.micTapped()
             } label: {
                 ZStack {
-                    Circle()
+                    Capsule()
                         .fill(isListening ? Color.red : Color.accentColor)
-                        .frame(width: 76, height: 76)
                     if model.display == .transcribing {
                         ProgressView().tint(.white)
                     } else {
                         Image(systemName: isListening ? "stop.fill" : "mic.fill")
-                            .font(.system(size: 30, weight: .semibold))
+                            .font(.system(size: 19, weight: .semibold))
                             .foregroundStyle(.white)
                     }
                 }
+                .frame(width: 84, height: 38)
             }
             .accessibilityLabel(isListening ? Text("Zakończ dyktowanie") : Text("Dyktuj"))
-
-            HStack(spacing: 6) {
-                if model.showsGlobe {
-                    key(systemImage: "globe", label: Text("Następna klawiatura")) {
-                        model.nextKeyboard()
-                    }
-                    .frame(width: 52)
-                }
-                Button {
-                    model.insertSpace()
-                } label: {
-                    Text("spacja")
-                        .frame(maxWidth: .infinity, minHeight: 44)
-                        .background(Color(uiColor: .systemBackground), in: RoundedRectangle(cornerRadius: 8))
-                }
-                .foregroundStyle(.primary)
-                Image(systemName: "delete.left")
-                    .frame(width: 52, height: 44)
-                    .background(Color(uiColor: .secondarySystemBackground), in: RoundedRectangle(cornerRadius: 8))
-                    .gesture(
-                        DragGesture(minimumDistance: 0)
-                            .onChanged { _ in model.startDeleting() }
-                            .onEnded { _ in model.stopDeleting() }
-                    )
-                    .accessibilityLabel(Text("Usuń"))
-                    .accessibilityAddTraits(.isButton)
-                key(systemImage: "return", label: Text("Nowa linia")) {
-                    model.insertReturn()
-                }
-                .frame(width: 52)
-            }
         }
-        .padding(8)
+        .padding(.horizontal, 8)
     }
 
     @ViewBuilder
@@ -111,16 +89,6 @@ struct KeyboardView: View {
 
     private var isBusy: Bool {
         isListening || model.display == .transcribing
-    }
-
-    private func key(systemImage: String, label: Text, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            Image(systemName: systemImage)
-                .frame(maxWidth: .infinity, minHeight: 44)
-                .background(Color(uiColor: .secondarySystemBackground), in: RoundedRectangle(cornerRadius: 8))
-        }
-        .foregroundStyle(.primary)
-        .accessibilityLabel(label)
     }
 
     /// "0:07", minutes and seconds.

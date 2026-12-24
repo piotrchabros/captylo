@@ -3,8 +3,11 @@ import UIKit
 
 /// The Captylo keyboard extension's entry point (`NSExtensionPrincipalClass`).
 final class KeyboardViewController: UIInputViewController {
-    private static let height: CGFloat = 220
+    /// The bar plus four rows of keys; lower rows when the phone is on its side.
+    private static let height = KeyboardView.barHeight + 4 * 54
+    private static let compactHeight = KeyboardView.barHeight + 4 * 38
 
+    private var heightConstraint: NSLayoutConstraint?
     private lazy var model = KeyboardModel(store: SharedStore.appGroup())
 
     override func viewDidLoad() {
@@ -13,6 +16,7 @@ final class KeyboardViewController: UIInputViewController {
             insert: { [weak self] text in self?.textDocumentProxy.insertText(text) },
             deleteBackward: { [weak self] in self?.textDocumentProxy.deleteBackward() },
             textBefore: { [weak self] in self?.textDocumentProxy.documentContextBeforeInput },
+            capitalization: { [weak self] in self?.capitalization ?? .none },
             nextKeyboard: { [weak self] in self?.advanceToNextInputMode() },
             openApp: { [weak self] in
                 guard let self else { return false }
@@ -28,6 +32,7 @@ final class KeyboardViewController: UIInputViewController {
         view.addSubview(host.view)
         let height = host.view.heightAnchor.constraint(equalToConstant: Self.height)
         height.priority = UILayoutPriority(999)
+        heightConstraint = height
         NSLayoutConstraint.activate([
             host.view.leadingAnchor.constraint(equalTo: view.leadingAnchor),
             host.view.trailingAnchor.constraint(equalTo: view.trailingAnchor),
@@ -41,11 +46,42 @@ final class KeyboardViewController: UIInputViewController {
     override func viewWillLayoutSubviews() {
         super.viewWillLayoutSubviews()
         model.showsGlobe = needsInputModeSwitchKey
+        let height = traitCollection.verticalSizeClass == .compact ? Self.compactHeight : Self.height
+        if heightConstraint?.constant != height {
+            heightConstraint?.constant = height
+        }
+    }
+
+    override func textDidChange(_ textInput: (any UITextInput)?) {
+        super.textDidChange(textInput)
+        model.textDidChange()
+    }
+
+    private var capitalization: TypingState.Capitalization {
+        switch textDocumentProxy.autocapitalizationType ?? .sentences {
+        case .none: return .none
+        case .words: return .words
+        case .allCharacters: return .all
+        default: return .sentences
+        }
+    }
+
+    private var startsWithNumbers: Bool {
+        switch textDocumentProxy.keyboardType ?? .default {
+        case .numberPad, .decimalPad, .numbersAndPunctuation: return true
+        default: return false
+        }
     }
 
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-        model.appear()
+        model.appear(startsWithNumbers: startsWithNumbers)
+    }
+
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        // The system's edge gestures hold back touches at the sides: "q", "a" and "p" would lag.
+        view.window?.gestureRecognizers?.forEach { $0.delaysTouchesBegan = false }
     }
 
     override func viewDidDisappear(_ animated: Bool) {

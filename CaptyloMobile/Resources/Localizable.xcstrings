@@ -56,6 +56,17 @@
         }
       }
     },
+    "Cyfry i znaki": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Numbers and symbols"
+          }
+        }
+      }
+    },
     "Dopóki sesja trwa, Captylo trzyma mikrofon w tle (pomarańczowa kropka), ale słucha tylko wtedy, gdy stukniesz mikrofon na klawiaturze. Nagranie nie opuszcza telefonu. Sesja kończy się sama po 10 minutach bez dyktowania.": {
       "extractionState": "manual",
       "localizations": {
@@ -118,6 +129,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "How to turn on the keyboard"
+          }
+        }
+      }
+    },
+    "Litery": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Letters"
           }
         }
       }
@@ -309,6 +331,17 @@
         }
       }
     },
+    "Polskie litery: przytrzymaj a, c, e, l, n, o, s lub z. Ź wpiszesz też, przytrzymując x.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Polish letters: hold a, c, e, l, n, o, s or z. Holding x also types ź."
+          }
+        }
+      }
+    },
     "Przepisuję…": {
       "extractionState": "manual",
       "localizations": {
@@ -404,6 +437,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Delete"
+          }
+        }
+      }
+    },
+    "Wielkie litery": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shift"
           }
         }
       }

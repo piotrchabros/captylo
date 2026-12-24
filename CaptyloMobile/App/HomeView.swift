@@ -46,6 +46,7 @@ struct HomeView: View {
                 Text("1. Ustawienia > Ogólne > Klawiatura > Klawiatury > Dodaj nową klawiaturę > Captylo.")
                 Text("2. Stuknij Captylo na liście i włącz „Pozwól na pełny dostęp”. Bez niego klawiatura nie połączy się z aplikacją.")
                 Text("3. Podczas pisania przełącz klawiaturę ikoną globu i stuknij mikrofon.")
+                Text("Polskie litery: przytrzymaj a, c, e, l, n, o, s lub z. Ź wpiszesz też, przytrzymując x.")
                 Button("Otwórz Ustawienia") {
                     if let url = URL(string: UIApplication.openSettingsURLString) {
                         UIApplication.shared.open(url)
