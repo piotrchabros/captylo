@@ -20,6 +20,8 @@ struct NoteRecord: Sendable, Equatable, Identifiable {
     var transcriptError: String? = nil
     /// The AI mode of the last "Uporządkuj przez AI" (its name).
     var aiMode: String? = nil
+    /// The global shortcut that pastes this note (`NoteShortcuts`); nil = none.
+    var shortcut: Hotkey? = nil
 
     var hasAudio: Bool { audioFileName != nil }
 

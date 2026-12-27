@@ -1,6 +1,66 @@
 {
   "sourceLanguage": "pl",
   "strings": {
+    "Ten skrót ma już notatka „%@”.": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The note “%@” already has this shortcut." } }
+      }
+    },
+    "Tego skrótu używa już inna aplikacja. Wybierz inny.": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Another app already uses this shortcut. Pick a different one." } }
+      }
+    },
+    "Tego skrótu używa już Captylo. Wybierz inny.": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Captylo already uses this shortcut. Pick a different one." } }
+      }
+    },
+    "Skrót notatki musi mieć też zwykły klawisz, np. ⌃⌥1.": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "A note shortcut also needs a regular key, e.g. ⌃⌥1." } }
+      }
+    },
+    "Skrót notatki nie może używać klawisza Fn.": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "A note shortcut cannot use the Fn key." } }
+      }
+    },
+    "Dodaj ⌃ albo ⌘. Sam ⌥ z klawiszem wpisuje znaki, np. ą i ę.": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Add ⌃ or ⌘. ⌥ alone with a key types characters, e.g. ą and ę." } }
+      }
+    },
+    "Najpierw zakończ dyktowanie, potem wklej notatkę.": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Finish dictating first, then paste the note." } }
+      }
+    },
+    "Ta notatka jest pusta: %@": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "This note is empty: %@" } }
+      }
+    },
+    "Skrót, który wkleja tę notatkę w aktywne pole tekstowe dowolnej aplikacji": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "A shortcut that pastes this note into the active text field of any app" } }
+      }
+    },
+    "Skrót notatki": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Note shortcut" } }
+      }
+    },
+    "Usuń skrót": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Remove shortcut" } }
+      }
+    },
+    "Dodaj skrót": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Add shortcut" } }
+      }
+    },
     "Naciśnij skrót w dowolnej aplikacji, powiedz, co chcesz zapamiętać, i naciśnij go jeszcze raz. Nagranie i jego tekst trafią do Notatek, nic nie zostanie wklejone.": {
       "localizations": {
         "en": { "stringUnit": { "state": "translated", "value": "Press the shortcut in any app, say what you want to remember and press it again. The recording and its text go to Notes, nothing is pasted." } }

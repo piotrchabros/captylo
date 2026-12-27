@@ -96,6 +96,9 @@ private struct NoteListRow: View {
                         .foregroundStyle(GlassColor.textSecondary)
                         .lineLimit(1)
                     Spacer(minLength: 6)
+                    if let shortcut = note.shortcut {
+                        GlassBadge(title: Text(verbatim: shortcut.displayName), systemImage: "keyboard")
+                    }
                     if note.transcriptError != nil {
                         GlassBadge("Bez tekstu", systemImage: "exclamationmark.triangle", tone: .warning)
                     } else if note.hasAudio {

@@ -190,6 +190,7 @@ struct NotesView: View {
                 reloadToken: appState.notesVersion,
                 database: appState.database,
                 actions: appState.noteActions,
+                shortcuts: appState.noteShortcuts,
                 dictation: appState.dictationController,
                 aiModes: appState.settings.aiModes,
                 onSaved: { saved in

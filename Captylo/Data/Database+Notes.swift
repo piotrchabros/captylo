@@ -121,6 +121,11 @@ extension Database {
         return ids.compactMap { byID[$0] }
     }
 
+    /// Notes with a global shortcut (`NoteShortcuts`).
+    func notesWithShortcut() throws -> [NoteRecord] {
+        try modelContext.fetch(FetchDescriptor<Note>(predicate: #Predicate { $0.shortcutKeyCode != nil })).map(\.record)
+    }
+
     /// Every note id, newest first (the search index rebuild).
     func noteIDs() throws -> [UUID] {
         var descriptor = FetchDescriptor<Note>(
