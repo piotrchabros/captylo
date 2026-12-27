@@ -238,7 +238,8 @@ enum DesignPreviewData {
                 title: "Plan na czwartek",
                 body: "- Oddzwonić do Marka w sprawie oferty\n- Wysłać umowę do podpisu\n- Zarezerwować salę na warsztaty",
                 originalBody: "jutro oddzwonić do marka w sprawie oferty potem wysłać umowę i jeszcze zarezerwować salę na warsztaty",
-                aiMode: "Lista zadań"
+                aiMode: "Lista zadań",
+                shortcut: Hotkey(kind: .key, keyCode: 0x12, flags: [.control, .option])
             ),
             NoteRecord(
                 createdAt: now.addingTimeInterval(-26 * 3600),

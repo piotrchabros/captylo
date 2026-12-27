@@ -121,6 +121,8 @@ final class AppState {
     @ObservationIgnored let historyActions: HistoryActions
     /// Notatki: AI modes, restore, delete, retry a transcription.
     @ObservationIgnored let noteActions: NoteActions
+    /// The per-note shortcuts that paste a note into the active field.
+    @ObservationIgnored let noteShortcuts: NoteShortcuts
     /// Bumped after every note change made outside the editor (a voice note, an append, AI).
     @ObservationIgnored let notesTicker = StatsTicker()
 
@@ -165,6 +167,8 @@ final class AppState {
     @ObservationIgnored private var correctionShortcut: GlobalShortcut?
     /// ⌃⌥⌘N, a voice note, registered while its switch is on (`applyNoteShortcut`).
     @ObservationIgnored private var noteShortcut: GlobalShortcut?
+    /// A note captures its combo: the tap and the fixed shortcuts are off (`pauseShortcuts`).
+    @ObservationIgnored private var shortcutsPaused = false
     /// Services menu "Popraw w Captylo"; set in `startServices`.
     @ObservationIgnored private var correctionService: CorrectionServiceProvider?
     @ObservationIgnored private var servicesStarted = false
@@ -502,6 +506,16 @@ final class AppState {
 
         // Notes (before the dictation: a voice note take names its note through them)
         let notesTicker = notesTicker
+        let shortcuts = NoteShortcuts(
+            database: database,
+            output: textOutput,
+            toasts: toasts,
+            outputSettings: { settings.outputSettings },
+            dictationHotkey: { settings.hotkey },
+            openAccessibilitySettings: { accessibility.openSystemSettings() },
+            didChange: { notesTicker.bump() }
+        )
+        noteShortcuts = shortcuts
         let actions = NoteActions(
             database: database,
             router: transcriptionRouter,
@@ -511,11 +525,21 @@ final class AppState {
             engine: { settings.sttEngine },
             language: { settings.transcriptionLanguage },
             titleAI: { settings.aiEnabled },
-            didChange: { notesTicker.bump() }
+            didChange: {
+                notesTicker.bump()
+                // A deleted note gives its shortcut back.
+                Task { await shortcuts.refresh() }
+            }
         )
         noteActions = actions
 
         // Dictation
+        let pasteWatcher = EditWatcher(
+            learning: learning,
+            isEnabled: { settings.learningEnabled },
+            userExcluded: { settings.learningExcludedApps }
+        )
+        shortcuts.willPaste = { pasteWatcher.flush() }
         dictationController = DictationController(env: DictationEnvironment(
             settings: settings,
             devices: audioDevices,
@@ -527,11 +551,7 @@ final class AppState {
             enhancer: enhancer,
             dictionary: dictionary,
             learning: learning,
-            pasteWatcher: EditWatcher(
-                learning: learning,
-                isEnabled: { settings.learningEnabled },
-                userExcluded: { settings.learningExcludedApps }
-            ),
+            pasteWatcher: pasteWatcher,
             fieldText: FieldTextReplacer(),
             output: textOutput,
             widget: widget,
@@ -566,6 +586,7 @@ final class AppState {
         // "Popraw" waits while a take runs, and a take that starts closes its panel.
         let dictation = dictationController
         correction.isDictating = { [weak dictation] in (dictation?.phase ?? .idle) != .idle }
+        shortcuts.isDictating = { [weak dictation] in (dictation?.phase ?? .idle) != .idle }
         relay.willHandle = { [weak correction] in correction?.cancel() }
         // Expanded widget: microphone and language menus, output switches, "Pauza".
         recorderModel.controls = RecorderAppControls(
@@ -721,6 +742,8 @@ final class AppState {
         applyMeetingShortcut()
         applyCorrectionShortcut()
         applyNoteShortcut()
+        noteShortcuts.setOthersPaused = { [weak self] in self?.pauseShortcuts($0) }
+        noteShortcuts.start()
         // Services menu "Popraw w Captylo" (`NSServices` in Info.plist).
         let service = CorrectionServiceProvider(correction: manualCorrection)
         correctionService = service
@@ -761,6 +784,7 @@ final class AppState {
         meetingShortcut?.unregister()
         correctionShortcut?.unregister()
         noteShortcut?.unregister()
+        noteShortcuts.stop()
         accessibility.stop()
         if let wakeObserver {
             NSWorkspace.shared.notificationCenter.removeObserver(wakeObserver)
@@ -788,7 +812,7 @@ final class AppState {
     /// Registers or drops ⌃⌥⌘M to match the setting. Only after `startServices`: the design
     /// preview and the test host never take the combo from the running app.
     private func applyMeetingShortcut() {
-        guard servicesStarted else { return }
+        guard servicesStarted, !shortcutsPaused else { return }
         if settings.meetingsShortcut {
             if meetingShortcut == nil {
                 meetingShortcut = GlobalShortcut(GlobalShortcut.meeting) { [weak self] in
@@ -803,7 +827,7 @@ final class AppState {
 
     /// Registers or drops ⌃⌥⌘P to match the setting, like `applyMeetingShortcut`.
     private func applyCorrectionShortcut() {
-        guard servicesStarted else { return }
+        guard servicesStarted, !shortcutsPaused else { return }
         if settings.learningFixShortcut {
             if correctionShortcut == nil {
                 correctionShortcut = GlobalShortcut(GlobalShortcut.correction) { [weak self] in
@@ -832,7 +856,7 @@ final class AppState {
 
     /// Registers or drops ⌃⌥⌘N to match the setting, like `applyMeetingShortcut`.
     private func applyNoteShortcut() {
-        guard servicesStarted else { return }
+        guard servicesStarted, !shortcutsPaused else { return }
         if settings.notesShortcut {
             if noteShortcut == nil {
                 noteShortcut = GlobalShortcut(GlobalShortcut.note) { [weak self] in
@@ -842,6 +866,23 @@ final class AppState {
             noteShortcut?.register()
         } else {
             noteShortcut?.unregister()
+        }
+    }
+
+    /// While a note captures its combo, the dictation tap and the fixed shortcuts are off: they
+    /// would swallow the keys, or start a take or a meeting.
+    private func pauseShortcuts(_ paused: Bool) {
+        shortcutsPaused = paused
+        if paused {
+            hotkeyTap.setHotkey(nil)
+            meetingShortcut?.unregister()
+            correctionShortcut?.unregister()
+            noteShortcut?.unregister()
+        } else {
+            hotkeyTap.setHotkey(settings.hotkey)
+            applyMeetingShortcut()
+            applyCorrectionShortcut()
+            applyNoteShortcut()
         }
     }
 

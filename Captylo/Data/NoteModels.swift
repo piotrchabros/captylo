@@ -19,6 +19,9 @@ final class Note {
     var transcriptModel: String? = nil
     var transcriptError: String? = nil
     var aiMode: String? = nil
+    /// `NoteRecord.shortcut` (always a `.key` hotkey) as plain numbers; both nil = no shortcut.
+    var shortcutKeyCode: Int? = nil
+    var shortcutModifiers: Int? = nil
     /// Folded title and body (`MeetingSearch.titleNotes`): the store's `contains` search.
     var searchText: String = ""
 
@@ -39,6 +42,8 @@ final class Note {
         transcriptModel = record.transcriptModel
         transcriptError = record.transcriptError
         aiMode = record.aiMode
+        shortcutKeyCode = record.shortcut.map { Int($0.keyCode) }
+        shortcutModifiers = record.shortcut.map { Int($0.modifiers) }
         searchText = MeetingSearch.titleNotes(title: record.title, notes: record.body)
         updatedAt = Date()
         deviceID = DeviceIdentity.current
@@ -57,8 +62,15 @@ final class Note {
             language: language,
             transcriptModel: transcriptModel,
             transcriptError: transcriptError,
-            aiMode: aiMode
+            aiMode: aiMode,
+            shortcut: shortcut
         )
+    }
+
+    private var shortcut: Hotkey? {
+        guard let code = shortcutKeyCode.flatMap({ UInt16(exactly: $0) }),
+              let modifiers = shortcutModifiers.flatMap({ UInt(exactly: $0) }) else { return nil }
+        return Hotkey(kind: .key, keyCode: code, modifiers: modifiers)
     }
 }
 

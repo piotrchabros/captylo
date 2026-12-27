@@ -1,3 +1,4 @@
+import AppKit
 import Carbon.HIToolbox
 import os
 
@@ -91,5 +92,18 @@ final class GlobalShortcut {
             Log.hotkey.error("Global shortcut handler could not be installed (\(status))")
         }
         return status == noErr
+    }
+}
+
+extension GlobalShortcut.Combo {
+    /// A combo the user picked (`.key` hotkeys only; Carbon has no Fn modifier).
+    init(_ hotkey: Hotkey) {
+        let flags = hotkey.modifierFlags
+        var carbon = 0
+        if flags.contains(.command) { carbon |= cmdKey }
+        if flags.contains(.option) { carbon |= optionKey }
+        if flags.contains(.control) { carbon |= controlKey }
+        if flags.contains(.shift) { carbon |= shiftKey }
+        self.init(keyCode: UInt32(hotkey.keyCode), modifiers: UInt32(carbon), display: hotkey.displayName)
     }
 }

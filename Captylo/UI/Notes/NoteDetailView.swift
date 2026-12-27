@@ -14,6 +14,7 @@ struct NoteDetailView: View {
     let reloadToken: Int
     let database: Database
     let actions: NoteActions
+    let shortcuts: NoteShortcuts
     let dictation: DictationController
     let aiModes: [AIMode]
     /// The title or the text was saved: the list updates the row in place.
@@ -30,6 +31,7 @@ struct NoteDetailView: View {
     @State private var isRunningAI = false
     @State private var isRetrying = false
     @State private var actionError: String?
+    @State private var shortcutError: String?
     /// The note this view started a dictation into (the button then reads "Zakończ dyktowanie").
     @State private var dictatingInto: UUID?
 
@@ -75,8 +77,14 @@ struct NoteDetailView: View {
 
     private func content(_ note: NoteRecord, draft: NoteDraft) -> some View {
         GlassPanel(alignment: .leading, spacing: 12) {
-            titleRow(note, draft: draft)
-                .disabled(isBusy(note))
+            HStack(alignment: .top, spacing: 10) {
+                titleRow(note, draft: draft)
+                NoteShortcutControl(note: note, shortcuts: shortcuts, error: $shortcutError)
+            }
+            .disabled(isBusy(note))
+            if let shortcutError {
+                ToolStatusLine(text: shortcutError, tone: .error)
+            }
             if let fileName = note.audioFileName {
                 let url = AppPaths.noteAudioURL(fileName: fileName)
                 if FileManager.default.fileExists(atPath: url.path(percentEncoded: false)) {
