@@ -36,6 +36,92 @@ enum DictionaryTeaching {
         return result
     }
 
+    // MARK: Selected words
+
+    /// Words the user selected, with the text around them that finds the place again after the edit.
+    struct Selection: Equatable {
+        fileprivate let text: String
+        fileprivate let before: String
+        fileprivate let after: String
+
+        /// Nil without a word in the selection. A word selected in part counts whole.
+        init?(_ selected: String, before: String, after: String) {
+            guard selected.contains(where: \.isLetter) else { return nil }
+            let head = selected.first?.isWhitespace == true ? "" : String(before.reversed().prefix { !$0.isWhitespace }.reversed())
+            let tail = selected.last?.isWhitespace == true ? "" : String(after.prefix { !$0.isWhitespace })
+            text = head + selected + tail
+            self.before = String(before.dropLast(head.count).trimmingCharacters(in: .whitespacesAndNewlines).suffix(Self.anchor))
+            self.after = String(after.dropFirst(tail.count).trimmingCharacters(in: .whitespacesAndNewlines).prefix(Self.anchor))
+        }
+
+        private static let anchor = 24
+
+        /// What may stand in its place now, one text per place that fits.
+        fileprivate func replacements(in visible: String) -> [String] {
+            var starts: [String.Index] = []
+            if before.isEmpty {
+                starts = [visible.startIndex]
+            } else {
+                var from = visible.startIndex
+                while let found = visible.range(of: before, range: from..<visible.endIndex) {
+                    starts.append(found.upperBound)
+                    from = visible.index(after: found.lowerBound)
+                }
+            }
+            return starts.compactMap { start in
+                if after.isEmpty { return String(visible[start...]) }
+                return visible.range(of: after, range: start..<visible.endIndex).map { String(visible[start..<$0.lowerBound]) }
+            }
+        }
+    }
+
+    /// The fix of the words the user selected and wrote or dictated anew. Up to three words are
+    /// one phrase, ordinary words too ("Cloud Code" -> "Claude Code"): a rule on several words
+    /// touches little else. A longer selection is compared word by word, like a take.
+    static func fix(of selection: Selection, visible: String, isRealWord: (String) -> Bool) -> TermCorrection? {
+        let replacements = selection.replacements(in: visible)
+        let old = TokenDiff.words(selection.text)
+        guard old.count <= CorrectionLearner.maxTermWords else {
+            return replacements.flatMap { fixes(delivered: selection.text, visible: $0, isRealWord: isRealWord) }.first
+        }
+        let misheard = CorrectionLearner.stripped(old.joined(separator: " "))
+        guard misheard.contains(where: \.isLetter) else { return nil }
+        // The user may have gone on writing after the fixed words.
+        let candidates = replacements.flatMap { text -> [String] in
+            let new = TokenDiff.words(text)
+            guard !new.isEmpty else { return [] }
+            return (1...min(new.count, CorrectionLearner.maxTermWords)).map {
+                CorrectionLearner.stripped(new.prefix($0).joined(separator: " "))
+            }
+        }
+        guard !candidates.contains(misheard) else { return nil }
+        let closest = candidates
+            .filter { $0.contains(where: \.isLetter) && $0.count <= CorrectionLearner.maxTermLength }
+            .map { (correct: $0, distance: CorrectionLearner.normalizedDistance(misheard, $0)) }
+            .min { $0.distance < $1.distance }
+        guard let closest, closest.distance <= maxDistance,
+              isWorthTeaching(misheard, closest.correct, isRealWord) else { return nil }
+        return TermCorrection(misheard: misheard, correct: closest.correct)
+    }
+
+    private static func isWorthTeaching(_ misheard: String, _ correct: String, _ isRealWord: (String) -> Bool) -> Bool {
+        let old = TokenDiff.words(misheard)
+        let new = TokenDiff.words(correct)
+        if old.allSatisfy(isRealWord) {
+            // A rule on one ordinary word would change it in every later take.
+            if old.count == 1 { return false }
+            // Only the capital of a sentence.
+            if misheard.dropFirst() == correct.dropFirst(), misheard.lowercased() == correct.lowercased() { return false }
+        }
+        if misheard.lowercased() == correct.lowercased() { return true }
+        // Other endings are grammar.
+        return old.count != new.count || !zip(old, new).allSatisfy {
+            $0 == $1 || CorrectionLearner.isSameWord($0, $1) || CorrectionLearner.isInflection($0, $1)
+        }
+    }
+
+    // MARK: Phrases
+
     /// The phrases of up to three words that resemble each other most.
     private static func closest(_ old: [String], _ new: [String]) -> TermCorrection? {
         var best: (fix: TermCorrection, distance: Double)?

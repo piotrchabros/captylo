@@ -3,8 +3,8 @@ import Observation
 
 /// The keyboard's state: typing (`TypingState`, `Autocorrect`) and dictation. It never records:
 /// it sends commands to the app (`SessionCommand`), reads `KeyboardState` from the App Group and
-/// inserts each finished take once (`SharedStore.consumedTakeID`). It talks to the network only
-/// to change a text's style (`TextRewriter`).
+/// inserts each finished take once, if the user is in this keyboard (`SharedStore.consumeTake`).
+/// It talks to the network only to change a text's style (`TextRewriter`).
 @MainActor
 @Observable
 final class KeyboardModel {
@@ -42,6 +42,8 @@ final class KeyboardModel {
 
     @ObservationIgnored var actions: KeyboardActions?
     @ObservationIgnored private let store: SharedStore
+    /// This keyboard among those iOS keeps alive (`SharedStore.activeKeyboard`).
+    @ObservationIgnored private let id = UUID().uuidString
     @ObservationIgnored private let autocorrect: Autocorrect?
     @ObservationIgnored private var isAutocorrectOn = true
     /// Words the user kept after a correction, and names from the contacts.
@@ -56,6 +58,8 @@ final class KeyboardModel {
     @ObservationIgnored private var dictionaryWords: Set<String> = []
     /// The last takes as they were inserted, newest first, to notice words fixed by hand.
     @ObservationIgnored private var takes: [String] = []
+    /// The words selected last, to notice when they are written or dictated anew.
+    @ObservationIgnored private var selectedWords: DictionaryTeaching.Selection?
     @ObservationIgnored private var declined: Set<TermCorrection> = []
     @ObservationIgnored private var offerTask: Task<Void, Never>?
     @ObservationIgnored private var rewriteTask: Task<Void, Never>?
@@ -117,12 +121,14 @@ final class KeyboardModel {
         canStyle = (actions?.hasFullAccess() ?? false) && AIKey.read() != nil
         style = canStyle ? store.textStyle : .plain
         isChoosingStyle = false
+        selectedWords = nil
         syncSelection()
         run = ""
         undo = nil
         takes = []
         offer = nil
         if actions?.hasFullAccess() ?? false {
+            store.activeKeyboard = id
             readDictionary()
         }
         suggest()
@@ -165,6 +171,7 @@ final class KeyboardModel {
             display = .needsFullAccess
             return
         }
+        store.activeKeyboard = id
         switch display {
         case .listening:
             DarwinNotifier.post(SessionCommand.stop.notificationName)
@@ -481,6 +488,7 @@ final class KeyboardModel {
             self.run = ""
             self.undo = nil
             self.takes = []
+            self.selectedWords = nil
             self.enter(inserted)
             self.spokenUndo = (inserted, text)
             self.show(String(localized: "Gotowe. Usuń przywraca poprzedni tekst."))
@@ -489,7 +497,13 @@ final class KeyboardModel {
     }
 
     private func syncSelection() {
-        let text = canStyle ? actions?.selectedText() : nil
+        let selected = actions?.selectedText()
+        if let selected, let words = DictionaryTeaching.Selection(
+            selected, before: actions?.textBefore() ?? "", after: actions?.textAfter() ?? ""
+        ) {
+            selectedWords = words
+        }
+        let text = canStyle ? selected : nil
         let fresh = (text ?? "").contains { !$0.isWhitespace } ? text : nil
         if fresh != selection { selection = fresh }
     }
@@ -538,7 +552,7 @@ final class KeyboardModel {
     /// Looks for a fixed word once the user stops typing.
     private func watchTakes() {
         offerTask?.cancel()
-        guard !takes.isEmpty else { return }
+        guard !takes.isEmpty || selectedWords != nil else { return }
         offerTask = Task { [weak self] in
             try? await Task.sleep(for: .milliseconds(700))
             guard !Task.isCancelled else { return }
@@ -551,9 +565,19 @@ final class KeyboardModel {
         let visible = (actions.textBefore() ?? "") + (actions.textAfter() ?? "")
         // A message sent right after the fix empties the field: the offer stays.
         guard !visible.isEmpty else { return }
+        // While words are selected the text around them lacks them.
+        guard (actions.selectedText() ?? "").isEmpty else { return }
+        let isNew = { [declined, dictionaryWords] (fix: TermCorrection) in
+            !declined.contains(fix) && !dictionaryWords.contains(fix.misheard.lowercased())
+        }
+        if let selectedWords,
+           let fix = DictionaryTeaching.fix(of: selectedWords, visible: visible, isRealWord: autocorrect.knows), isNew(fix) {
+            offer = fix
+            return
+        }
         offer = takes.lazy
             .flatMap { DictionaryTeaching.fixes(delivered: $0, visible: visible, isRealWord: autocorrect.knows) }
-            .first { !declined.contains($0) && !dictionaryWords.contains($0.misheard.lowercased()) }
+            .first(where: isNew)
     }
 
     func offerAccepted() {
@@ -658,14 +682,14 @@ final class KeyboardModel {
         case .transcribing:
             display = alive ? .transcribing : .needsSession
         case .done, .failed:
-            if state.takeID > store.consumedTakeID {
-                store.consumedTakeID = state.takeID
+            if store.consumeTake(state.takeID, by: id) {
                 let fresh = state.finishedAt.map { Date.now.timeIntervalSince($0) <= SharedSession.resultFreshness } ?? false
                 if fresh, state.phase == .done, let text = state.text {
                     insertTake(text)
                     run = ""
                     undo = nil
                     suggest()
+                    watchTakes()
                     if display == .rewriting { return }
                 } else if fresh, state.phase == .failed, let message = state.errorMessage {
                     display = .message(message)

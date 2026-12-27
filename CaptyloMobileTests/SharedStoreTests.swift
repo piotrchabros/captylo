@@ -35,6 +35,19 @@ struct SharedStoreTests {
         #expect(store.consumedTakeID == 7)
     }
 
+    @Test func onlyTheKeyboardInUseGetsATakeAndOnce() {
+        let store = makeStore()
+        store.activeKeyboard = "spotlight"
+        store.activeKeyboard = "chat"
+        #expect(!store.consumeTake(1, by: "spotlight"))
+        #expect(store.consumeTake(1, by: "chat"))
+        #expect(!store.consumeTake(1, by: "chat"))
+        // Back in the first field, its keyboard gets the next take.
+        store.activeKeyboard = "spotlight"
+        #expect(!store.consumeTake(1, by: "spotlight"))
+        #expect(store.consumeTake(2, by: "spotlight"))
+    }
+
     @Test func commandsRoundTripThroughTheirNotificationNames() {
         for command in SessionCommand.allCases {
             #expect(SessionCommand(notificationName: command.notificationName) == command)

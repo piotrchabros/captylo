@@ -13,6 +13,7 @@ struct SharedStore: @unchecked Sendable {
         static let spokenEmoji = "keyboard.spokenEmoji"
         static let textStyle = "keyboard.textStyle"
         static let consumedTakeID = "keyboard.consumedTakeID"
+        static let activeKeyboard = "keyboard.active"
     }
 
     let defaults: UserDefaults
@@ -101,5 +102,20 @@ struct SharedStore: @unchecked Sendable {
     var consumedTakeID: Int {
         get { defaults.integer(forKey: Key.consumedTakeID) }
         nonmutating set { defaults.set(newValue, forKey: Key.consumedTakeID) }
+    }
+
+    /// The keyboard the user is in: the last one that appeared or whose mic was tapped. iOS keeps
+    /// the keyboard of a covered field (Spotlight under the app it opened) alive, and that one
+    /// hears about every take too.
+    var activeKeyboard: String? {
+        get { defaults.string(forKey: Key.activeKeyboard) }
+        nonmutating set { defaults.set(newValue, forKey: Key.activeKeyboard) }
+    }
+
+    /// True once per take, and only for the keyboard the user is in.
+    func consumeTake(_ takeID: Int, by keyboard: String) -> Bool {
+        guard takeID > consumedTakeID, activeKeyboard == keyboard else { return false }
+        consumedTakeID = takeID
+        return true
     }
 }
