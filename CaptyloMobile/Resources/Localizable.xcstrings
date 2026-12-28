@@ -1,6 +1,46 @@
 {
   "sourceLanguage": "pl",
   "strings": {
+    "Różne słowa": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Different words"
+          }
+        }
+      }
+    },
+    "Różne słowa: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Different words: %@"
+          }
+        }
+      }
+    },
+    "różnych słów łącznie w ostatnich %lld dniach": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "different words in total over the last %lld days"
+          }
+        }
+      }
+    },
+    "Słupek pokazuje, ile różnych słów padło danego dnia. W sumie za cały okres każde słowo liczy się raz, choćby wracało codziennie. Nazwy własne i słowa takie jak „i” czy „w” są pominięte.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Each bar shows how many different words you said that day. In the total for the whole period each word counts once, even if it came back every day. Names and words like “i” or “w” are left out."
+          }
+        }
+      }
+    },
     "Najczęściej: „%@” (%lld×)": {
       "extractionState": "manual",
       "localizations": {

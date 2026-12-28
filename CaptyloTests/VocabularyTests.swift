@@ -140,6 +140,17 @@ struct VocabularyTests {
         #expect(report.progressText.contains("140"))
     }
 
+    @Test func differentWordsAreCountedPerDayAndOnceInTheWholeRange() {
+        let report = Self.report([
+            Self.day(20, ["pl:dawny"]),
+            Self.day(6, ["pl:a", "pl:b", "pl:a"]),
+            Self.day(0, ["pl:b", "pl:c", "pl:d"]),
+        ])
+        #expect(report.dailyDifferent.map(\.count) == [2, 0, 0, 0, 0, 0, 3])
+        #expect(report.different == 4)
+        #expect(Self.report([], range: 90).dailyDifferent.count == 90)
+    }
+
     @Test func suggestsOnlyWordsNotUsedPickedOrHidden() {
         let days = [Self.day(1, ["pl:ważny", "pl:ważny", "pl:ważny", "pl:istotny", "pl:próbować", "pl:próbować"])]
         #expect(Self.report(days).suggestions.map(\.id) == ["pl:ważny"])

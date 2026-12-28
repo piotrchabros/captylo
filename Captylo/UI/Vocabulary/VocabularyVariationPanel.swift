@@ -8,7 +8,7 @@ struct VocabularyVariationPanel: View {
     /// Replaces the number and the chart.
     let message: String?
 
-    private static let chartStyle = VocabularyChart.Style(
+    static let chartStyle = VocabularyChart.Style(
         line: GlassColor.highlight,
         grid: GlassColor.separator,
         label: Color.white.opacity(0.62),

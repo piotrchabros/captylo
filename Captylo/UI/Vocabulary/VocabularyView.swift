@@ -26,6 +26,9 @@ struct VocabularyView: View {
         )
         MainGlassPage(spacing: 18) {
             VocabularyVariationPanel(report: report, range: $range, message: message(report))
+            if report.different > 0 {
+                DifferentWordsPanel(report: report, range: range)
+            }
             if !advised.isEmpty {
                 SpeechTipsPanel(conversations: advised)
             }

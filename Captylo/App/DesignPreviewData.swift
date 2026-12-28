@@ -478,7 +478,7 @@ enum DesignPreviewData {
         "Książka o historii Gdańska okazała się ciekawsza, niż sugerowała skromna okładka.",
     ]
 
-    private static let nameSyllables = ["ba", "do", "fe", "gu", "ki", "lo", "mu", "ny", "ra", "ze"]
+    private static let wordSyllables = ["ba", "do", "fe", "gu", "ki", "lo", "mu", "ny", "ra", "ze", "po", "wi", "ste", "cha"]
 
     /// Two connected services and one invented conversation with tips.
     static func seedConversations(_ store: ConversationStore, now: Date) {
@@ -502,15 +502,15 @@ enum DesignPreviewData {
     static func sampleSpokenTexts(now: Date, calendar: Calendar = .current) -> [(date: Date, text: String)] {
         var generator = SeededGenerator(seed: 0x5107)
         var texts: [(date: Date, text: String)] = []
-        for day in 0..<34 {
+        for day in 0..<95 {
             let date = calendar.date(byAdding: .day, value: -day, to: calendar.startOfDay(for: now)) ?? now
             // Older days draw from fewer sentences, so more words come back.
             let pool = UInt64(max(4, spokenSentences.count - day / 5))
-            for _ in 0..<14 {
+            for _ in 0..<(9 + Int(generator.next() % 9)) {
                 var parts = (0..<3).map { _ in spokenSentences[Int(generator.next() % pool)] }
-                // Invented names stand for the many words said once or twice; names are never shown.
-                parts += (0..<(24 - day / 3)).map { _ in
-                    (0..<3).map { _ in nameSyllables[Int(generator.next() % UInt64(nameSyllables.count))] }.joined().capitalized
+                // Invented words stand for the many said once or twice.
+                parts += (0..<max(8, 24 - day / 3)).map { _ in
+                    (0..<3).map { _ in wordSyllables[Int(generator.next() % UInt64(wordSyllables.count))] }.joined()
                 }
                 texts.append((date, parts.joined(separator: " ")))
             }

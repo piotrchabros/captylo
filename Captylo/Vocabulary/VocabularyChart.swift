@@ -67,15 +67,18 @@ struct VocabularyChart: View {
                 }
             }
         }
-        .chartXAxis {
-            // Thirds of the range: a label starting in its last days has no room on a phone.
-            AxisMarks(values: .stride(by: .day, count: range <= 7 ? 1 : range / 3)) { value in
-                AxisValueLabel {
-                    if let date = value.as(Date.self) {
-                        Text(verbatim: date.formatted(Date.FormatStyle(locale: AppLocale.current).day().month(range <= 7 ? .defaultDigits : .abbreviated)))
-                            .font(style.labelFont)
-                            .foregroundStyle(style.label)
-                    }
+        .chartXAxis { Self.dayAxis(range: range, style: style) }
+    }
+
+    @AxisContentBuilder
+    static func dayAxis(range: Int, style: Style) -> some AxisContent {
+        // Thirds of the range: a label starting in its last days has no room on a phone.
+        AxisMarks(values: .stride(by: .day, count: range <= 7 ? 1 : range / 3)) { value in
+            AxisValueLabel {
+                if let date = value.as(Date.self) {
+                    Text(verbatim: date.formatted(Date.FormatStyle(locale: AppLocale.current).day().month(range <= 7 ? .defaultDigits : .abbreviated)))
+                        .font(style.labelFont)
+                        .foregroundStyle(style.label)
                 }
             }
         }

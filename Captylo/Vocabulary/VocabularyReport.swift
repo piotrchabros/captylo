@@ -3,7 +3,7 @@ import Foundation
 /// Everything "Bogactwo słów" shows for a range of days, on the Mac and on iOS. Pure.
 struct VocabularyReport: Sendable, Equatable {
     /// Ranges offered by the picker, in days.
-    static let ranges = [7, 30, 90]
+    static let ranges = [7, 30, 60, 90]
     /// A word is worth replacing from this many uses in the range.
     static let suggestionThreshold = 3
     static let suggestionLimit = 5
@@ -20,6 +20,13 @@ struct VocabularyReport: Sendable, Equatable {
         var words: Int
         var topWord: String?
         var topCount: Int
+
+        var id: Date { date }
+    }
+
+    struct DayCount: Sendable, Equatable, Identifiable {
+        var date: Date
+        var count: Int
 
         var id: Date { date }
     }
@@ -60,6 +67,10 @@ struct VocabularyReport: Sendable, Equatable {
     /// Against the last measure before the range, -1...1.
     var change: Double?
     var words = 0
+    /// Different content words in the whole range: one used on many days counts once.
+    var different = 0
+    /// Different content words of every day in the range, 0 on days without dictation, oldest first.
+    var dailyDifferent: [DayCount] = []
     var topWords: [TopWord] = []
     var suggestions: [Suggestion] = []
     var learning: [Learning] = []
@@ -98,6 +109,11 @@ struct VocabularyReport: Sendable, Equatable {
         }
 
         let counts = Self.counts(of: current)
+        different = counts.count
+        let differentByDate = Dictionary(current.map { ($0.date, $0.counts.count) }, uniquingKeysWith: max)
+        dailyDifferent = (0..<range).compactMap { offset in
+            calendar.date(byAdding: .day, value: offset, to: start).map { DayCount(date: $0, count: differentByDate[$0] ?? 0) }
+        }
         let ranked = counts.map { TopWord(key: $0.key, count: $0.value) }
             .sorted { ($1.count, $0.key) < ($0.count, $1.key) }
         topWords = Array(ranked.prefix(Self.topLimit))
@@ -144,6 +160,11 @@ struct VocabularyReport: Sendable, Equatable {
     /// "78%"
     static func percent(_ value: Double) -> String {
         value.formatted(.percent.precision(.fractionLength(0)).locale(AppLocale.current))
+    }
+
+    /// "1 234"
+    static func number(_ value: Int) -> String {
+        value.formatted(.number.locale(AppLocale.current))
     }
 
     /// "+2,1 pkt proc." against the days before.

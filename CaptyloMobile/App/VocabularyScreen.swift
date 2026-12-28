@@ -25,6 +25,9 @@ struct VocabularyScreen: View {
         )
         Form {
             variation(report)
+            if report.different > 0 {
+                differentWords(report)
+            }
             if !report.suggestions.isEmpty {
                 suggestions(report)
             }
@@ -83,6 +86,25 @@ struct VocabularyScreen: View {
             Text("Wariacja")
         } footer: {
             Text("Ile z ostatnich 2000 podyktowanych słów jest różnych. Odmiany jednego słowa liczą się jako to samo słowo. 100% znaczy, że nic się nie powtarza: to kierunek, nie wynik do osiągnięcia.")
+        }
+    }
+
+    private func differentWords(_ report: VocabularyReport) -> some View {
+        Section {
+            VStack(alignment: .leading) {
+                Text(verbatim: VocabularyReport.number(report.different))
+                    .font(.largeTitle.bold().monospacedDigit())
+                Text("różnych słów łącznie w ostatnich \(range) dniach")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            .accessibilityElement(children: .combine)
+            DifferentWordsChart(report: report, range: range, style: Self.chartStyle)
+                .frame(height: 200)
+        } header: {
+            Text("Różne słowa")
+        } footer: {
+            Text("Słupek pokazuje, ile różnych słów padło danego dnia. W sumie za cały okres każde słowo liczy się raz, choćby wracało codziennie. Nazwy własne i słowa takie jak „i” czy „w” są pominięte.")
         }
     }
 
