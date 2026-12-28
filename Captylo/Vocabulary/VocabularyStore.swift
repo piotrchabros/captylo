@@ -25,6 +25,8 @@ final class VocabularyStore {
         var learning: [LearningWord] = []
         var hidden: Set<String> = []
         var days: [VocabularyDay] = []
+        /// The base forms in `SpokenWindow`, in the order they were said (iOS).
+        var recent: [String]?
     }
 
     /// Days kept on iOS.
@@ -78,19 +80,18 @@ final class VocabularyStore {
         guard !words.isEmpty else { return }
         let today = calendar.startOfDay(for: now)
         if file.days.last?.date != today {
-            // Only the day being counted needs the order of its last words.
-            for index in file.days.indices {
-                file.days[index].tail = []
-            }
             file.days.append(VocabularyDay(date: today))
         }
-        file.days[file.days.count - 1].add(words)
+        var window = SpokenWindow(keys: file.recent ?? [])
+        file.days[file.days.count - 1].add(words, window: &window)
+        file.recent = Array(window.keys)
         file.days = Array(file.days.suffix(Self.dayLimit))
         save()
     }
 
     func deleteDays() {
         file.days = []
+        file.recent = nil
         save()
     }
 

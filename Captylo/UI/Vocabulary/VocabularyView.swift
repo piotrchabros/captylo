@@ -57,9 +57,9 @@ struct VocabularyView: View {
         case .loading: return days.isEmpty ? String(localized: "Liczę słowa…") : nil
         case .failed: return String(localized: "Nie udało się policzyć słów.")
         case .ready:
-            guard report.points.isEmpty else { return nil }
+            guard report.variation == nil else { return nil }
             return appState.settings.saveHistory
-                ? String(localized: "Podyktuj co najmniej 50 słów jednego dnia, a pojawi się tu wykres.")
+                ? report.progressText
                 : String(localized: "Bogactwo słów liczy się z historii, a jej zapisywanie jest wyłączone. Włącz „Zapisuj historię” w Ustawieniach.")
         }
     }

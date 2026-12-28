@@ -100,35 +100,35 @@
         }
       }
     },
-    "wobec poprzednich %lld dni": {
+    "wobec stanu sprzed %lld dni": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "vs the previous %lld days"
+            "value": "vs %lld days ago"
           }
         }
       }
     },
-    "Podyktuj co najmniej 50 słów jednego dnia, a pojawi się tu wykres.": {
+    "Wariacja liczy się z ostatnich 2000 słów. Masz już %lld, więc dyktuj dalej, a pojawi się tu wykres.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dictate at least 50 words in one day and a chart will appear here."
+            "value": "Variation is measured over the last 2000 words. You have %lld so far; keep dictating and a chart will appear here."
           }
         }
       }
     },
-    "Ile z każdych 50 kolejnych słów jest różnych. Odmiany jednego słowa liczą się jako to samo słowo. 100% znaczy, że nic się nie powtarza: to kierunek, nie wynik do osiągnięcia.": {
+    "Ile z ostatnich 2000 podyktowanych słów jest różnych. Odmiany jednego słowa liczą się jako to samo słowo. 100% znaczy, że nic się nie powtarza: to kierunek, nie wynik do osiągnięcia.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "How many of every 50 words in a row are different. Forms of one word count as the same word. 100% means nothing repeats: a direction, not a score to reach."
+            "value": "How many of the last 2000 dictated words are different. Forms of one word count as the same word. 100% means nothing repeats: a direction, not a score to reach."
           }
         }
       }
@@ -1957,13 +1957,13 @@
         }
       }
     },
-    "Captylo liczy tylko słowa podyktowane, nie wpisane. Bez połączenia zapisuje na tym iPhonie tylko, ile razy padło każde słowo, a z ostatniego dnia także 50 końcowych słów.": {
+    "Captylo liczy tylko słowa podyktowane, nie wpisane. Bez połączenia zapisuje na tym iPhonie tylko, ile razy padło każde słowo, a także 2000 ostatnich słów w formie podstawowej.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Captylo counts only dictated words, not typed ones. While not connected, it keeps on this iPhone only how often each word was said, and the last 50 words of the latest day."
+            "value": "Captylo counts only dictated words, not typed ones. While not connected, it keeps on this iPhone only how often each word was said, and the last 2000 words in their base form."
           }
         }
       }

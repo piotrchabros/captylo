@@ -51,11 +51,13 @@ struct VocabularyReport: Sendable, Equatable {
 
     /// First day of the range and the end of today: the chart's X axis.
     var span: ClosedRange<Date>
-    /// Days with enough words to measure, oldest first.
+    /// Days with dictation once there were 2000 words to measure, oldest first.
     var points: [Point] = []
-    /// Over the whole range, 0...1.
+    /// Of the last 2000 words, 0...1.
     var variation: Double?
-    /// Against the same number of days before, -1...1.
+    /// Words said so far while there are fewer than 2000 to measure.
+    var measuredWords = 0
+    /// Against the last measure before the range, -1...1.
     var change: Double?
     var words = 0
     var topWords: [TopWord] = []
@@ -73,7 +75,6 @@ struct VocabularyReport: Sendable, Equatable {
     ) {
         let today = calendar.startOfDay(for: now)
         let start = calendar.date(byAdding: .day, value: 1 - range, to: today) ?? today
-        let previousStart = calendar.date(byAdding: .day, value: -range, to: start) ?? start
         span = start...(calendar.date(byAdding: .day, value: 1, to: today) ?? now)
 
         let current = days.filter { $0.date >= start && $0.date <= today }.sorted { $0.date < $1.date }
@@ -89,8 +90,10 @@ struct VocabularyReport: Sendable, Equatable {
             )
         }
         words = current.reduce(0) { $0 + $1.words }
-        variation = Self.variation(of: current)
-        if let variation, let before = Self.variation(of: days.filter { $0.date >= previousStart && $0.date < start }) {
+        let measured = days.filter { $0.date <= today }.sorted { $0.date < $1.date }
+        variation = measured.last { $0.variation != nil }?.variation
+        measuredWords = measured.last { $0.windowWords != nil }?.windowWords ?? 0
+        if let variation, let before = measured.last(where: { $0.date < start && $0.variation != nil })?.variation {
             change = variation - before
         }
 
@@ -127,16 +130,16 @@ struct VocabularyReport: Sendable, Equatable {
         return known.count >= min(popularGoal, popular.count)
     }
 
-    private static func variation(of days: [VocabularyDay]) -> Double? {
-        let windows = days.reduce(0) { $0 + $1.windows }
-        return windows > 0 ? days.reduce(0) { $0 + $1.windowSum } / Double(windows) : nil
-    }
-
     private static func counts(of days: [VocabularyDay]) -> [String: Int] {
         days.reduce(into: [:]) { $0.merge($1.counts, uniquingKeysWith: +) }
     }
 
     // MARK: Text
+
+    /// In place of the chart.
+    var progressText: String {
+        String(localized: "Wariacja liczy się z ostatnich 2000 słów. Masz już \(measuredWords), więc dyktuj dalej, a pojawi się tu wykres.")
+    }
 
     /// "78%"
     static func percent(_ value: Double) -> String {

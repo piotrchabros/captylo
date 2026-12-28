@@ -1,32 +1,24 @@
 import Foundation
 
-/// The words of one local day.
-///
-/// The variation is the moving-average type-token ratio: how many of every 50 words in a row are
-/// different, averaged over the day. The plain share of different words would fall with every
-/// extra sentence, so a talkative day would always look poor; this one compares any two days.
-/// 100% means that no word came back within 50 words.
+/// The words of one local day, and how varied the last 2000 words were when it ended.
 struct VocabularyDay: Codable, Sendable, Equatable {
-    static let window = 50
-
     /// Start of the day.
     var date: Date
     var words = 0
-    /// Sum of the shares of different words, one per full window, and the number of windows.
-    var windowSum = 0.0
-    var windows = 0
-    /// The last words (at most a window), so the next take continues the day.
-    var tail: [String] = []
     /// Uses per content word (`VocabularyWord.key`).
     var counts: [String: Int] = [:]
+    /// `SpokenWindow` after the day's last word; nil for days counted before it was measured.
+    var windowWords: Int?
+    var windowDifferent: Int?
 
     init(date: Date) {
         self.date = date
     }
 
-    /// 0...1; nil until the day has a full window of words.
+    /// 0...1; nil until 2000 words were said, up to and including this day.
     var variation: Double? {
-        windows > 0 ? windowSum / Double(windows) : nil
+        guard let windowWords, let windowDifferent, windowWords >= SpokenWindow.size else { return nil }
+        return Double(windowDifferent) / Double(windowWords)
     }
 
     /// The content word used most, nil while none came back.
@@ -36,42 +28,30 @@ struct VocabularyDay: Codable, Sendable, Equatable {
             .map { ($0.key, $0.value) }
     }
 
-    mutating func add(_ spoken: [VocabularyWord]) {
-        var recent = tail[...]
-        var uses: [String: Int] = [:]
-        for key in recent {
-            uses[key, default: 0] += 1
-        }
+    /// `window` goes on from the day before.
+    mutating func add(_ spoken: [VocabularyWord], window: inout SpokenWindow) {
         for word in spoken {
             words += 1
             if word.isContent {
                 counts[word.key, default: 0] += 1
             }
-            recent.append(word.key)
-            uses[word.key, default: 0] += 1
-            if recent.count > Self.window, let oldest = recent.popFirst() {
-                uses[oldest, default: 1] -= 1
-                if uses[oldest] == 0 {
-                    uses[oldest] = nil
-                }
-            }
-            if recent.count == Self.window {
-                windowSum += Double(uses.count) / Double(Self.window)
-                windows += 1
-            }
+            window.add(word.key)
         }
-        tail = Array(recent)
+        windowWords = window.words
+        windowDifferent = window.different
     }
 
-    /// One entry per date, oldest first: two counts of the same day add up. The last words are
-    /// left out, so only for showing.
+    /// One entry per date, oldest first: two counts of the same day add up. Two windows cannot be
+    /// joined, so the fuller one stays, and the later in `days` of two equal ones.
     static func merged(_ days: [VocabularyDay]) -> [VocabularyDay] {
         var merged: [Date: VocabularyDay] = [:]
         for day in days {
             var sum = merged[day.date] ?? VocabularyDay(date: day.date)
             sum.words += day.words
-            sum.windowSum += day.windowSum
-            sum.windows += day.windows
+            if day.windowWords ?? 0 >= sum.windowWords ?? 0 {
+                sum.windowWords = day.windowWords
+                sum.windowDifferent = day.windowDifferent
+            }
             sum.counts.merge(day.counts, uniquingKeysWith: +)
             merged[day.date] = sum
         }
@@ -81,12 +61,13 @@ struct VocabularyDay: Codable, Sendable, Equatable {
     /// Days out of dated texts (the Mac's history), oldest first.
     static func days(of texts: [(date: Date, text: String)], analyzer: VocabularyAnalyzer, calendar: Calendar) -> [VocabularyDay] {
         var days: [VocabularyDay] = []
+        var window = SpokenWindow()
         for item in texts.sorted(by: { $0.date < $1.date }) {
             let date = calendar.startOfDay(for: item.date)
             if days.last?.date != date {
                 days.append(VocabularyDay(date: date))
             }
-            days[days.count - 1].add(analyzer.words(in: item.text))
+            days[days.count - 1].add(analyzer.words(in: item.text), window: &window)
         }
         return days
     }

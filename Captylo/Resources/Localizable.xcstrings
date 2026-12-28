@@ -251,12 +251,12 @@
         }
       }
     },
-    "Pod tym adresem nie ma kalendarza, z którym Captylo umie się połączyć.": {
+    "Captylo nie umie się połączyć z tą usługą. Jeśli to kalendarz, sprawdź jego adres.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "There is no calendar at this address that Captylo can connect to."
+            "value": "Captylo can't connect to this service. If it is a calendar, check its address."
           }
         }
       }
@@ -501,19 +501,19 @@
         "en": { "stringUnit": { "state": "translated", "value": "Do not suggest" } }
       }
     },
-    "wobec poprzednich %lld dni": {
+    "wobec stanu sprzed %lld dni": {
       "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "vs the previous %lld days" } }
+        "en": { "stringUnit": { "state": "translated", "value": "vs %lld days ago" } }
       }
     },
-    "Podyktuj co najmniej 50 słów jednego dnia, a pojawi się tu wykres.": {
+    "Wariacja liczy się z ostatnich 2000 słów. Masz już %lld, więc dyktuj dalej, a pojawi się tu wykres.": {
       "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Dictate at least 50 words in one day and a chart will appear here." } }
+        "en": { "stringUnit": { "state": "translated", "value": "Variation is measured over the last 2000 words. You have %lld so far; keep dictating and a chart will appear here." } }
       }
     },
-    "Ile z każdych 50 kolejnych słów jest różnych. Odmiany jednego słowa liczą się jako to samo słowo. 100% znaczy, że nic się nie powtarza: to kierunek, nie wynik do osiągnięcia.": {
+    "Ile z ostatnich 2000 podyktowanych słów jest różnych. Odmiany jednego słowa liczą się jako to samo słowo. 100% znaczy, że nic się nie powtarza: to kierunek, nie wynik do osiągnięcia.": {
       "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "How many of every 50 words in a row are different. Forms of one word count as the same word. 100% means nothing repeats: a direction, not a score to reach." } }
+        "en": { "stringUnit": { "state": "translated", "value": "How many of the last 2000 dictated words are different. Forms of one word count as the same word. 100% means nothing repeats: a direction, not a score to reach." } }
       }
     },
     "Użyj słowa 3 razy w dyktowaniu, a będzie opanowane.": {

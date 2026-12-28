@@ -67,7 +67,7 @@ struct VocabularyScreen: View {
                         VStack(alignment: .trailing) {
                             Text(verbatim: VocabularyReport.changeText(change))
                                 .font(.callout.monospacedDigit())
-                            Text("wobec poprzednich \(range) dni")
+                            Text("wobec stanu sprzed \(range) dni")
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
                         }
@@ -76,13 +76,13 @@ struct VocabularyScreen: View {
                 VocabularyChart(report: report, range: range, showsWords: false, style: Self.chartStyle)
                     .frame(height: 220)
             } else {
-                Text("Podyktuj co najmniej 50 słów jednego dnia, a pojawi się tu wykres.")
+                Text(verbatim: report.progressText)
                     .foregroundStyle(.secondary)
             }
         } header: {
             Text("Wariacja")
         } footer: {
-            Text("Ile z każdych 50 kolejnych słów jest różnych. Odmiany jednego słowa liczą się jako to samo słowo. 100% znaczy, że nic się nie powtarza: to kierunek, nie wynik do osiągnięcia.")
+            Text("Ile z ostatnich 2000 podyktowanych słów jest różnych. Odmiany jednego słowa liczą się jako to samo słowo. 100% znaczy, że nic się nie powtarza: to kierunek, nie wynik do osiągnięcia.")
         }
     }
 
@@ -173,7 +173,7 @@ struct VocabularyScreen: View {
                     }
             }
         } footer: {
-            Text("Captylo liczy tylko słowa podyktowane, nie wpisane. Bez połączenia zapisuje na tym iPhonie tylko, ile razy padło każde słowo, a z ostatniego dnia także 50 końcowych słów.")
+            Text("Captylo liczy tylko słowa podyktowane, nie wpisane. Bez połączenia zapisuje na tym iPhonie tylko, ile razy padło każde słowo, a także 2000 ostatnich słów w formie podstawowej.")
         }
     }
 }

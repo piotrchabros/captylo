@@ -478,6 +478,8 @@ enum DesignPreviewData {
         "Książka o historii Gdańska okazała się ciekawsza, niż sugerowała skromna okładka.",
     ]
 
+    private static let nameSyllables = ["ba", "do", "fe", "gu", "ki", "lo", "mu", "ny", "ra", "ze"]
+
     /// Two connected services and one invented conversation with tips.
     static func seedConversations(_ store: ConversationStore, now: Date) {
         let pocket = ConversationConnection(id: "pocket", kind: .pocket, endpoint: ConversationConnection.pocketEndpoint, ownName: "Jan Nowak", syncedAt: now)
@@ -504,9 +506,13 @@ enum DesignPreviewData {
             let date = calendar.date(byAdding: .day, value: -day, to: calendar.startOfDay(for: now)) ?? now
             // Older days draw from fewer sentences, so more words come back.
             let pool = UInt64(max(4, spokenSentences.count - day / 5))
-            for _ in 0..<3 {
-                let sentences = (0..<3).map { _ in spokenSentences[Int(generator.next() % pool)] }
-                texts.append((date, sentences.joined(separator: " ")))
+            for _ in 0..<14 {
+                var parts = (0..<3).map { _ in spokenSentences[Int(generator.next() % pool)] }
+                // Invented names stand for the many words said once or twice; names are never shown.
+                parts += (0..<(24 - day / 3)).map { _ in
+                    (0..<3).map { _ in nameSyllables[Int(generator.next() % UInt64(nameSyllables.count))] }.joined().capitalized
+                }
+                texts.append((date, parts.joined(separator: " ")))
             }
         }
         return texts

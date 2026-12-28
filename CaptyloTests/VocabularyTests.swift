@@ -11,9 +11,14 @@ struct VocabularyTests {
     private static let now = Date(timeIntervalSince1970: 1_798_455_600)
 
     private static func day(_ ago: Int, _ words: [String]) -> VocabularyDay {
+        var window = SpokenWindow()
+        return day(ago, words, &window)
+    }
+
+    private static func day(_ ago: Int, _ words: [String], _ window: inout SpokenWindow) -> VocabularyDay {
         let start = calendar.startOfDay(for: now)
         var day = VocabularyDay(date: calendar.date(byAdding: .day, value: -ago, to: start)!)
-        day.add(words.map { VocabularyWord(key: $0, isContent: true) })
+        day.add(words.map { VocabularyWord(key: $0, isContent: true) }, window: &window)
         return day
     }
 
@@ -69,20 +74,29 @@ struct VocabularyTests {
 
     // MARK: Variation
 
-    @Test func variationIsTheShareOfDifferentWordsInAWindow() throws {
-        #expect(Self.day(0, Self.unique(49)).variation == nil)
-        #expect(Self.day(0, Self.unique(50)).variation == 1)
-        #expect(Self.day(0, Self.unique(500)).variation == 1)
-        let same = try #require(Self.day(0, Array(repeating: "pl:a", count: 80)).variation)
-        #expect(abs(same - 0.02) < 0.0001)
-        let half = try #require(Self.day(0, Self.unique(25) + Self.unique(25)).variation)
-        #expect(abs(half - 0.5) < 0.0001)
+    @Test func variationIsTheShareOfDifferentWordsAmongTheLast2000() {
+        #expect(Self.day(0, Self.unique(1999)).variation == nil)
+        #expect(Self.day(0, Self.unique(2000)).variation == 1)
+        #expect(Self.day(0, Self.unique(5000)).variation == 1)
+        #expect(Self.day(0, Array(repeating: "pl:a", count: 2500)).variation == 0.0005)
+        #expect(Self.day(0, Self.unique(1000) + Self.unique(1000)).variation == 0.5)
+        // Only the last 2000 count.
+        #expect(Self.day(0, Self.unique(2000) + Array(repeating: "pl:a", count: 2000)).variation == 0.0005)
+    }
+
+    @Test func theWindowGoesOnAcrossDays() {
+        var window = SpokenWindow()
+        #expect(Self.day(2, Self.unique(1500), &window).variation == nil)
+        #expect(Self.day(1, Array(repeating: "pl:a", count: 500), &window).variation == 0.7505)
+        #expect(Self.day(0, Array(repeating: "pl:a", count: 500), &window).variation == 0.5005)
+        #expect(SpokenWindow(keys: Array(window.keys)).different == window.different)
     }
 
     @Test func takesOfOneDayContinueEachOther() {
         let words = (0..<200).map { "pl:w\($0 * $0 % 37)" }
-        var split = Self.day(0, Array(words.prefix(30)))
-        split.add(words.dropFirst(30).map { VocabularyWord(key: $0, isContent: true) })
+        var window = SpokenWindow()
+        var split = Self.day(0, Array(words.prefix(30)), &window)
+        split.add(words.dropFirst(30).map { VocabularyWord(key: $0, isContent: true) }, window: &window)
         #expect(split == Self.day(0, words))
     }
 
@@ -101,19 +115,29 @@ struct VocabularyTests {
         return VocabularyReport(days: days, range: range, learning: learning, hidden: hidden, synonyms: synonyms, now: now, calendar: calendar)
     }
 
-    @Test func reportCoversItsRangeAndComparesWithTheOneBefore() throws {
-        let report = Self.report([
-            Self.day(0, Self.unique(50)),
-            Self.day(3, ["pl:u1", "pl:u2"]),
-            Self.day(7, Self.unique(25) + Self.unique(25)),
-            Self.day(20, Self.unique(50)),
-        ])
-        #expect(report.points.map(\.variation) == [1])
-        #expect(report.words == 52)
+    @Test func reportShowsTheLast2000WordsAndComparesWithTheStateBeforeItsRange() {
+        var window = SpokenWindow()
+        let days = [
+            Self.day(20, Self.unique(100), &window),
+            Self.day(7, Self.unique(1000) + Self.unique(1000), &window),
+            Self.day(3, ["pl:u1", "pl:u2"], &window),
+            Self.day(1, Self.unique(2000), &window),
+        ]
+        let report = Self.report(days)
+        #expect(report.points.map(\.variation) == [0.5, 1])
+        #expect(report.words == 2002)
         #expect(report.variation == 1)
-        let change = try #require(report.change)
-        #expect(abs(change - 0.5) < 0.0001)
+        #expect(report.change == 0.5)
         #expect(Self.report([]).variation == nil)
+    }
+
+    @Test func reportSaysHowManyWordsThereAreUntilItCanMeasure() {
+        var window = SpokenWindow()
+        let report = Self.report([Self.day(20, Self.unique(100), &window), Self.day(1, Self.unique(40), &window)])
+        #expect(report.variation == nil)
+        #expect(report.points.isEmpty)
+        #expect(report.measuredWords == 140)
+        #expect(report.progressText.contains("140"))
     }
 
     @Test func suggestsOnlyWordsNotUsedPickedOrHidden() {
@@ -154,7 +178,7 @@ struct VocabularyTests {
     // MARK: Storage
 
     @MainActor
-    @Test func storeKeepsCountsAndTheLastWordsOfTodayOnly() throws {
+    @Test func storeKeepsCountsAndGoesOnWithTheWindow() throws {
         let url = FileManager.default.temporaryDirectory.appending(path: "vocabulary-\(UUID().uuidString)/vocabulary.json")
         let store = VocabularyStore(fileURL: url)
         let word = VocabularyWord(key: "pl:ważny", isContent: true)
@@ -166,13 +190,35 @@ struct VocabularyTests {
 
         let reopened = VocabularyStore(fileURL: url)
         #expect(reopened.days.map(\.counts) == [["pl:ważny": 1], ["pl:ważny": 2]])
-        #expect(reopened.days.map(\.tail.count) == [0, 2])
+        #expect(reopened.days.map(\.windowWords) == [1, 3])
         #expect(reopened.learning.map(\.key) == ["pl:istotny"])
         #expect(reopened.hidden == ["pl:rzecz"])
         reopened.stopLearning("pl:istotny")
         reopened.deleteDays()
         #expect(VocabularyStore(fileURL: url).days.isEmpty)
         #expect(VocabularyStore(fileURL: url).learning.isEmpty)
+        // The window is deleted too.
+        reopened.record([word], at: Self.now, calendar: Self.calendar)
+        #expect(VocabularyStore(fileURL: url).days.map(\.windowWords) == [1])
+    }
+
+    @MainActor
+    @Test func aFileFromBeforeTheWindowStillOpens() throws {
+        let url = FileManager.default.temporaryDirectory.appending(path: "vocabulary-\(UUID().uuidString)/vocabulary.json")
+        try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+        let store = VocabularyStore(fileURL: url)
+        store.record([VocabularyWord(key: "pl:ważny", isContent: true)], at: Self.now, calendar: Self.calendar)
+        var file = try #require(try JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
+        var days = try #require(file["days"] as? [[String: Any]])
+        file["recent"] = nil
+        days[0]["windowWords"] = nil
+        days[0]["windowDifferent"] = nil
+        days[0].merge(["windowSum": 12.5, "windows": 20, "tail": ["pl:ważny"]]) { $1 }
+        file["days"] = days
+        try JSONSerialization.data(withJSONObject: file).write(to: url)
+        let reopened = VocabularyStore(fileURL: url)
+        #expect(reopened.days.map(\.counts) == [["pl:ważny": 1]])
+        #expect(reopened.days.first?.variation == nil)
     }
 
     @Test func theMacCountsOnlyWhatTheUserDictated() async throws {

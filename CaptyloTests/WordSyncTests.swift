@@ -282,12 +282,13 @@ struct WordSyncTests {
     @Test func daysCountedApartAddUp() {
         let date = Date(timeIntervalSince1970: 1_798_455_600)
         var (one, two) = (VocabularyDay(date: date), VocabularyDay(date: date))
-        one.add(Array(repeating: VocabularyWord(key: "pl:rzecz", isContent: true), count: 50))
-        two.add((0..<50).map { VocabularyWord(key: "pl:\($0)", isContent: true) })
-        let merged = VocabularyDay.merged([one, two])
+        var (short, full) = (SpokenWindow(), SpokenWindow())
+        one.add(Array(repeating: VocabularyWord(key: "pl:rzecz", isContent: true), count: 50), window: &short)
+        two.add((0..<2000).map { VocabularyWord(key: "pl:\($0 % 500)", isContent: true) }, window: &full)
+        let merged = VocabularyDay.merged([two, one])
         #expect(merged.count == 1)
-        #expect(merged.first?.words == 100)
-        #expect(abs((merged.first?.variation ?? 0) - 0.51) < 0.0001)
+        #expect(merged.first?.words == 2050)
+        #expect(merged.first?.variation == 0.25)
         #expect(merged.first?.counts["pl:rzecz"] == 50)
     }
 }

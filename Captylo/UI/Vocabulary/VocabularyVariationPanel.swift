@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The variation of the range as a number with its change, and of each day as a line.
+/// The variation of the last 2000 words with its change, and as it was after each day as a line.
 @MainActor
 struct VocabularyVariationPanel: View {
     let report: VocabularyReport
@@ -41,7 +41,7 @@ struct VocabularyVariationPanel: View {
                         Text(verbatim: VocabularyReport.changeText(change))
                             .font(GlassFont.bodyMedium)
                             .foregroundStyle(GlassColor.textPrimary)
-                        Text("wobec poprzednich \(range) dni")
+                        Text("wobec stanu sprzed \(range) dni")
                             .font(GlassFont.caption)
                             .foregroundStyle(GlassColor.textSecondary)
                     }
@@ -49,7 +49,7 @@ struct VocabularyVariationPanel: View {
                 VocabularyChart(report: report, range: range, showsWords: range <= 7, style: Self.chartStyle)
                     .frame(height: 220)
             }
-            Text("Ile z każdych 50 kolejnych słów jest różnych. Odmiany jednego słowa liczą się jako to samo słowo. 100% znaczy, że nic się nie powtarza: to kierunek, nie wynik do osiągnięcia.")
+            Text("Ile z ostatnich 2000 podyktowanych słów jest różnych. Odmiany jednego słowa liczą się jako to samo słowo. 100% znaczy, że nic się nie powtarza: to kierunek, nie wynik do osiągnięcia.")
                 .font(GlassFont.caption)
                 .foregroundStyle(GlassColor.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)
