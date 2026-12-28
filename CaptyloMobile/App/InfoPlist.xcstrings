@@ -9,6 +9,12 @@
             "state": "translated",
             "value": "Captylo"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Captylo"
+          }
         }
       }
     },
@@ -19,6 +25,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Captylo records your voice when you tap the microphone on the Captylo keyboard, to turn it into text."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Captylo nagrywa Twój głos, gdy stukniesz mikrofon na klawiaturze Captylo, aby zamienić go na tekst."
           }
         }
       },
