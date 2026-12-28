@@ -57,7 +57,8 @@ struct VocabularyTests {
                 let head = String(try #require(line.split(separator: ":").first))
                 #expect(table.entry(for: head) == LemmaTable.Entry(lemma: head, isFunction: false), "\(head)")
                 let alternatives = analyzer.synonyms[VocabularyWord.key(head, language)]
-                #expect(!alternatives.isEmpty)
+                #expect(alternatives.count >= 3, "\(head)")
+                #expect(alternatives.filter { !$0.isRare }.count >= 2, "\(head)")
                 for alternative in alternatives {
                     let word = VocabularyWord.lemma(alternative.key)
                     #expect(table.entry(for: word)?.lemma == word, "\(head): \(word)")
@@ -124,6 +125,23 @@ struct VocabularyTests {
         #expect(Self.report(days, learning: [picked]).suggestions.isEmpty)
     }
 
+    @Test func popularWordsComeFirstAndRareOnesOnceThoseAreLearned() {
+        var synonyms = Synonyms()
+        synonyms.add("ważny: istotny, kluczowy, znaczący | doniosły, newralgiczny", language: "pl")
+        func variants(_ used: [String], daysAgo: Int = 0) -> [String]? {
+            let days = [Self.day(0, Array(repeating: "pl:ważny", count: 3)), Self.day(daysAgo, used)]
+            let report = VocabularyReport(days: days, range: 7, synonyms: synonyms, now: Self.now, calendar: Self.calendar)
+            return report.suggestions.first?.alternatives.map(\.text)
+        }
+        let istotny = Array(repeating: "pl:istotny", count: 3)
+        let kluczowy = Array(repeating: "pl:kluczowy", count: 3)
+        #expect(variants([]) == ["istotny", "kluczowy", "znaczący", "doniosły"])
+        #expect(variants(istotny) == ["kluczowy", "znaczący", "doniosły", "newralgiczny"])
+        #expect(variants(istotny + kluczowy) == ["doniosły", "newralgiczny", "znaczący"])
+        // Learned before the range: still known, and offered again only after the rare ones.
+        #expect(variants(istotny + kluczowy, daysAgo: 20) == ["doniosły", "newralgiczny", "istotny", "kluczowy"])
+    }
+
     @Test func aLearnedWordIsCountedSinceItWasPicked() {
         let picked = LearningWord(key: "pl:starać", text: "starać się", insteadOf: "próbować", addedAt: Self.now.addingTimeInterval(-2 * 86_400))
         let uses = Array(repeating: "pl:starać", count: 2)
@@ -167,6 +185,7 @@ struct VocabularyTests {
         #expect(texts.map(\.text) == ["co mówię"])
     }
 
+    @MainActor
     @Test func thePreviewShowsSuggestionsAndARisingLine() throws {
         let analyzer = try #require(VocabularyAnalyzer.bundled())
         let texts = DesignPreviewData.sampleSpokenTexts(now: Self.now, calendar: Self.calendar)

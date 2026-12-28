@@ -1,194 +1,194 @@
-good: solid, valuable, excellent, worthwhile
-well: smoothly, properly, successfully
-bad: poor, awful, harmful, inferior
-big: large, substantial, considerable, sizeable
-great: excellent, superb, outstanding, remarkable
-small: little, tiny, modest, compact
-new: fresh, recent, novel, modern
-old: ancient, former, outdated, aged
-important: crucial, essential, significant, vital
-nice: pleasant, delightful, lovely, charming
-beautiful: gorgeous, stunning, elegant, graceful
-interesting: fascinating, intriguing, engaging, compelling
-hard: difficult, demanding, tough, challenging
-difficult: challenging, demanding, tricky
-easy: simple, effortless, straightforward
-easily: effortlessly, readily, smoothly
-simple: plain, straightforward, basic
-fast: quick, rapid, swift, speedy
-quick: rapid, swift, prompt, brisk
-quickly: rapidly, swiftly, promptly
-slow: gradual, sluggish, unhurried
-slowly: gradually, steadily, leisurely
-strong: powerful, robust, sturdy
-weak: feeble, fragile, frail
-happy: glad, delighted, cheerful, pleased
-sad: gloomy, sorrowful, downcast
-angry: furious, irate, annoyed
-tired: exhausted, weary, drained
-funny: amusing, hilarious, comical
-strange: odd, peculiar, unusual
-smart: clever, bright, astute
-clear: obvious, evident, transparent
-different: distinct, diverse, dissimilar
-similar: comparable, alike, analogous
-main: primary, principal, chief
-whole: entire, complete, full
-wrong: incorrect, mistaken, inaccurate
-possible: likely, viable, potential
-useful: helpful, handy, practical
-necessary: required, essential, indispensable
-common: widespread, frequent, usual
-special: exceptional, unique, distinctive
-expensive: costly, pricey, dear
-cheap: inexpensive, affordable, economical
-safe: secure, protected, harmless
+good: solid, excellent, valuable, worthwhile | exemplary, commendable, laudable
+well: properly, successfully | smoothly, admirably, adeptly
+bad: poor, awful, harmful, inferior | deplorable, egregious, abysmal
+big: large, substantial, considerable, immense | colossal, sizeable, prodigious
+great: excellent, outstanding, remarkable, superb | sublime, illustrious, consummate
+small: little, minute, tiny, compact, modest | negligible, diminutive
+new: modern, recent, fresh, novel, innovative | nascent
+old: former, ancient, aged | outdated, archaic, venerable, antiquated
+important: significant, essential, vital, crucial | paramount, pivotal, salient, momentous
+nice: lovely, pleasant, charming, delightful | amiable, affable, congenial
+beautiful: gorgeous, stunning, elegant | exquisite, sublime, graceful, resplendent
+interesting: fascinating, engaging, compelling | intriguing, riveting, engrossing
+hard: difficult, tough, challenging, demanding | formidable, arduous, onerous
+difficult: challenging, demanding, tricky | intricate, arduous, onerous
+easy: simple, elementary, straightforward | effortless, facile
+easily: readily, comfortably | smoothly, effortlessly
+simple: basic, plain, elementary, straightforward | rudimentary, unadorned
+fast: quick, rapid, swift | speedy, expeditious
+quick: rapid, prompt, swift | brisk, cursory, expeditious
+quickly: rapidly, promptly | swiftly, expeditiously, apace
+slow: lengthy, gradual | sluggish, lethargic, plodding, languid, unhurried
+slowly: gradually, steadily | leisurely, languidly
+strong: powerful, robust | formidable, resilient, sturdy, stalwart
+weak: fragile, frail | feeble, tenuous, infirm, debilitated
+happy: glad, pleased, delighted | cheerful, elated, jubilant, exultant
+sad: upset, unhappy | gloomy, melancholy, sorrowful, despondent, morose, downcast
+angry: furious, annoyed | indignant, incensed, irate, irascible
+tired: exhausted, drained | weary, fatigued, jaded, lethargic
+funny: hilarious, amusing | comical, whimsical, droll, facetious
+strange: unusual, odd | peculiar, uncanny, anomalous, idiosyncratic
+smart: bright, clever | astute, erudite, sagacious, perspicacious
+clear: obvious, transparent, evident | manifest, lucid, unequivocal
+different: distinct, diverse | divergent, disparate, heterogeneous, dissimilar
+similar: alike, comparable | akin, analogous, commensurate, homologous
+main: chief, primary, principal | cardinal, paramount, predominant
+whole: full, complete, entire | undivided, unabridged
+wrong: false, mistaken, incorrect | inaccurate, erroneous, fallacious
+possible: likely, potential, viable | plausible, conceivable, tenable
+useful: practical, helpful, beneficial, handy | expedient, salutary
+necessary: required, essential, imperative | obligatory, indispensable, requisite
+common: usual, frequent, widespread, prevalent | ubiquitous, commonplace
+special: unique, exceptional, distinctive, singular | idiosyncratic
+expensive: dear, costly | pricey, extravagant, exorbitant
+cheap: reasonable, affordable | economical, inexpensive
+safe: secure, protected, harmless | sheltered, unharmed, innocuous
 sure: certain, confident, convinced
-ready: prepared, set, available
-current: present, ongoing, contemporary
-amazing: astonishing, astounding, incredible, extraordinary
-cool: neat, impressive, stylish
-awesome: impressive, magnificent, superb
-very: extremely, remarkably, highly, exceptionally
-really: truly, genuinely, indeed
-actually: truly, indeed, factually
-basically: essentially, fundamentally, primarily
-probably: likely, presumably, doubtless
-maybe: perhaps, possibly, conceivably
-always: constantly, invariably, consistently
-often: frequently, regularly, repeatedly
-sometimes: occasionally, periodically
-usually: typically, generally, normally
-now: currently, presently, today
-later: afterwards, subsequently, eventually
-finally: ultimately, eventually, lastly
-almost: nearly, virtually, practically
-completely: entirely, totally, fully, thoroughly
-exactly: precisely, accurately, literally
-definitely: certainly, undoubtedly, absolutely
-especially: particularly, notably, chiefly
-make: create, produce, build, craft
-get: obtain, receive, acquire, gain
-give: provide, offer, grant, supply
-take: grab, seize, accept
-go: travel, proceed, head
-come: arrive, approach, appear
-say: state, mention, remark, declare
-tell: inform, notify, explain
-speak: talk, converse, communicate
-talk: chat, converse, discuss
-think: believe, consider, reckon, suppose
-know: understand, recognize, realize
-see: notice, observe, spot, perceive
-look: glance, gaze, peer
-want: desire, wish, crave
-need: require, demand, lack
-love: adore, cherish, treasure
-hate: despise, loathe, detest
-use: utilize, employ, apply
-work: function, operate, labor
-try: attempt, strive, endeavor
-help: assist, support, aid
-show: display, demonstrate, reveal, present
-start: begin, launch, initiate, commence
-begin: start, commence, launch
-stop: cease, halt, quit
-end: finish, conclude, terminate
-finish: complete, conclude, finalize
-change: alter, modify, adjust, transform
-add: include, append, attach
-remove: delete, eliminate, discard
-check: verify, inspect, examine
-fix: repair, mend, resolve, correct
-break: shatter, fracture, damage
-improve: enhance, refine, upgrade
-send: dispatch, transmit, forward
-write: compose, draft, pen
-read: study, peruse, scan
-ask: inquire, request, question
-answer: reply, respond, retort
-call: phone, ring, summon
-meet: encounter, gather, greet
-wait: linger, pause, await
-buy: purchase, acquire, obtain
-sell: trade, market, vend
-pay: settle, reimburse, compensate
-find: discover, locate, uncover
-keep: retain, preserve, maintain
-leave: depart, exit, abandon
-move: shift, relocate, transfer
-put: place, set, position
-run: sprint, operate, manage
-walk: stroll, wander, march
-build: construct, assemble, erect
-create: produce, design, generate
-plan: intend, schedule, arrange
-choose: select, pick, opt
-decide: determine, resolve, conclude
-understand: grasp, comprehend, realize
-learn: study, master, discover
-explain: clarify, describe, illustrate
-describe: depict, portray, outline
-suggest: propose, recommend, advise
-allow: permit, enable, authorize
-let: permit, enable, allow
-increase: boost, raise, expand
-reduce: decrease, lower, cut, diminish
-grow: expand, increase, flourish
-happen: occur, arise, transpire
-seem: appear, look
-feel: sense, experience, perceive
-hope: wish, expect, aspire
-believe: trust, think, maintain
-remember: recall, recollect, reminisce
-forget: overlook, neglect, omit
-open: unlock, unseal, launch
-close: shut, seal, conclude
-hold: grip, grasp, clutch
-bring: deliver, carry, fetch
-win: triumph, prevail, succeed
-lose: misplace, forfeit
-thing: object, item, matter
-stuff: material, belongings, gear
-problem: issue, difficulty, obstacle, challenge
-issue: matter, concern, problem
-idea: concept, notion, proposal
-question: query, inquiry, doubt
-job: task, occupation, position
-task: assignment, duty, chore
-project: venture, undertaking, initiative
-goal: objective, aim, target
-way: method, manner, approach
-result: outcome, consequence, effect
-reason: cause, motive, rationale
-example: instance, illustration, sample
-part: piece, portion, section
-group: team, cluster, crew
-team: crew, squad, group
-company: firm, business, enterprise
-customer: client, buyer, shopper
-person: individual, human, somebody
-people: folks, public, crowd
-friend: companion, pal, ally
-boss: manager, supervisor, chief
-place: location, spot, site
-house: home, residence, dwelling
-car: vehicle, automobile, auto
-money: cash, funds, currency
-price: cost, rate, fee
-mistake: error, slip, blunder
-error: mistake, fault, flaw
-meeting: conference, gathering, session
-conversation: discussion, dialogue, chat
-message: note, notice, memo
-information: data, detail, fact
-opinion: view, belief, stance
-choice: option, selection, alternative
-chance: opportunity, possibility, prospect
-moment: instant, minute
-type: kind, category, class
-list: catalog, inventory, register
-tool: instrument, device, utility
-feature: attribute, trait, characteristic
-version: edition, variant, release
-lot: plenty, abundance, heap
+ready: set, available, prepared | poised, primed
+current: present, contemporary, ongoing | prevailing, extant
+amazing: incredible, extraordinary | astonishing, astounding, wondrous, prodigious
+cool: impressive, neat | stylish, suave
+awesome: impressive, magnificent, superb, phenomenal
+very: highly, extremely, remarkably, exceptionally | exceedingly, eminently, inordinately
+really: truly, indeed, genuinely
+actually: truly, indeed | factually
+basically: primarily, essentially, fundamentally | inherently, intrinsically
+probably: likely, presumably | doubtless
+maybe: perhaps, possibly | conceivably, perchance
+always: constantly, consistently | invariably, perpetually, incessantly
+often: frequently, regularly, repeatedly | habitually, recurrently
+sometimes: occasionally, periodically | intermittently, sporadically
+usually: generally, typically, normally | ordinarily, customarily
+now: today, currently, nowadays, presently
+later: eventually, afterwards, subsequently, thereafter
+finally: eventually, ultimately | lastly, belatedly
+almost: nearly, approximately, virtually, practically | nigh
+completely: fully, totally, entirely, thoroughly, utterly, wholly | unreservedly
+exactly: literally, precisely, accurately | meticulously, verbatim
+definitely: certainly, absolutely, undoubtedly | unequivocally, indubitably
+especially: particularly, notably | chiefly, singularly
+make: create, build, produce, craft, forge | fabricate, engender
+get: receive, gain, obtain, acquire, attain, garner | procure
+give: provide, offer, supply, grant, confer | bestow, impart
+take: accept, obtain, grab, seize | appropriate, procure
+go: head, travel, journey, proceed | venture
+come: appear, approach, arrive, emerge | materialize
+say: state, mention, declare | remark, assert, proclaim, articulate
+tell: explain, inform, notify, recount | divulge, apprise
+speak: talk, communicate | converse
+talk: discuss, chat, discourse, deliberate, confer | converse
+think: believe, consider, suppose, reckon, contemplate | ponder, surmise
+know: understand, realize, recognize, comprehend | discern
+see: notice, spot, observe, perceive | behold, discern
+look: peer, glance, gaze | behold, scrutinize, peruse
+want: wish, desire, aspire | crave, covet, yearn
+need: require, lack, demand, warrant | necessitate
+love: treasure, adore, cherish | revere, venerate
+hate: despise, loathe | detest, abhor, abominate
+use: apply, employ, utilize, leverage | harness, wield
+work: operate, function, labor | toil
+try: attempt, strive | endeavor, essay
+help: support, aid, assist, facilitate | succor
+show: present, reveal, display, demonstrate | exemplify, elucidate, evince
+start: begin, launch, initiate, commence, embark | inaugurate, instigate
+begin: start, launch, commence, embark | inaugurate
+stop: quit, cease, halt | curtail, desist, forestall
+end: finish, conclude, terminate | culminate
+finish: complete, conclude | culminate, finalize, consummate
+change: transform, modify, adjust, alter, amend | transmute, metamorphose
+add: include, supplement, attach, augment | append, interpolate
+remove: delete, eliminate, discard | eradicate, excise, expunge
+check: examine, verify, inspect | ascertain, corroborate, scrutinize
+fix: correct, repair, resolve, remedy | mend, rectify, ameliorate
+break: damage, fracture, shatter | rupture, splinter
+improve: upgrade, enhance, optimize | refine, embellish, ameliorate
+send: forward, transmit | dispatch, relay
+write: draft, compose | pen, inscribe, transcribe
+read: study, scan | decipher, peruse
+ask: question, request | inquire, solicit, interrogate, implore
+answer: respond, reply | rejoin, retort
+call: phone, contact, ring, telephone | summon
+meet: encounter, gather, greet | convene, rendezvous
+wait: remain, await, pause | linger, bide, tarry
+buy: purchase, obtain, acquire | procure
+sell: market, trade, supply | vend, peddle
+pay: spend, settle, compensate | reimburse, remunerate
+find: discover, locate, uncover | ascertain, unearth, discern
+keep: maintain, retain, preserve, sustain, uphold | perpetuate
+leave: abandon, exit, depart | vacate, relinquish, forsake
+move: transfer, shift, relocate, migrate
+put: place, set, position, deposit | situate
+run: operate, manage, sprint | administer, oversee
+walk: march, wander, stroll | amble, saunter
+build: construct, assemble, erect | fabricate
+create: design, produce, generate, conceive, devise | engender
+plan: schedule, arrange, intend, devise | orchestrate, contrive
+choose: pick, select, designate, opt | elect
+decide: determine, conclude, resolve | adjudicate
+understand: realize, grasp, comprehend | apprehend, fathom
+learn: study, master, discover | assimilate, glean, internalize
+explain: describe, illustrate, clarify | elucidate, expound, explicate
+describe: outline, portray, depict, characterize, recount | delineate
+suggest: recommend, propose, advocate, advise, intimate | posit
+allow: permit, enable, authorize | sanction, countenance
+let: allow, permit, enable, authorize | sanction
+increase: raise, expand, boost, escalate, augment | amplify
+reduce: cut, lower, decrease, diminish, mitigate | curtail, attenuate
+grow: increase, expand, thrive, flourish | burgeon, proliferate
+happen: occur, arise | ensue, transpire, befall
+seem: look, appear, sound
+feel: experience, sense, undergo, perceive | discern
+hope: wish, expect, anticipate, aspire | yearn
+believe: think, trust, maintain, presume
+remember: recognize, recall | reminisce, recollect
+forget: overlook, neglect, disregard, omit
+open: launch, unlock, unveil | inaugurate, unseal
+close: shut, seal, conclude, terminate
+hold: grip, grasp, clutch | wield, clasp
+bring: carry, deliver, transport, fetch | convey
+win: succeed, triumph, prevail | vanquish
+lose: waste, forfeit | misplace
+thing: matter, item, object, entity, artifact
+stuff: material, equipment, gear | paraphernalia
+problem: issue, challenge, difficulty, obstacle | predicament, conundrum, quandary
+issue: problem, matter, concern, complication, dilemma | contention
+idea: concept, proposal, notion | premise, hypothesis, conception
+question: doubt, inquiry, query | interrogation
+job: position, task, occupation, profession | vocation
+task: duty, assignment | endeavor, chore, errand
+project: initiative, undertaking | venture, endeavor
+goal: target, aim, objective | aspiration
+way: approach, method, manner, methodology | modality
+result: effect, consequence, outcome | repercussion, ramification, upshot
+reason: cause, motive | rationale, pretext, impetus
+example: sample, instance, illustration | paradigm, archetype, exemplar
+part: piece, section, portion, segment, constituent | facet
+group: team, crew, cluster, contingent | cohort, coterie
+team: group, crew, squad, ensemble | cohort
+company: business, firm, corporation, enterprise | conglomerate
+customer: client, buyer, patron, shopper | clientele
+person: human, individual, somebody, mortal | personage
+people: public, crowd, folks | multitude, populace
+friend: ally, companion, pal, comrade | confidant
+boss: director, chief, manager, supervisor | overseer
+place: site, spot, location, vicinity | locale
+house: home, residence, dwelling | abode, domicile
+car: vehicle, auto, automobile | conveyance
+money: capital, cash, funds, currency | remuneration
+price: cost, rate, fee | expenditure, valuation
+mistake: error, slip, oversight | blunder, fallacy, misstep
+error: mistake, fault, flaw | discrepancy, fallacy, inaccuracy
+meeting: conference, session, assembly, gathering | symposium
+conversation: discussion, chat, dialogue, discourse | colloquy
+message: note, notice, memo | communique, missive
+information: fact, data, detail, intelligence
+opinion: view, belief, conviction, stance | contention, tenet
+choice: option, alternative, selection, preference | predilection
+chance: opportunity, possibility, prospect, likelihood | contingency
+moment: second, minute, instant | juncture
+type: kind, class, variety, category | archetype
+list: register, inventory, roster, catalog | compendium
+tool: device, implement, instrument, utility | apparatus
+feature: aspect, characteristic, attribute, trait | hallmark
+version: release, edition, variant | iteration, rendition
+lot: plenty, abundance, heap | multitude, myriad, plethora

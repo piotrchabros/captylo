@@ -29,14 +29,19 @@ struct VocabularySuggestionsPanel: View {
                             Button {
                                 store.learn(alternative, insteadOf: suggestion.word.word)
                             } label: {
-                                Label { Text(verbatim: alternative.text) } icon: { Image(systemName: "plus") }
+                                Label { Text(verbatim: alternative.text) } icon: { Image(systemName: alternative.isRare ? "book" : "plus") }
                             }
                             .buttonStyle(.glass(.neutral, size: .small, shape: .capsule))
                         }
                     }
                 }
             }
-            Text("Słowa, których jeszcze nie używasz. Kliknij jedno, żeby się go uczyć. Nie każde pasuje do każdego zdania.")
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Słowa, których jeszcze nie używasz. Kliknij jedno, żeby się go uczyć. Nie każde pasuje do każdego zdania.")
+                if suggestions.contains(where: { $0.alternatives.contains(where: \.isRare) }) {
+                    Text("Książka oznacza słowo rzadsze, znane z książek i prac naukowych. Takie słowa trafią na początek, gdy opanujesz popularne.")
+                }
+            }
                 .font(GlassFont.caption)
                 .foregroundStyle(GlassColor.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)

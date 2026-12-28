@@ -96,7 +96,7 @@ struct VocabularyScreen: View {
                                 Button {
                                     store.learn(alternative, insteadOf: suggestion.word.word)
                                 } label: {
-                                    Label { Text(verbatim: alternative.text) } icon: { Image(systemName: "plus") }
+                                    Label { Text(verbatim: alternative.text) } icon: { Image(systemName: alternative.isRare ? "book" : "plus") }
                                 }
                                 .buttonStyle(.bordered)
                                 .buttonBorderShape(.capsule)
@@ -112,7 +112,12 @@ struct VocabularyScreen: View {
         } header: {
             Text("Spróbuj zamiast")
         } footer: {
-            Text("Słowa, których jeszcze nie używasz. Stuknij jedno, żeby się go uczyć. Nie każde pasuje do każdego zdania.")
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Słowa, których jeszcze nie używasz. Stuknij jedno, żeby się go uczyć. Nie każde pasuje do każdego zdania.")
+                if report.suggestions.contains(where: { $0.alternatives.contains(where: \.isRare) }) {
+                    Text("Książka oznacza słowo rzadsze, znane z książek i prac naukowych. Takie słowa trafią na początek, gdy opanujesz popularne.")
+                }
+            }
         }
     }
 

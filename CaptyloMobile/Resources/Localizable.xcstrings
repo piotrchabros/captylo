@@ -177,6 +177,17 @@
         }
       }
     },
+    "Książka oznacza słowo rzadsze, znane z książek i prac naukowych. Takie słowa trafią na początek, gdy opanujesz popularne.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A book marks a rarer word, known from books and academic papers. These move to the front once you have learned the popular ones."
+          }
+        }
+      }
+    },
     "Słowa, których jeszcze nie używasz. Stuknij jedno, żeby się go uczyć. Nie każde pasuje do każdego zdania.": {
       "extractionState": "manual",
       "localizations": {

@@ -71,6 +71,16 @@
         "en": { "stringUnit": { "state": "translated", "value": "Use a word 3 times while dictating and it counts as learned." } }
       }
     },
+    "Książka oznacza słowo rzadsze, znane z książek i prac naukowych. Takie słowa trafią na początek, gdy opanujesz popularne.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A book marks a rarer word, known from books and academic papers. These move to the front once you have learned the popular ones."
+          }
+        }
+      }
+    },
     "Słowa, których jeszcze nie używasz. Kliknij jedno, żeby się go uczyć. Nie każde pasuje do każdego zdania.": {
       "localizations": {
         "en": { "stringUnit": { "state": "translated", "value": "Words you do not use yet. Click one to learn it. Not every word fits every sentence." } }

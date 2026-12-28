@@ -68,13 +68,19 @@ def zipf(word, language):
     return wordfreq.zipf_frequency(word, language)
 
 
+def parsed(line):
+    """"ważny: istotny, kluczowy | doniosły" -> ("ważny", ["istotny", "kluczowy", "doniosły"])"""
+    head, alternatives = line.split(": ")
+    return head, alternatives.replace(" | ", ", ").split(", ")
+
+
 def listed(language):
     """Every word of synonyms-*.txt, and the ones with suggestions of their own."""
     heads, words = set(), set()
     for line in (OUT / f"synonyms-{language}.txt").read_text(encoding="utf-8").splitlines():
-        head, alternatives = line.split(": ")
+        head, alternatives = parsed(line)
         heads.add(head)
-        words |= {head} | {w.removesuffix(" się") for w in alternatives.split(", ")}
+        words |= {head} | {w.removesuffix(" się") for w in alternatives}
     return heads, words
 
 
@@ -130,6 +136,13 @@ def english():
         # A base form of its own stays, unless it is mostly the past or plural of a commoner word.
         lemma = max(lemmas, key=lambda l: (zipf(l, "en") + (0.6 if l == form else 0), l))
         result[form] = (form if form in words else lemma, False)
+    # LemmInflect lists no base form for some words that never change ("plausible").
+    for word in words:
+        result.setdefault(word, (word, False))
+        for forms in lemminflect.getAllInflections(word).values():
+            for form in forms:
+                if WORD["en"].fullmatch(form):
+                    result.setdefault(form, (word, False))
     for form, lemma in CONTRACTIONS.items():
         result[form] = (lemma, True)
     return result
@@ -155,16 +168,19 @@ def write(language, forms):
 def check(language, forms, function):
     bad = 0
     for line in (OUT / f"synonyms-{language}.txt").read_text(encoding="utf-8").splitlines():
-        head, alternatives = line.split(": ")
-        for word in [head] + alternatives.split(", "):
+        head, alternatives = parsed(line)
+        for word in [head] + alternatives:
             key = word.removesuffix(" się")
             lemma, is_function = forms.get(key, (None, False))
             if lemma != key or (word == head and (is_function or key in function)):
                 bad += 1
                 print(f"  {language} {head}: {word} -> {lemma} {'function' if is_function else ''}")
-        if head in alternatives.split(", "):
+        if head in alternatives:
             bad += 1
             print(f"  {language} {head}: suggests itself")
+        if len(set(alternatives)) < max(3, len(alternatives)):
+            bad += 1
+            print(f"  {language} {head}: fewer than 3 words, or one of them twice")
     return bad
 
 

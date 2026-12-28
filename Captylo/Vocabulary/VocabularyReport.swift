@@ -8,6 +8,10 @@ struct VocabularyReport: Sendable, Equatable {
     static let suggestionThreshold = 3
     static let suggestionLimit = 5
     static let topLimit = 10
+    /// Variants shown for one word, as long as it has that many left.
+    static let variantLimit = 4
+    /// Popular variants to learn before the rare ones move to the front.
+    static let popularGoal = 2
 
     struct Point: Sendable, Equatable, Identifiable {
         var date: Date
@@ -96,12 +100,16 @@ struct VocabularyReport: Sendable, Equatable {
         topWords = Array(ranked.prefix(Self.topLimit))
 
         let picked = Set(learning.map(\.key))
+        let allCounts = Self.counts(of: days)
         suggestions = Array(
             ranked.lazy
                 .filter { $0.count >= Self.suggestionThreshold && !hidden.contains($0.key) }
                 .compactMap { word -> Suggestion? in
                     let fresh = synonyms[word.key].filter { counts[$0.key] == nil && !picked.contains($0.key) }
-                    return fresh.isEmpty ? nil : Suggestion(word: word, alternatives: fresh)
+                    guard !fresh.isEmpty else { return nil }
+                    let rareFirst = Self.knowsPopular(synonyms[word.key], counts: allCounts)
+                    let ordered = fresh.filter { $0.isRare == rareFirst } + fresh.filter { $0.isRare != rareFirst }
+                    return Suggestion(word: word, alternatives: Array(ordered.prefix(Self.variantLimit)))
                 }
                 .prefix(Self.suggestionLimit)
         )
@@ -110,6 +118,13 @@ struct VocabularyReport: Sendable, Equatable {
             let since = calendar.startOfDay(for: word.addedAt)
             return Learning(word: word, uses: days.reduce(0) { $0 + ($1.date >= since ? $1.counts[word.key] ?? 0 : 0) })
         }
+    }
+
+    /// Whether enough of the popular variants are in use for the rare ones to come first.
+    private static func knowsPopular(_ alternatives: [Synonyms.Alternative], counts: [String: Int]) -> Bool {
+        let popular = alternatives.filter { !$0.isRare }
+        let known = popular.filter { counts[$0.key, default: 0] >= LearningWord.goal }
+        return known.count >= min(popularGoal, popular.count)
     }
 
     private static func variation(of days: [VocabularyDay]) -> Double? {
