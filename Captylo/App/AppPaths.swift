@@ -36,6 +36,9 @@ enum AppPaths {
     /// Connected services and the user's own words from their conversations (`ConversationStore`).
     static var conversationsJSON: URL { dataDirectory.appending(path: "conversations.json") }
 
+    /// "Wspólne słowa": the server and what it already has (`SyncEngine`), no texts.
+    static var syncJSON: URL { dataDirectory.appending(path: "sync.json") }
+
     static var recordings: URL { dataDirectory.appending(path: "Recordings", directoryHint: .isDirectory) }
 
     static func recordingURL(for id: UUID) -> URL {

@@ -265,17 +265,6 @@
         }
       }
     },
-    "Captylo liczy tylko słowa podyktowane, nie wpisane. Zapisuje na tym iPhonie, ile razy padło każde słowo, a z ostatniego dnia także 50 końcowych słów.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Captylo counts only dictated words, not typed ones. It saves on this iPhone how many times each word was used, and the last 50 words of the latest day."
-          }
-        }
-      }
-    },
     "1. Ustawienia > Ogólne > Klawiatura > Klawiatury > Dodaj nową klawiaturę > Captylo.": {
       "extractionState": "manual",
       "localizations": {
@@ -1722,6 +1711,259 @@
           "stringUnit": {
             "state": "translated",
             "value": "“%@” is already in the dictionary."
+          }
+        }
+      }
+    },
+    "To nie wygląda na adres serwera. Wpisz na przykład sync.example.com.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This does not look like a server address. Type something like sync.example.com."
+          }
+        }
+      }
+    },
+    "To nie jest kod połączenia Captylo. Skopiuj go jeszcze raz.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is not a Captylo connection code. Copy it again."
+          }
+        }
+      }
+    },
+    "Serwer nie przyjął kodu dostępu.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The server did not accept the access code."
+          }
+        }
+      }
+    },
+    "Na serwerze są już dane zaszyfrowane innym kluczem. Połącz to urządzenie kodem z urządzenia, które je wysłało.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The server already holds data encrypted with another key. Connect this device with the code from the device that sent it."
+          }
+        }
+      }
+    },
+    "Na serwerze skończyło się miejsce.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The server is out of space."
+          }
+        }
+      }
+    },
+    "Pod tym adresem nie odpowiada serwer synchronizacji Captylo.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There is no Captylo sync server at this address."
+          }
+        }
+      }
+    },
+    "Nie mogę odczytać klucza z pęku kluczy. Odłącz i połącz ponownie.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The key could not be read from the Keychain. Disconnect and connect again."
+          }
+        }
+      }
+    },
+    "Brak połączenia z serwerem. Captylo spróbuje później.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No connection to the server. Captylo will try again later."
+          }
+        }
+      }
+    },
+    "Wspólne słowa": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared words"
+          }
+        }
+      }
+    },
+    "Synchronizuj teraz": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sync now"
+          }
+        }
+      }
+    },
+    "Odłącz": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disconnect"
+          }
+        }
+      }
+    },
+    "Serwer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server"
+          }
+        }
+      }
+    },
+    "Ostatnia synchronizacja": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last sync"
+          }
+        }
+      }
+    },
+    "Odłączyć tego iPhone'a?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disconnect this iPhone?"
+          }
+        }
+      }
+    },
+    "Dane na serwerze i na Macu zostaną. Z telefonu znikną teksty z Maca.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The data on the server and on the Mac stays. The texts from the Mac are removed from this phone."
+          }
+        }
+      }
+    },
+    "Na Macu otwórz Bogactwo słów, połącz serwer w panelu Wspólne słowa i stuknij Połącz iPhone'a. Potem zeskanuj kod aparatem tego telefonu.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On the Mac, open Word variety, connect the server in the Shared words panel and click Connect iPhone. Then scan the code with this phone's camera."
+          }
+        }
+      }
+    },
+    "Wklej kod z Maca": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste the code from the Mac"
+          }
+        }
+      }
+    },
+    "Po połączeniu Captylo zapisuje teksty podyktowane na tym iPhonie i wysyła je na Twój serwer, a stąd pobiera teksty z Maca. Szyfruje je na urządzeniu, a klucz mają tylko Twoje urządzenia. Wcześniejszych dyktowań z telefonu nie ma, bo Captylo ich nie zapisywało.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Once connected, Captylo keeps the texts dictated on this iPhone, sends them to your server and gets the texts from the Mac from there. It encrypts them on the device, and only your devices have the key. Earlier dictations from this phone are not included, because Captylo did not keep them."
+          }
+        }
+      }
+    },
+    "Połączyć z tym serwerem?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect to this server?"
+          }
+        }
+      }
+    },
+    "Połącz": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect"
+          }
+        }
+      }
+    },
+    "Captylo będzie wysyłać na %@ wszystko, co podyktujesz. Połącz tylko, jeśli to kod z Twojego Maca.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Captylo will send everything you dictate to %@. Connect only if this is the code from your Mac."
+          }
+        }
+      }
+    },
+    "Znikną teksty podyktowane na tym iPhonie, także z serwera i z Historii na Macu. Teksty z Maca zostaną.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The texts dictated on this iPhone are removed, also from the server and from History on the Mac. The texts from the Mac stay."
+          }
+        }
+      }
+    },
+    "Captylo liczy tylko słowa podyktowane, nie wpisane. Bez połączenia zapisuje na tym iPhonie tylko, ile razy padło każde słowo, a z ostatniego dnia także 50 końcowych słów.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Captylo counts only dictated words, not typed ones. While not connected, it keeps on this iPhone only how often each word was said, and the last 50 words of the latest day."
           }
         }
       }

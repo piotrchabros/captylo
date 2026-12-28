@@ -63,6 +63,21 @@ struct VocabularyDay: Codable, Sendable, Equatable {
         tail = Array(recent)
     }
 
+    /// One entry per date, oldest first: two counts of the same day add up. The last words are
+    /// left out, so only for showing.
+    static func merged(_ days: [VocabularyDay]) -> [VocabularyDay] {
+        var merged: [Date: VocabularyDay] = [:]
+        for day in days {
+            var sum = merged[day.date] ?? VocabularyDay(date: day.date)
+            sum.words += day.words
+            sum.windowSum += day.windowSum
+            sum.windows += day.windows
+            sum.counts.merge(day.counts, uniquingKeysWith: +)
+            merged[day.date] = sum
+        }
+        return merged.values.sorted { $0.date < $1.date }
+    }
+
     /// Days out of dated texts (the Mac's history), oldest first.
     static func days(of texts: [(date: Date, text: String)], analyzer: VocabularyAnalyzer, calendar: Calendar) -> [VocabularyDay] {
         var days: [VocabularyDay] = []

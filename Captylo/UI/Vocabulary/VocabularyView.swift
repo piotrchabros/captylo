@@ -44,6 +44,7 @@ struct VocabularyView: View {
                 }
             }
             ConversationSourcesPanel(sync: appState.conversations)
+            WordSyncPanel(sync: appState.wordSync, isHistorySaved: appState.settings.saveHistory)
         }
         .task(id: [appState.statsVersion, appState.conversations.store.conversations.count]) {
             await reload()

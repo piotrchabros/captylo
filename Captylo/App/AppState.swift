@@ -58,6 +58,7 @@ final class AppState {
     /// Conversations read from Pocket and Cal.diy for "Bogactwo słów", with AI tips. Itself
     /// `@Observable`. Reaches the network only after `startServices()` or a click on "Połącz".
     @ObservationIgnored let conversations: ConversationSync
+    @ObservationIgnored let wordSync: WordSync
     /// Self-learning memory and rules (Słownik "Nauczone", Ustawienia "Ucz się z moich poprawek").
     @ObservationIgnored let learning: SelfLearning
     /// "Popraw" on selected text (⌃⌥⌘P and the Services menu).
@@ -307,6 +308,18 @@ final class AppState {
         meetingSearchIndex = searchIndex
         let database = Database(modelContainer: container, searchIndex: searchIndex)
         self.database = database
+        let settingsForSync = settings
+        let statsForSync = stats
+        wordSync = MacWordSync.make(
+            fileURL: overrides.dictionaryURL.map { $0.deletingLastPathComponent().appending(path: "sync.json") } ?? AppPaths.syncJSON,
+            keyStore: keyStore,
+            database: database,
+            conversations: conversationStore,
+            vocabulary: vocabulary,
+            isOffline: overrides.isDesignPreview || AppStateOverrides.isTestHost || isFallback,
+            isPaused: { !settingsForSync.saveHistory },
+            didApply: { statsForSync.bump() }
+        )
 
         // Meetings: nothing records until the user starts a meeting (the design preview and the
         // test host never do), and never without the speech model on disk. The VAD loads once,
@@ -700,6 +713,8 @@ final class AppState {
         account.start()
         // Connected conversation services: read now and every hour.
         conversations.start()
+        // Words shared with the user's other devices, once connected.
+        wordSync.start()
 
         // Updates: Sparkle's scheduler (no-op until the public key is configured).
         updater.start()

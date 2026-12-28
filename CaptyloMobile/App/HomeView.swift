@@ -5,7 +5,7 @@ import UIKit
 struct HomeView: View {
     let model: SpeechModel
     let session: DictationSession
-    let vocabulary: VocabularyStore
+    let words: SharedWords
     let analyzer: VocabularyAnalyzer?
     @Binding var openedFromKeyboard: Bool
     @State private var areSpokenEditsOn = SharedStore.appGroup().areSpokenEditsOn
@@ -93,7 +93,7 @@ struct HomeView: View {
 
             Section("Bogactwo słów") {
                 NavigationLink("Wariacja i nowe słowa") {
-                    VocabularyScreen(store: vocabulary, synonyms: analyzer?.synonyms ?? Synonyms())
+                    VocabularyScreen(words: words, synonyms: analyzer?.synonyms ?? Synonyms())
                 }
                 Text("Zobacz, jak bogato mówisz z dnia na dzień i czym zastąpić słowa, które powtarzasz.")
                     .font(.footnote)

@@ -103,6 +103,8 @@ The calendar is read only on this Mac, and only while "Kalendarz" is on: Captylo
 
 Connecting Pocket or a Cal.diy calendar in "Bogactwo słów" is optional. Captylo then fetches your conversation transcripts every hour, keeps only the lines you said in a file on your Mac and drops everyone else's. While "Porady po każdej rozmowie" is on, your own lines from new conversations go to the AI, which suggests better wording. "Odłącz" deletes the sign-in and everything fetched from that service.
 
+"Wspólne słowa" is optional and off until you connect a server you run yourself ([selfhost/](selfhost/README.md)). Captylo then sends every dictation, your own lines from connected conversations and the words you are learning there every 15 minutes, so the Mac and the iPhone share one "Bogactwo słów". The texts are encrypted on your device with a key only your devices have; the server cannot read them. While connected, the iPhone app also keeps the dictated texts, which it otherwise never does.
+
 ## Pricing
 
 - **Free**: unlimited local dictation and meeting notes on your Mac, forever. Cloud transcription and AI modes for dictation work in Free too when you paste your own API keys in Settings (Modele); you pay the provider directly.

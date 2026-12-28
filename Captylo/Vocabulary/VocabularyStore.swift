@@ -17,7 +17,7 @@ struct LearningWord: Codable, Sendable, Equatable {
 
 /// `vocabulary.json`: the words being learned, the ones never to suggest and, on iOS, the counted
 /// days. The Mac counts from its history instead, so a deleted dictation leaves nothing behind;
-/// iOS keeps no history, only these counts, and never the dictated text.
+/// iOS keeps no history, only these counts (and, while the words are shared, `SpokenArchive`).
 @MainActor
 @Observable
 final class VocabularyStore {
@@ -28,7 +28,7 @@ final class VocabularyStore {
     }
 
     /// Days kept on iOS.
-    static let dayLimit = 400
+    nonisolated static let dayLimit = 400
 
     private var file: File
     @ObservationIgnored private let fileURL: URL
@@ -53,8 +53,12 @@ final class VocabularyStore {
     }
 
     func learn(_ alternative: Synonyms.Alternative, insteadOf word: String, now: Date = .now) {
-        guard !file.learning.contains(where: { $0.key == alternative.key }) else { return }
-        file.learning.append(LearningWord(key: alternative.key, text: alternative.text, insteadOf: word, addedAt: now))
+        learn(LearningWord(key: alternative.key, text: alternative.text, insteadOf: word, addedAt: now))
+    }
+
+    func learn(_ word: LearningWord) {
+        guard !file.learning.contains(where: { $0.key == word.key }) else { return }
+        file.learning.append(word)
         save()
     }
 

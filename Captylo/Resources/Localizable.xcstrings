@@ -1,6 +1,246 @@
 {
   "sourceLanguage": "pl",
   "strings": {
+    "To nie wygląda na adres serwera. Wpisz na przykład sync.example.com.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This does not look like a server address. Type something like sync.example.com."
+          }
+        }
+      }
+    },
+    "To nie jest kod połączenia Captylo. Skopiuj go jeszcze raz.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is not a Captylo connection code. Copy it again."
+          }
+        }
+      }
+    },
+    "Serwer nie przyjął kodu dostępu.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The server did not accept the access code."
+          }
+        }
+      }
+    },
+    "Na serwerze są już dane zaszyfrowane innym kluczem. Połącz to urządzenie kodem z urządzenia, które je wysłało.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The server already holds data encrypted with another key. Connect this device with the code from the device that sent it."
+          }
+        }
+      }
+    },
+    "Na serwerze skończyło się miejsce.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The server is out of space."
+          }
+        }
+      }
+    },
+    "Pod tym adresem nie odpowiada serwer synchronizacji Captylo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There is no Captylo sync server at this address."
+          }
+        }
+      }
+    },
+    "Nie mogę odczytać klucza z pęku kluczy. Odłącz i połącz ponownie.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The key could not be read from the Keychain. Disconnect and connect again."
+          }
+        }
+      }
+    },
+    "Brak połączenia z serwerem. Captylo spróbuje później.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No connection to the server. Captylo will try again later."
+          }
+        }
+      }
+    },
+    "Wspólne słowa": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared words"
+          }
+        }
+      }
+    },
+    "Synchronizuj teraz": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sync now"
+          }
+        }
+      }
+    },
+    "Synchronizacja czeka, bo zapisywanie historii jest wyłączone.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sync is waiting because saving history is off."
+          }
+        }
+      }
+    },
+    "Co 15 minut Captylo wysyła na Twój serwer wszystko, co podyktujesz, i Twoje wypowiedzi z połączonych rozmów. Teksty szyfruje na urządzeniu, a klucz mają tylko Twoje urządzenia. Dyktowania z iPhone'a trafiają też do Historii.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every 15 minutes Captylo sends everything you dictate, and your own words from connected conversations, to your server. It encrypts the texts on the device, and only your devices have the key. Dictations from the iPhone also appear in History."
+          }
+        }
+      }
+    },
+    "Ostatnia synchronizacja: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last sync: %@"
+          }
+        }
+      }
+    },
+    "Połącz iPhone'a": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect iPhone"
+          }
+        }
+      }
+    },
+    "Ukryj kod": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hide code"
+          }
+        }
+      }
+    },
+    "Odłączyć ten Mac?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disconnect this Mac?"
+          }
+        }
+      }
+    },
+    "Dane na serwerze i na iPhonie zostaną. Klucz zniknie z tego Maca, a bez niego nie odczytasz danych z serwera. Ma go jeszcze tylko połączony iPhone.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The data on the server and on the iPhone stays. The key is removed from this Mac, and without it the data on the server cannot be read. Only a connected iPhone still has it."
+          }
+        }
+      }
+    },
+    "Kod QR do połączenia iPhone'a": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QR code to connect the iPhone"
+          }
+        }
+      }
+    },
+    "Zeskanuj kod aparatem iPhone'a i otwórz go w Captylo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scan the code with the iPhone's camera and open it in Captylo."
+          }
+        }
+      }
+    },
+    "Kod zawiera klucz do Twoich tekstów. Nie pokazuj go i nie wysyłaj nikomu.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The code holds the key to your texts. Do not show it or send it to anyone."
+          }
+        }
+      }
+    },
+    "Skopiuj kod": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy code"
+          }
+        }
+      }
+    },
+    "Adres serwera": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server address"
+          }
+        }
+      }
+    },
+    "Kod dostępu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Access code"
+          }
+        }
+      }
+    },
+    "Połącz serwer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect server"
+          }
+        }
+      }
+    },
     "To nie wygląda na adres kalendarza. Wpisz na przykład cal.example.com.": {
       "localizations": {
         "en": {

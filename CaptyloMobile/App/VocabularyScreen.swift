@@ -1,10 +1,10 @@
 import SwiftUI
 
 /// "Bogactwo słów": how varied the dictated words are from day to day, the ones used most and what
-/// could replace them. Counted on the phone (`VocabularyStore`).
+/// could replace them. Counted on the phone (`SharedWords`).
 @MainActor
 struct VocabularyScreen: View {
-    let store: VocabularyStore
+    let words: SharedWords
     let synonyms: Synonyms
 
     @AppStorage("vocabulary.range") private var range = 30
@@ -16,9 +16,11 @@ struct VocabularyScreen: View {
         labelFont: .caption2, detailFont: .footnote
     )
 
+    private var store: VocabularyStore { words.vocabulary }
+
     var body: some View {
         let report = VocabularyReport(
-            days: store.days, range: range, learning: store.learning, hidden: store.hidden,
+            days: words.days, range: range, learning: store.learning, hidden: store.hidden,
             synonyms: synonyms, now: .now, calendar: .current
         )
         Form {
@@ -40,8 +42,10 @@ struct VocabularyScreen: View {
                     }
                 }
             }
+            WordSyncSection(words: words)
             settings
         }
+        .task(id: [words.sync.version, words.takes]) { await words.count() }
         .navigationTitle("Bogactwo słów")
         .navigationBarTitleDisplayMode(.inline)
     }
@@ -158,14 +162,18 @@ struct VocabularyScreen: View {
                 .onChange(of: isOn) { _, isOn in
                     SharedStore.appGroup().isVocabularyOn = isOn
                 }
-            if !store.days.isEmpty {
+            if !words.days.isEmpty {
                 Button("Usuń zebrane dane", role: .destructive) { confirmsDelete = true }
                     .confirmationDialog("Usunąć policzone słowa ze wszystkich dni?", isPresented: $confirmsDelete, titleVisibility: .visible) {
-                        Button("Usuń", role: .destructive) { store.deleteDays() }
+                        Button("Usuń", role: .destructive) { Task { await words.deleteOwn() } }
+                    } message: {
+                        if words.sync.isConnected {
+                            Text("Znikną teksty podyktowane na tym iPhonie, także z serwera i z Historii na Macu. Teksty z Maca zostaną.")
+                        }
                     }
             }
         } footer: {
-            Text("Captylo liczy tylko słowa podyktowane, nie wpisane. Zapisuje na tym iPhonie, ile razy padło każde słowo, a z ostatniego dnia także 50 końcowych słów.")
+            Text("Captylo liczy tylko słowa podyktowane, nie wpisane. Bez połączenia zapisuje na tym iPhonie tylko, ile razy padło każde słowo, a z ostatniego dnia także 50 końcowych słów.")
         }
     }
 }
