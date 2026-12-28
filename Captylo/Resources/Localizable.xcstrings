@@ -1,6 +1,216 @@
 {
   "sourceLanguage": "pl",
   "strings": {
+    "To nie wygląda na adres kalendarza. Wpisz na przykład cal.example.com.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This does not look like a calendar address. Type something like cal.example.com."
+          }
+        }
+      }
+    },
+    "Pod tym adresem nie ma kalendarza, z którym Captylo umie się połączyć.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There is no calendar at this address that Captylo can connect to."
+          }
+        }
+      }
+    },
+    "Logowanie nie zostało dokończone.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The sign-in was not finished."
+          }
+        }
+      }
+    },
+    "Połączenie wygasło. Połącz ponownie.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The connection has expired. Connect again."
+          }
+        }
+      }
+    },
+    "Usługa nie odpowiada (kod %lld). Captylo spróbuje później.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The service is not responding (code %lld). Captylo will try again later."
+          }
+        }
+      }
+    },
+    "Usługa odpowiedziała inaczej, niż Captylo oczekuje.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The service answered in a way Captylo does not understand."
+          }
+        }
+      }
+    },
+    "Gotowe. Możesz wrócić do Captylo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done. You can go back to Captylo."
+          }
+        }
+      }
+    },
+    "Brak połączenia z usługą. Captylo spróbuje później.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No connection to the service. Captylo will try again later."
+          }
+        }
+      }
+    },
+    "Powiedz to lepiej": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Say it better"
+          }
+        }
+      }
+    },
+    "Rozmowy": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conversations"
+          }
+        }
+      }
+    },
+    "Dokończ logowanie w przeglądarce.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finish signing in in your browser."
+          }
+        }
+      }
+    },
+    "Połącz Pocket": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect Pocket"
+          }
+        }
+      }
+    },
+    "Połącz kalendarz": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect calendar"
+          }
+        }
+      }
+    },
+    "Adres kalendarza Cal.diy": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cal.diy calendar address"
+          }
+        }
+      }
+    },
+    "Porady po każdej rozmowie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tips after every conversation"
+          }
+        }
+      }
+    },
+    "Po nowej rozmowie Captylo wysyła do AI Twoje wypowiedzi, bez słów rozmówców, i pokazuje, co można powiedzieć lepiej.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "After a new conversation Captylo sends what you said to the AI, without the other people's words, and shows what you could say better."
+          }
+        }
+      }
+    },
+    "Porady wymagają Captylo Pro albo własnego klucza AI w Modelach.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tips need Captylo Pro or your own AI key in Models."
+          }
+        }
+      }
+    },
+    "Captylo co godzinę pobiera nowe transkrypcje i zapisuje na tym Macu tylko to, co mówisz Ty. Liczą się rozmowy, w których usługa podpisała Twój głos imieniem i nazwiskiem.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Captylo fetches new transcripts every hour and keeps only what you say on this Mac. A conversation counts when the service has labelled your voice with your full name."
+          }
+        }
+      }
+    },
+    "Rozmowy z Twoim głosem: %lld z %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conversations with your voice: %1$lld of %2$lld"
+          }
+        }
+      }
+    },
+    "Odłącz": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disconnect"
+          }
+        }
+      }
+    },
+    "Usuwa też rozmowy pobrane z tej usługi.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Also removes the conversations read from this service."
+          }
+        }
+      }
+    },
     "Bogactwo słów": {
       "localizations": {
         "en": { "stringUnit": { "state": "translated", "value": "Word variety" } }

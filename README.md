@@ -101,6 +101,8 @@ The MCP server for AI assistants is off until you turn on "Dostęp dla asystent�
 
 The calendar is read only on this Mac, and only while "Kalendarz" is on: Captylo keeps the event's title, id and the participants' names with the meeting and never logs them. The participants' names leave your Mac only when the AI notes, the AI fixes or "Zapytaj" run (all Pro, Captylo AI through our server), as part of the same meeting text those features already send, or when an assistant you connected over MCP reads the meeting. A reminder before a call is a question, never an automatic recording.
 
+Connecting Pocket or a Cal.diy calendar in "Bogactwo słów" is optional. Captylo then fetches your conversation transcripts every hour, keeps only the lines you said in a file on your Mac and drops everyone else's. While "Porady po każdej rozmowie" is on, your own lines from new conversations go to the AI, which suggests better wording. "Odłącz" deletes the sign-in and everything fetched from that service.
+
 ## Pricing
 
 - **Free**: unlimited local dictation and meeting notes on your Mac, forever. Cloud transcription and AI modes for dictation work in Free too when you paste your own API keys in Settings (Modele); you pay the provider directly.

@@ -33,6 +33,9 @@ enum AppPaths {
     /// "Bogactwo słów": the words being learned and the ones never to suggest.
     static var vocabularyJSON: URL { dataDirectory.appending(path: "vocabulary.json") }
 
+    /// Connected services and the user's own words from their conversations (`ConversationStore`).
+    static var conversationsJSON: URL { dataDirectory.appending(path: "conversations.json") }
+
     static var recordings: URL { dataDirectory.appending(path: "Recordings", directoryHint: .isDirectory) }
 
     static func recordingURL(for id: UUID) -> URL {

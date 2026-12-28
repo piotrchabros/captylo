@@ -478,6 +478,24 @@ enum DesignPreviewData {
         "Książka o historii Gdańska okazała się ciekawsza, niż sugerowała skromna okładka.",
     ]
 
+    /// Two connected services and one invented conversation with tips.
+    static func seedConversations(_ store: ConversationStore, now: Date) {
+        let pocket = ConversationConnection(id: "pocket", kind: .pocket, endpoint: ConversationConnection.pocketEndpoint, ownName: "Jan Nowak", syncedAt: now)
+        let calendar = ConversationConnection(id: "calendar", kind: .calendar, endpoint: URL(string: "https://cal.example.com/api/mcp")!, ownName: "Jan Nowak", syncedAt: now)
+        store.add(pocket)
+        store.add(calendar)
+        store.add(SpokenConversation(
+            id: "preview/1", connectionID: calendar.id, date: now.addingTimeInterval(-86_400), title: "Oferta dla nowego klienta",
+            text: "Musimy zrobić tak, żeby to było zrobione dobrze i żeby klient był zadowolony.",
+            tips: [
+                SpeechTip(said: "Musimy zrobić tak, żeby to było zrobione dobrze", better: "Zadbajmy o staranne wykonanie",
+                          why: "Jedno konkretne określenie zamiast dwa razy „zrobić”."),
+                SpeechTip(said: "żeby klient był zadowolony", better: "i spełnijmy oczekiwania klienta",
+                          why: "Mówi, na czym polega zadowolenie."),
+            ]
+        ), now: now)
+    }
+
     /// Three takes a day for the last 34 days, slowly more varied, so the line rises.
     static func sampleSpokenTexts(now: Date, calendar: Calendar = .current) -> [(date: Date, text: String)] {
         var generator = SeededGenerator(seed: 0x5107)

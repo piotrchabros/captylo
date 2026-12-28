@@ -55,6 +55,9 @@ final class AppState {
     @ObservationIgnored let dictionary: DictionaryStore
     /// "Bogactwo słów": words being learned and hidden suggestions.
     @ObservationIgnored let vocabulary: VocabularyStore
+    /// Conversations read from Pocket and Cal.diy for "Bogactwo słów", with AI tips. Itself
+    /// `@Observable`. Reaches the network only after `startServices()` or a click on "Połącz".
+    @ObservationIgnored let conversations: ConversationSync
     /// Self-learning memory and rules (Słownik "Nauczone", Ustawienia "Ucz się z moich poprawek").
     @ObservationIgnored let learning: SelfLearning
     /// "Popraw" on selected text (⌃⌥⌘P and the Services menu).
@@ -273,6 +276,25 @@ final class AppState {
         vocabulary = VocabularyStore(
             fileURL: overrides.dictionaryURL.map { $0.deletingLastPathComponent().appending(path: "vocabulary.json") }
                 ?? AppPaths.vocabularyJSON
+        )
+        let conversationStore = ConversationStore(
+            fileURL: overrides.dictionaryURL.map { $0.deletingLastPathComponent().appending(path: "conversations.json") }
+                ?? AppPaths.conversationsJSON
+        )
+        if overrides.isDesignPreview {
+            DesignPreviewData.seedConversations(conversationStore, now: .now)
+        }
+        // A long answer over a whole conversation: the meeting session, not the 15 s file one.
+        let tipsEnhancer = Enhancer(
+            client: openRouter, route: dictationRoute, reasoningProvider: reasoningPolicy, session: HTTP.meetingLLMSession
+        )
+        let learningWords = vocabulary
+        conversations = ConversationSync(
+            store: conversationStore,
+            keyStore: keyStore,
+            advisor: SpeechAdvisor { await tipsEnhancer.enhance($0, job: $1) },
+            isOffline: overrides.isDesignPreview || AppStateOverrides.isTestHost,
+            learning: { learningWords.learning.map(\.text) }
         )
         let (container, isFallback) = overrides.modelContainer.map { ($0, false) } ?? Store.makeContainer()
         modelContainer = container
@@ -676,6 +698,8 @@ final class AppState {
         keyStore.preload([KeyStore.Account.openRouter, KeyStore.Account.elevenLabs, KeyStore.Account.captyloAccount])
         // The plan: refreshed now and every 6 hours (the cache already answered at init).
         account.start()
+        // Connected conversation services: read now and every hour.
+        conversations.start()
 
         // Updates: Sparkle's scheduler (no-op until the public key is configured).
         updater.start()

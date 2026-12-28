@@ -1,7 +1,8 @@
 import SwiftUI
 
 /// "Bogactwo słów": how varied the dictated words are from day to day, the ones used most and what
-/// could replace them. Counted from the history each time the page opens or a dictation lands.
+/// could replace them. Counted from the history and the connected conversations each time the page
+/// opens, a dictation lands or a conversation is read.
 @MainActor
 struct VocabularyView: View {
     @Environment(AppState.self) private var appState
@@ -18,12 +19,16 @@ struct VocabularyView: View {
 
     var body: some View {
         let store = appState.vocabulary
+        let advised = appState.conversations.store.conversations.filter { !($0.tips ?? []).isEmpty }
         let report = VocabularyReport(
             days: days, range: range, learning: store.learning, hidden: store.hidden,
             synonyms: synonyms, now: .now, calendar: .current
         )
         MainGlassPage(spacing: 18) {
             VocabularyVariationPanel(report: report, range: $range, message: message(report))
+            if !advised.isEmpty {
+                SpeechTipsPanel(conversations: advised)
+            }
             HStack(alignment: .top, spacing: 18) {
                 VStack(spacing: 18) {
                     if !report.suggestions.isEmpty {
@@ -38,8 +43,9 @@ struct VocabularyView: View {
                         .frame(width: 250)
                 }
             }
+            ConversationSourcesPanel(sync: appState.conversations)
         }
-        .task(id: appState.statsVersion) {
+        .task(id: [appState.statsVersion, appState.conversations.store.conversations.count]) {
             await reload()
         }
     }
@@ -67,6 +73,7 @@ struct VocabularyView: View {
             let texts = appState.isDesignPreview
                 ? DesignPreviewData.sampleSpokenTexts(now: .now)
                 : try await appState.database.spokenTexts(since: since)
+                    + appState.conversations.store.conversations.filter { $0.date >= since && !$0.text.isEmpty }.map { ($0.date, $0.text) }
             let counted = await Task.detached(priority: .userInitiated) { () -> ([VocabularyDay], Synonyms)? in
                 guard let analyzer = VocabularyAnalyzer.bundled() else { return nil }
                 return (VocabularyDay.days(of: texts, analyzer: analyzer, calendar: calendar), analyzer.synonyms)
