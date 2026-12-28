@@ -126,7 +126,12 @@ struct VocabularyScreen: View {
             ForEach(report.learning) { item in
                 LabeledContent {
                     if item.isLearned {
-                        Label("Opanowane", systemImage: "checkmark.circle.fill").foregroundStyle(.green)
+                        // Not a Label: in a form row it leaves an empty area under the text.
+                        HStack(spacing: 4) {
+                            Image(systemName: "checkmark.circle.fill").accessibilityHidden(true)
+                            Text("Opanowane")
+                        }
+                        .foregroundStyle(.green)
                     } else {
                         Text(verbatim: "\(item.uses)/\(LearningWord.goal)").monospacedDigit()
                     }
