@@ -18,13 +18,13 @@ struct SpeechTipsPanel: View {
                             .font(GlassFont.bodyMedium)
                             .foregroundStyle(GlassColor.textPrimary)
                             .lineLimit(1)
-                        Text(conversation.date, format: .dateTime.day().month().locale(AppLocale.current))
+                        Text(verbatim: VocabularyChart.dateText(conversation.date))
                             .font(GlassFont.caption)
                             .foregroundStyle(GlassColor.textSecondary)
                     }
                     ForEach(conversation.tips ?? []) { tip in
                         VStack(alignment: .leading, spacing: 4) {
-                            Text(verbatim: "„\(tip.said)”")
+                            Text("„\(tip.said)”")
                                 .font(GlassFont.body)
                                 .foregroundStyle(GlassColor.textSecondary)
                             Text(verbatim: tip.better)

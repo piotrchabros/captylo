@@ -126,6 +126,50 @@ struct ConversationsTests {
         #expect(try await code == "right")
     }
 
+    @Test func aCancelledSignInFreesThePortAndCanStartAgain() async throws {
+        let base = StubURLProtocol.register { request in
+            let root = "https://\(request.url?.host() ?? "")"
+            switch request.url?.path() ?? "" {
+            case let path where path.contains("oauth-protected-resource"):
+                return .json(#"{"resource":"\#(root)/mcp","authorization_servers":["\#(root)"]}"#)
+            case let path where path.contains("oauth-authorization-server"):
+                return .json(#"{"authorization_endpoint":"\#(root)/authorize","token_endpoint":"\#(root)/token","registration_endpoint":"\#(root)/register"}"#)
+            case "/register": return .json(#"{"client_id":"c"}"#)
+            default: return .json(#"{"access_token":"t"}"#)
+            }
+        }
+        defer { StubURLProtocol.unregister(base) }
+        let signIn = MCPSignIn(session: StubURLProtocol.makeSession())
+        let (pages, opened) = AsyncStream<URL>.makeStream()
+        var page = pages.makeAsyncIterator()
+        func start() -> Task<MCPCredential, any Error> {
+            Task { try await signIn.signIn(to: base, scope: "s") { opened.yield($0) } }
+        }
+        func query(_ name: String, of url: URL) -> String? {
+            URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first { $0.name == name }?.value
+        }
+
+        let first = start()
+        let firstPage = try #require(await page.next())
+        let oldCallback = try #require(query("redirect_uri", of: firstPage).flatMap(URL.init(string:)))
+        first.cancel()
+        await #expect(throws: CancellationError.self) { try await first.value }
+        // The listener closes on its own queue.
+        var isClosed = false
+        for _ in 0..<40 where !isClosed {
+            isClosed = (try? await URLSession.shared.data(from: oldCallback)) == nil
+            if !isClosed { try await Task.sleep(for: .milliseconds(50)) }
+        }
+        #expect(isClosed)
+
+        let second = start()
+        let secondPage = try #require(await page.next())
+        let callback = try #require(query("redirect_uri", of: secondPage))
+        let state = try #require(query("state", of: secondPage))
+        _ = try await URLSession.shared.data(from: try #require(URL(string: "\(callback)?code=ok&state=\(state)")))
+        #expect(try await second.value.accessToken == "t")
+    }
+
     // MARK: Tips
 
     @Test func tipsMustQuoteTheSpeech() {

@@ -72,6 +72,8 @@ final class LoopbackCallback: Sendable {
             guard let code = items.first(where: { $0.name == "code" })?.value, !code.isEmpty else { break }
             return code
         }
+        // Cancelling also ends the loop: the user stopped it, nothing went wrong.
+        try Task.checkCancellation()
         throw ConversationError.signInCancelled
     }
 

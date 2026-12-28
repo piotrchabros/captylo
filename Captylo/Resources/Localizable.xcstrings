@@ -176,7 +176,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Captylo fetches new transcripts every hour and keeps only what you say on this Mac. A conversation counts when the service has labelled your voice with your full name."
+            "value": "Captylo fetches new transcripts every hour and stores only your own words, on this Mac. A conversation counts when the service has labelled your voice with your full name."
           }
         }
       }
@@ -6229,6 +6229,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "avg %1$@/day · best %2$@"
+          }
+        }
+      }
+    },
+    "„%@”": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@”"
           }
         }
       }

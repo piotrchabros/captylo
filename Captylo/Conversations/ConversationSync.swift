@@ -96,8 +96,8 @@ final class ConversationSync {
                 store.add(connection)
                 errors[connection.id] = nil
                 Task { await sync() }
-            } catch is CancellationError {
-                // The user pressed "Anuluj".
+            } catch where Task.isCancelled {
+                // The user pressed "Anuluj"; a request cut short fails with its own error.
             } catch {
                 connectError = Self.text(error)
                 Log.app.error("Conversation service sign-in failed: \(Self.kind(error), privacy: .public)")
