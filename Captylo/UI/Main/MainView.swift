@@ -68,6 +68,7 @@ struct MainShellView: View {
         case .historia: HistoryView()
         case .plik: TranscribeFileView()
         case .slownik: DictionaryView()
+        case .bogactwo: VocabularyView()
         case .modele: ModelsView()
         case .ustawienia: SettingsView()
         }

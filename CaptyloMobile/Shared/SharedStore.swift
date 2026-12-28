@@ -12,6 +12,7 @@ struct SharedStore: @unchecked Sendable {
         static let habitsCleared = "keyboard.habitsCleared"
         static let spokenEmoji = "keyboard.spokenEmoji"
         static let textStyle = "keyboard.textStyle"
+        static let vocabulary = "app.vocabulary"
         static let consumedTakeID = "keyboard.consumedTakeID"
         static let activeKeyboard = "keyboard.active"
     }
@@ -96,6 +97,12 @@ struct SharedStore: @unchecked Sendable {
     var textStyle: TextStyle {
         get { defaults.string(forKey: Key.textStyle).flatMap(TextStyle.init(rawValue:)) ?? .plain }
         nonmutating set { defaults.set(newValue.rawValue, forKey: Key.textStyle) }
+    }
+
+    /// Whether the app counts the dictated words for "Bogactwo słów"; on unless turned off.
+    var isVocabularyOn: Bool {
+        get { defaults.object(forKey: Key.vocabulary) as? Bool ?? true }
+        nonmutating set { defaults.set(newValue, forKey: Key.vocabulary) }
     }
 
     /// The last take the keyboard handled (inserted or showed the error of), across keyboard instances.

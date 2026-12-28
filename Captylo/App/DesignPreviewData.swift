@@ -462,6 +462,38 @@ enum DesignPreviewData {
         return records
     }
 
+    // MARK: Vocabulary
+
+    /// Sentences of everyday work for Bogactwo słów, with words worth replacing ("ważny", "zrobić").
+    private static let spokenSentences: [String] = [
+        "Musimy zrobić nową wersję oferty, bo klient ma ważny termin w piątek.",
+        "To jest dobry projekt, ale trzeba sprawdzić koszty i zrobić plan na kolejny miesiąc.",
+        "Ważny temat na dzisiaj: problem z formularzem kontaktowym na stronie głównej.",
+        "Wczoraj rozmawiałem z klientem i powiedział, że projekt bardzo mu się podoba.",
+        "Proszę wysłać dobre przykłady reklam, które działały w poprzednim kwartale.",
+        "Rano jadę na rowerze przez las, a wieczorem gotuję zupę z dyni dla całej rodziny.",
+        "Zespół zrobił szybki test i znalazł błąd w płatnościach, naprawimy go przed wdrożeniem.",
+        "Chcę pokazać klientowi trzy warianty kampanii oraz krótkie podsumowanie wyników.",
+        "Dobry pomysł, tylko musimy sprawdzić, czy budżet pozwala na taki duży projekt.",
+        "Książka o historii Gdańska okazała się ciekawsza, niż sugerowała skromna okładka.",
+    ]
+
+    /// Three takes a day for the last 34 days, slowly more varied, so the line rises.
+    static func sampleSpokenTexts(now: Date, calendar: Calendar = .current) -> [(date: Date, text: String)] {
+        var generator = SeededGenerator(seed: 0x5107)
+        var texts: [(date: Date, text: String)] = []
+        for day in 0..<34 {
+            let date = calendar.date(byAdding: .day, value: -day, to: calendar.startOfDay(for: now)) ?? now
+            // Older days draw from fewer sentences, so more words come back.
+            let pool = UInt64(max(4, spokenSentences.count - day / 5))
+            for _ in 0..<3 {
+                let sentences = (0..<3).map { _ in spokenSentences[Int(generator.next() % pool)] }
+                texts.append((date, sentences.joined(separator: " ")))
+            }
+        }
+        return texts
+    }
+
     // MARK: Meetings
 
     /// Three invented meetings, newest first: "Budżet marketingu Q4" (Zoom, named and numbered

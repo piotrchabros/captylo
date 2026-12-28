@@ -5,6 +5,8 @@ import UIKit
 struct HomeView: View {
     let model: SpeechModel
     let session: DictationSession
+    let vocabulary: VocabularyStore
+    let analyzer: VocabularyAnalyzer?
     @Binding var openedFromKeyboard: Bool
     @State private var areSpokenEditsOn = SharedStore.appGroup().areSpokenEditsOn
     @State private var areWordHabitsOn = SharedStore.appGroup().areWordHabitsOn
@@ -85,6 +87,15 @@ struct HomeView: View {
                     DictionaryScreen()
                 }
                 Text("Naucz Captylo pisać nazwy po swojemu: popraw podyktowane słowo i stuknij „Zapamiętaj” nad klawiaturą Captylo albo dodaj regułę tutaj.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+
+            Section("Bogactwo słów") {
+                NavigationLink("Wariacja i nowe słowa") {
+                    VocabularyScreen(store: vocabulary, synonyms: analyzer?.synonyms ?? Synonyms())
+                }
+                Text("Zobacz, jak bogato mówisz z dnia na dzień i czym zastąpić słowa, które powtarzasz.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }

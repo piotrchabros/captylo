@@ -1,0 +1,161 @@
+import SwiftUI
+
+/// "Bogactwo słów": how varied the dictated words are from day to day, the ones used most and what
+/// could replace them. Counted on the phone (`VocabularyStore`).
+@MainActor
+struct VocabularyScreen: View {
+    let store: VocabularyStore
+    let synonyms: Synonyms
+
+    @AppStorage("vocabulary.range") private var range = 30
+    @State private var isOn = SharedStore.appGroup().isVocabularyOn
+    @State private var confirmsDelete = false
+
+    private static let chartStyle = VocabularyChart.Style(
+        line: .teal, grid: .secondary.opacity(0.3), label: .secondary, text: .primary,
+        labelFont: .caption2, detailFont: .footnote
+    )
+
+    var body: some View {
+        let report = VocabularyReport(
+            days: store.days, range: range, learning: store.learning, hidden: store.hidden,
+            synonyms: synonyms, now: .now, calendar: .current
+        )
+        Form {
+            variation(report)
+            if !report.suggestions.isEmpty {
+                suggestions(report)
+            }
+            if !report.learning.isEmpty {
+                learning(report)
+            }
+            if !report.topWords.isEmpty {
+                Section("Najczęstsze słowa") {
+                    ForEach(report.topWords) { word in
+                        LabeledContent {
+                            Text(verbatim: "\(word.count)×")
+                        } label: {
+                            Text(verbatim: word.word)
+                        }
+                    }
+                }
+            }
+            settings
+        }
+        .navigationTitle("Bogactwo słów")
+        .navigationBarTitleDisplayMode(.inline)
+    }
+
+    private func variation(_ report: VocabularyReport) -> some View {
+        Section {
+            Picker("Zakres", selection: $range) {
+                ForEach(VocabularyReport.ranges, id: \.self) { days in
+                    Text("\(days) dni").tag(days)
+                }
+            }
+            .pickerStyle(.segmented)
+            if let variation = report.variation {
+                HStack(alignment: .firstTextBaseline) {
+                    Text(verbatim: VocabularyReport.percent(variation))
+                        .font(.largeTitle.bold().monospacedDigit())
+                    Spacer()
+                    if let change = report.change {
+                        VStack(alignment: .trailing) {
+                            Text(verbatim: VocabularyReport.changeText(change))
+                                .font(.callout.monospacedDigit())
+                            Text("wobec poprzednich \(range) dni")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                }
+                VocabularyChart(report: report, range: range, showsWords: false, style: Self.chartStyle)
+                    .frame(height: 220)
+            } else {
+                Text("Podyktuj co najmniej 50 słów jednego dnia, a pojawi się tu wykres.")
+                    .foregroundStyle(.secondary)
+            }
+        } header: {
+            Text("Wariacja")
+        } footer: {
+            Text("Ile z każdych 50 kolejnych słów jest różnych. Odmiany jednego słowa liczą się jako to samo słowo. 100% znaczy, że nic się nie powtarza: to kierunek, nie wynik do osiągnięcia.")
+        }
+    }
+
+    private func suggestions(_ report: VocabularyReport) -> some View {
+        Section {
+            ForEach(report.suggestions) { suggestion in
+                VStack(alignment: .leading, spacing: 8) {
+                    HStack {
+                        Text(verbatim: suggestion.word.word).font(.headline)
+                        Text(verbatim: "\(suggestion.word.count)×").foregroundStyle(.secondary)
+                    }
+                    ScrollView(.horizontal) {
+                        HStack {
+                            ForEach(suggestion.alternatives) { alternative in
+                                Button {
+                                    store.learn(alternative, insteadOf: suggestion.word.word)
+                                } label: {
+                                    Label { Text(verbatim: alternative.text) } icon: { Image(systemName: "plus") }
+                                }
+                                .buttonStyle(.bordered)
+                                .buttonBorderShape(.capsule)
+                            }
+                        }
+                    }
+                    .scrollIndicators(.hidden)
+                }
+                .swipeActions {
+                    Button("Nie proponuj") { store.hide(suggestion.word.key) }
+                }
+            }
+        } header: {
+            Text("Spróbuj zamiast")
+        } footer: {
+            Text("Słowa, których jeszcze nie używasz. Stuknij jedno, żeby się go uczyć. Nie każde pasuje do każdego zdania.")
+        }
+    }
+
+    private func learning(_ report: VocabularyReport) -> some View {
+        Section {
+            ForEach(report.learning) { item in
+                LabeledContent {
+                    if item.isLearned {
+                        Label("Opanowane", systemImage: "checkmark.circle.fill").foregroundStyle(.green)
+                    } else {
+                        Text(verbatim: "\(item.uses)/\(LearningWord.goal)").monospacedDigit()
+                    }
+                } label: {
+                    Text(verbatim: item.word.text)
+                    Text("zamiast „\(item.word.insteadOf)”")
+                }
+            }
+            .onDelete { offsets in
+                for key in offsets.map({ report.learning[$0].id }) {
+                    store.stopLearning(key)
+                }
+            }
+        } header: {
+            Text("Uczysz się")
+        } footer: {
+            Text("Użyj słowa 3 razy w dyktowaniu, a będzie opanowane.")
+        }
+    }
+
+    private var settings: some View {
+        Section {
+            Toggle("Licz słowa z dyktowania", isOn: $isOn)
+                .onChange(of: isOn) { _, isOn in
+                    SharedStore.appGroup().isVocabularyOn = isOn
+                }
+            if !store.days.isEmpty {
+                Button("Usuń zebrane dane", role: .destructive) { confirmsDelete = true }
+                    .confirmationDialog("Usunąć policzone słowa ze wszystkich dni?", isPresented: $confirmsDelete, titleVisibility: .visible) {
+                        Button("Usuń", role: .destructive) { store.deleteDays() }
+                    }
+            }
+        } footer: {
+            Text("Captylo liczy tylko słowa podyktowane, nie wpisane. Zapisuje na tym iPhonie, ile razy padło każde słowo, a z ostatniego dnia także 50 końcowych słów.")
+        }
+    }
+}

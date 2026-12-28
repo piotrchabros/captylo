@@ -22,6 +22,8 @@ enum DesignPreviewTarget: String, CaseIterable, Sendable {
     case mainHistoria = "main-historia"
     case mainPlik = "main-plik"
     case mainSlownik = "main-slownik"
+    /// Bogactwo słów with a month of invented days.
+    case mainBogactwo = "main-bogactwo"
     case mainModele = "main-modele"
     case mainUstawienia = "main-ustawienia"
     /// Every Glass component over the dusk wallpaper (the catalog in dusk-glass.md).
@@ -59,6 +61,7 @@ enum DesignPreviewTarget: String, CaseIterable, Sendable {
         case .mainHistoria: return .main(.historia)
         case .mainPlik: return .main(.plik)
         case .mainSlownik: return .main(.slownik)
+        case .mainBogactwo: return .main(.bogactwo)
         case .mainModele: return .main(.modele)
         case .mainUstawienia: return .main(.ustawienia)
         case .glassGallery: return .gallery

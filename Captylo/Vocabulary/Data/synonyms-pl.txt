@@ -1,0 +1,366 @@
+robić: wykonywać, tworzyć, realizować, przygotowywać
+zrobić: wykonać, stworzyć, zrealizować, przygotować
+mówić: opowiadać, twierdzić, wspominać, tłumaczyć
+powiedzieć: oznajmić, wspomnieć, stwierdzić, przekazać
+chcieć: pragnąć, zamierzać, planować
+móc: potrafić, umieć, zdołać
+musieć: potrzebować
+wiedzieć: orientować się, znać
+myśleć: sądzić, uważać, rozważać, przypuszczać
+pomyśleć: rozważyć, zastanowić się, przemyśleć
+widzieć: dostrzegać, zauważać, spostrzegać
+zobaczyć: dostrzec, zauważyć, obejrzeć, ujrzeć
+patrzeć: spoglądać, zerkać, obserwować
+iść: zmierzać, podążać, kroczyć, maszerować
+pójść: udać się, wyruszyć, ruszyć
+jechać: podróżować, zmierzać, pędzić
+przyjść: przybyć, dotrzeć, zjawić się
+przyjechać: przybyć, dotrzeć, zawitać
+dać: przekazać, wręczyć, zapewnić, podarować
+dawać: przekazywać, zapewniać, oferować
+wziąć: zabrać, chwycić, pobrać
+brać: zabierać, pobierać, chwytać
+dostać: otrzymać, uzyskać, zdobyć
+dostawać: otrzymywać, uzyskiwać, zdobywać
+znaleźć: odnaleźć, odkryć, wyszukać
+szukać: poszukiwać, rozglądać się, tropić
+zacząć: rozpocząć, zainicjować, uruchomić
+zaczynać: rozpoczynać, inicjować, uruchamiać
+skończyć: zakończyć, ukończyć, sfinalizować
+kończyć: finalizować, domykać, finiszować
+używać: stosować, wykorzystywać, korzystać
+użyć: zastosować, wykorzystać, skorzystać
+działać: funkcjonować, pracować, operować
+pracować: działać, trudzić się, funkcjonować
+próbować: usiłować, starać się, testować
+spróbować: przetestować, postarać się, zaryzykować
+pomóc: wesprzeć, wspomóc, ułatwić
+pomagać: wspierać, wspomagać, ułatwiać
+pokazać: zaprezentować, przedstawić, zademonstrować
+pokazywać: prezentować, przedstawiać, ilustrować
+zmienić: zmodyfikować, przekształcić, przeobrazić
+zmieniać: modyfikować, przekształcać, korygować
+dodać: dołączyć, dołożyć, uzupełnić
+dodawać: dołączać, dokładać, uzupełniać
+usunąć: skasować, wyeliminować, wykreślić
+usuwać: kasować, eliminować, wykreślać
+sprawdzić: zweryfikować, skontrolować, zbadać
+sprawdzać: weryfikować, kontrolować, badać
+poprawić: ulepszyć, skorygować, udoskonalić, usprawnić
+poprawiać: ulepszać, korygować, udoskonalać
+naprawić: zreperować, usprawnić, zreparować
+zepsuć: uszkodzić, zniszczyć, popsuć
+wysłać: przesłać, nadać, przekazać, wyekspediować
+wysyłać: przesyłać, nadawać, przekazywać
+napisać: sporządzić, zredagować, sformułować
+pisać: redagować, notować, tworzyć
+czytać: studiować, przeglądać, wertować
+przeczytać: przestudiować, przejrzeć, przeanalizować
+pytać: dopytywać, zagadywać, wypytywać
+zapytać: spytać, dopytać, zagadnąć
+odpowiedzieć: odpisać, odrzec, zareagować
+odpowiadać: odpisywać, reagować, ripostować
+rozmawiać: dyskutować, konwersować, gawędzić
+porozmawiać: podyskutować, pogadać, omówić
+spotkać: napotkać, zastać, natknąć się
+czekać: oczekiwać, wyczekiwać
+poczekać: zaczekać, odczekać
+lubić: uwielbiać, cenić, gustować
+kochać: uwielbiać, miłować, wielbić
+kupić: nabyć, zakupić, sprawić
+kupować: nabywać, zamawiać
+sprzedać: zbyć, spieniężyć
+sprzedawać: handlować, zbywać
+płacić: uiszczać, regulować, opłacać
+zapłacić: uiścić, uregulować, opłacić
+kosztować: wynosić, opiewać
+zostawić: pozostawić, porzucić
+włączyć: uruchomić, aktywować, załączyć
+wyłączyć: dezaktywować, zatrzymać, wygasić
+otworzyć: uchylić, rozewrzeć, rozpocząć
+zamknąć: domknąć, zatrzasnąć, zakończyć
+potrzebować: wymagać, pragnąć
+rozumieć: pojmować, ogarniać
+zrozumieć: pojąć, ogarnąć, uchwycić
+pamiętać: przypominać, kojarzyć
+zapomnieć: przeoczyć, pominąć
+wybrać: wytypować, wyselekcjonować, wskazać
+wybierać: typować, selekcjonować, wskazywać
+decydować: rozstrzygać, przesądzać, postanawiać
+zdecydować: postanowić, rozstrzygnąć, przesądzić
+ustalić: uzgodnić, określić, wyznaczyć
+ustalać: uzgadniać, określać, wyznaczać
+omówić: przedyskutować, rozważyć, przeanalizować
+wyglądać: prezentować się, jawić się
+prosić: apelować, wnioskować, błagać
+poprosić: zaapelować, zawnioskować
+czuć: odczuwać, doświadczać, wyczuwać
+poczuć: odczuć, doświadczyć, wyczuć
+słyszeć: dosłyszeć, wychwytywać
+żyć: istnieć, egzystować, funkcjonować
+mieszkać: zamieszkiwać, rezydować, przebywać
+siedzieć: przesiadywać, tkwić
+stać: tkwić, sterczeć
+trzymać: dzierżyć, przechowywać, ściskać
+położyć: umieścić, ułożyć, ulokować
+kłaść: umieszczać, układać
+postawić: umieścić, ustawić, ulokować
+nosić: dźwigać, taszczyć
+grać: rywalizować, występować
+uczyć: kształcić, szkolić, edukować
+próba: test, podejście, eksperyment
+rosnąć: wzrastać, zwiększać się, piąć się
+wzrosnąć: podskoczyć, zwiększyć się, urosnąć
+spaść: zmaleć, obniżyć się, opaść
+spadać: maleć, opadać, topnieć
+zwiększyć: podnieść, powiększyć, spotęgować
+zwiększać: podnosić, powiększać, potęgować
+zmniejszyć: ograniczyć, zredukować, obniżyć
+zmniejszać: ograniczać, redukować, obniżać
+rozwiązać: rozstrzygnąć, rozwikłać, zażegnać
+przygotować: opracować, sporządzić, zorganizować
+przygotowywać: opracowywać, sporządzać, organizować
+zorganizować: zaaranżować, urządzić, przygotować
+stworzyć: opracować, zbudować, wykreować
+tworzyć: budować, kreować, opracowywać
+budować: wznosić, konstruować, tworzyć
+zbudować: wznieść, skonstruować, stworzyć
+planować: zamierzać, projektować, przewidywać
+zaplanować: zaprojektować, rozplanować, przewidzieć
+zapisać: zanotować, utrwalić, zarejestrować
+zapisywać: notować, utrwalać, rejestrować
+dzwonić: telefonować, przedzwaniać
+zadzwonić: zatelefonować, przedzwonić
+wrócić: powrócić, zawrócić
+wracać: powracać, zawracać
+trwać: ciągnąć się, utrzymywać się
+uważać: sądzić, twierdzić, uznawać
+sądzić: uważać, przypuszczać, mniemać
+wymagać: potrzebować, żądać
+pozwolić: umożliwić, zezwolić, przyzwolić
+pozwalać: umożliwiać, zezwalać, przyzwalać
+umożliwić: pozwolić, ułatwić, zapewnić
+dotyczyć: odnosić się, obejmować, tyczyć się
+zależeć: wynikać
+powodować: wywoływać, skutkować, prowokować
+spowodować: wywołać, sprowokować
+analizować: badać, rozpatrywać, roztrząsać
+porównać: zestawić, skonfrontować
+polecać: rekomendować, zalecać, doradzać
+polecić: zarekomendować, zalecić, doradzić
+proponować: sugerować, oferować, zalecać
+zaproponować: zasugerować, zaoferować, podsunąć
+potwierdzić: zatwierdzić, poświadczyć, zaaprobować
+wyjaśnić: wytłumaczyć, objaśnić, naświetlić
+tłumaczyć: wyjaśniać, objaśniać, przekładać
+opisać: przedstawić, scharakteryzować, zobrazować
+osiągnąć: uzyskać, zdobyć, zrealizować
+stracić: utracić, zgubić, zaprzepaścić
+wygrać: zwyciężyć, zatriumfować
+przegrać: ulec, polec
+śmiać: chichotać, rechotać
+płakać: szlochać, łkać, łzawić
+jeść: spożywać, konsumować, pałaszować
+zjeść: spożyć, skonsumować, spałaszować
+pić: popijać, sączyć
+spać: drzemać, spoczywać
+bać: obawiać się, lękać się
+martwić: niepokoić, trapić, frasować
+cieszyć: radować, weselić
+denerwować: irytować, złościć, drażnić
+dobry: udany, solidny, trafny, wartościowy, znakomity
+dobrze: świetnie, znakomicie, poprawnie, sprawnie
+zły: kiepski, marny, niewłaściwy, fatalny
+źle: kiepsko, marnie, niewłaściwie, fatalnie
+duży: spory, znaczny, obszerny, pokaźny
+dużo: wiele, mnóstwo, sporo, multum
+wielki: ogromny, olbrzymi, potężny, kolosalny
+mały: niewielki, drobny, nieduży, skromny
+mało: niewiele, skąpo, niedużo
+nowy: świeży, nowatorski, nieznany
+stary: dawny, wiekowy, leciwy, przestarzały
+ważny: istotny, kluczowy, znaczący, zasadniczy
+fajny: świetny, przyjemny, sympatyczny, atrakcyjny
+fajnie: świetnie, przyjemnie, miło, wspaniale
+super: świetnie, znakomicie, rewelacyjnie, wybornie
+ładny: urodziwy, uroczy, estetyczny, zgrabny
+piękny: przepiękny, urokliwy, zachwycający, olśniewający
+ciekawy: interesujący, intrygujący, frapujący, zajmujący
+interesujący: ciekawy, intrygujący, zajmujący
+trudny: skomplikowany, wymagający, złożony, żmudny
+trudno: ciężko, mozolnie
+łatwy: prosty, nieskomplikowany, przystępny
+łatwo: bezproblemowo, swobodnie, gładko
+prosty: nieskomplikowany, przejrzysty, elementarny
+szybki: błyskawiczny, prędki, ekspresowy, sprawny
+szybko: błyskawicznie, prędko, sprawnie, natychmiast
+wolny: powolny, niespieszny, ślamazarny
+wolno: powoli, niespiesznie, ospale
+mocny: silny, solidny, intensywny
+mocno: silnie, intensywnie, solidnie
+silny: mocny, krzepki, potężny
+słaby: kiepski, wątły, mizerny, nikły
+słabo: kiepsko, mizernie, nędznie
+drogi: kosztowny, cenny, luksusowy
+tani: niedrogi, przystępny, ekonomiczny
+dokładny: precyzyjny, szczegółowy, skrupulatny
+dokładnie: precyzyjnie, szczegółowo, skrupulatnie
+jasny: klarowny, zrozumiały, przejrzysty
+konkretny: określony, rzeczowy
+różny: rozmaity, odmienny, zróżnicowany
+inny: odmienny, alternatywny, odrębny
+podobny: zbliżony, analogiczny, pokrewny
+podobnie: analogicznie
+główny: kluczowy, zasadniczy, nadrzędny, centralny
+cały: kompletny, pełny, całkowity
+pełny: kompletny, całkowity, zupełny
+ostatni: końcowy, finalny, miniony
+następny: kolejny, dalszy, przyszły
+kolejny: następny, dalszy
+możliwy: ewentualny, prawdopodobny, wykonalny
+potrzebny: niezbędny, konieczny, przydatny
+konieczny: niezbędny, nieodzowny, obowiązkowy
+odpowiedni: właściwy, stosowny, adekwatny
+właściwy: odpowiedni, stosowny, należyty
+popularny: znany, powszechny, chodliwy
+zwykły: przeciętny, typowy, pospolity
+normalny: typowy, zwyczajny, standardowy
+normalnie: zazwyczaj, zwyczajnie, standardowo
+dziwny: osobliwy, nietypowy, zagadkowy, zaskakujący
+śmieszny: zabawny, komiczny, humorystyczny
+smutny: przygnębiony, strapiony, posępny
+wesoły: radosny, pogodny, rozbawiony
+szczęśliwy: zadowolony, radosny
+zadowolony: rad, kontent
+zmęczony: wyczerpany, znużony, wykończony
+mądry: inteligentny, bystry, roztropny, rozsądny
+głupi: niemądry, bezmyślny, niedorzeczny
+miły: uprzejmy, życzliwy, serdeczny, sympatyczny
+spokojny: opanowany, zrównoważony, cichy
+wspólny: zbiorowy, łączny, zespołowy
+wspólnie: razem, zespołowo, kolektywnie
+razem: wspólnie, łącznie, zespołowo
+skuteczny: efektywny, sprawny, owocny
+wygodny: komfortowy, praktyczny, poręczny
+bezpieczny: pewny
+pewny: niezawodny, niewątpliwy, przekonany
+pewnie: zapewne, prawdopodobnie, niechybnie
+aktualny: bieżący, obecny, dzisiejszy
+obecny: bieżący, aktualny, teraźniejszy
+obecnie: aktualnie, dziś, współcześnie
+teraz: obecnie, aktualnie, dziś
+potem: później, następnie, wkrótce
+później: następnie, potem, niebawem
+wcześniej: uprzednio, poprzednio, dawniej
+zawsze: nieustannie, stale, niezmiennie
+często: nierzadko, regularnie, wielokrotnie
+rzadko: sporadycznie, nieczęsto, okazjonalnie
+czasami: niekiedy, sporadycznie, okazjonalnie
+czasem: niekiedy, sporadycznie, okazjonalnie
+zwykle: zazwyczaj, przeważnie, najczęściej
+nagle: raptem, znienacka, gwałtownie
+wreszcie: nareszcie, ostatecznie
+bardzo: niezwykle, ogromnie, wyjątkowo, nadzwyczaj
+naprawdę: rzeczywiście, faktycznie, istotnie, doprawdy
+prawie: niemal, nieomal, blisko
+całkowicie: zupełnie, kompletnie, absolutnie
+zupełnie: całkowicie, kompletnie, absolutnie
+trochę: nieco, odrobinę, ciut
+oczywiście: naturalnie, bezsprzecznie, ewidentnie
+generalnie: zasadniczo, ogólnie, przeważnie
+ogólnie: zasadniczo, generalnie, globalnie
+właściwie: faktycznie, zasadniczo, poprawnie
+faktycznie: rzeczywiście, istotnie, realnie
+szczególnie: zwłaszcza, wyjątkowo
+specjalnie: celowo, umyślnie, rozmyślnie
+rzecz: przedmiot, kwestia, element
+sprawa: kwestia, zagadnienie, temat
+problem: kłopot, trudność, wyzwanie, komplikacja
+błąd: pomyłka, usterka, uchybienie, potknięcie
+pomysł: koncepcja, idea, propozycja
+temat: zagadnienie, kwestia, wątek
+pytanie: zapytanie, kwestia, wątpliwość
+odpowiedź: replika, reakcja, wyjaśnienie
+praca: zajęcie, zatrudnienie, robota, wysiłek
+zadanie: polecenie, obowiązek, misja
+projekt: przedsięwzięcie, inicjatywa, zamierzenie
+plan: zamysł, harmonogram, strategia
+cel: zamierzenie, dążenie, intencja
+sposób: metoda, technika, podejście
+metoda: technika, sposób, procedura
+rozwiązanie: wyjście, recepta, odpowiedź
+wynik: rezultat, efekt, skutek
+efekt: rezultat, skutek, następstwo
+powód: przyczyna, motyw, przesłanka
+przykład: ilustracja, wzór, okaz
+część: fragment, element, odcinek
+element: składnik, komponent, cząstka
+grupa: zespół, gromada, ekipa
+zespół: drużyna, ekipa, grupa
+firma: przedsiębiorstwo, spółka, organizacja
+klient: nabywca, kontrahent, kupujący
+użytkownik: odbiorca, klient
+człowiek: osoba, jednostka, istota
+osoba: człowiek, jednostka, postać
+dziecko: maluch, pociecha, brzdąc
+kolega: kompan, znajomy, towarzysz
+przyjaciel: druh, kompan, powiernik
+szef: przełożony, kierownik, zwierzchnik
+pracownik: podwładny, etatowiec
+dom: mieszkanie, budynek, siedziba
+miejsce: lokalizacja, obszar, przestrzeń
+miasto: metropolia, miejscowość, gród
+droga: trasa, szlak, ścieżka
+samochód: auto, pojazd, wóz
+pieniądz: gotówka, fundusz
+cena: koszt, stawka, kwota
+koszt: wydatek, nakład, cena
+umowa: kontrakt, porozumienie, ugoda
+oferta: propozycja, asortyment
+informacja: wiadomość, wieść, komunikat
+wiadomość: informacja, komunikat, depesza
+wersja: wariant, odmiana, edycja
+zmiana: modyfikacja, przeobrażenie, korekta
+poprawka: korekta, modyfikacja, rewizja
+rozwój: postęp, ewolucja, wzrost
+wzrost: przyrost, zwyżka, postęp
+możliwość: opcja, szansa, sposobność
+szansa: okazja, sposobność, możliwość
+okazja: sposobność, szansa, gratka
+decyzja: postanowienie, rozstrzygnięcie, werdykt
+opinia: pogląd, zdanie, ocena
+zdanie: opinia, pogląd, przekonanie
+spotkanie: narada, zebranie, konsultacja
+rozmowa: dyskusja, konwersacja, dialog
+koniec: finał, kres, zakończenie
+początek: start, zaczątek, inauguracja
+czas: pora, okres, moment
+chwila: moment, sekunda, mgnienie
+moment: chwila, sekunda, mgnienie
+okres: czas, etap, epoka
+dokument: pismo, akt, formularz
+tekst: treść, wpis, utwór
+strona: witryna, stronica, karta
+lista: wykaz, spis, zestawienie
+funkcja: opcja, rola, zastosowanie
+narzędzie: przyrząd, instrument, środek
+system: układ, struktura, mechanizm
+jakość: klasa, poziom, standard
+poziom: szczebel, stopień, pułap
+rodzaj: typ, gatunek, odmiana
+typ: rodzaj, gatunek, kategoria
+liczba: ilość, cyfra, suma
+ilość: liczba, zasób, porcja
+różnica: rozbieżność, odmienność, kontrast
+wpływ: oddziaływanie, znaczenie
+znaczenie: sens, wymowa, ranga
+sytuacja: położenie, okoliczność, stan
+historia: dzieje, opowieść, przeszłość
+wiedza: znajomość, erudycja, orientacja
+doświadczenie: praktyka, obycie, wprawa
+umiejętność: zdolność, biegłość, kompetencja
+pomoc: wsparcie, asysta, ratunek
+radość: uciecha, euforia, wesołość
+strach: lęk, obawa, przerażenie
+siła: moc, energia, potęga
+zasada: reguła, norma, prawidło

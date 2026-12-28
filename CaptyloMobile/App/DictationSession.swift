@@ -23,6 +23,8 @@ final class DictationSession {
 
     @ObservationIgnored private let model: SpeechModel
     @ObservationIgnored private let store: SharedStore
+    /// Called with the text of every finished take ("Bogactwo słów").
+    @ObservationIgnored private let onTake: @MainActor (String) -> Void
     @ObservationIgnored private let recorder = AudioRecorder()
     @ObservationIgnored private var notifier: DarwinNotifier?
     @ObservationIgnored private var heartbeatTask: Task<Void, Never>?
@@ -32,9 +34,10 @@ final class DictationSession {
     @ObservationIgnored private var lastActivity = Date()
     @ObservationIgnored private var takeID: Int
 
-    init(model: SpeechModel, store: SharedStore) {
+    init(model: SpeechModel, store: SharedStore, onTake: @escaping @MainActor (String) -> Void = { _ in }) {
         self.model = model
         self.store = store
+        self.onTake = onTake
         takeID = store.readState().takeID
         // A session from a previous launch is gone.
         store.heartbeat = nil
@@ -214,6 +217,7 @@ final class DictationSession {
             status = .ready
             lastError = nil
             publish(KeyboardState(phase: .done, takeID: takeID, text: text, finishedAt: .now))
+            onTake(text)
         } catch {
             guard !Task.isCancelled, status == .transcribing else { return }
             Log.transcription.error("Keyboard take failed: \(error.localizedDescription, privacy: .public)")

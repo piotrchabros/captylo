@@ -22,8 +22,8 @@ struct UIMainRouterTests {
     }
 
     @Test func sidebarOrderMatchesTheBrief() {
-        #expect(MainSection.allCases == [.pulpit, .spotkania, .notatki, .historia, .plik, .slownik, .modele, .ustawienia])
-        #expect(MainSection.allCases.map(\.title) == ["Pulpit", "Spotkania", "Notatki", "Historia", "Transkrypcja pliku", "Słownik", "Modele", "Ustawienia"])
+        #expect(MainSection.allCases == [.pulpit, .spotkania, .notatki, .historia, .plik, .slownik, .bogactwo, .modele, .ustawienia])
+        #expect(MainSection.allCases.map(\.title) == ["Pulpit", "Spotkania", "Notatki", "Historia", "Transkrypcja pliku", "Słownik", "Bogactwo słów", "Modele", "Ustawienia"])
         #expect(MainSection.notatki.symbol == "note.text")
         #expect(MainSection.spotkania.symbol == "person.2.wave.2")
         for section in MainSection.allCases {

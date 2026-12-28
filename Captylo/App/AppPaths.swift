@@ -30,6 +30,9 @@ enum AppPaths {
     /// Self-learning memory (candidates, learned terms, style), next to the dictionary.
     static var learningJSON: URL { dataDirectory.appending(path: "learning.json") }
 
+    /// "Bogactwo słów": the words being learned and the ones never to suggest.
+    static var vocabularyJSON: URL { dataDirectory.appending(path: "vocabulary.json") }
+
     static var recordings: URL { dataDirectory.appending(path: "Recordings", directoryHint: .isDirectory) }
 
     static func recordingURL(for id: UUID) -> URL {

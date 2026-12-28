@@ -1,6 +1,96 @@
 {
   "sourceLanguage": "pl",
   "strings": {
+    "Bogactwo słów": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Word variety" } }
+      }
+    },
+    "Najczęściej: „%@” (%lld×)": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Most used: “%@” (%lld×)" } }
+      }
+    },
+    "%@ pkt proc.": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "%@ pp" } }
+      }
+    },
+    "Najczęstsze słowa": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Most used words" } }
+      }
+    },
+    "Wariacja": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Variation" } }
+      }
+    },
+    "Spróbuj zamiast": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Try instead" } }
+      }
+    },
+    "Uczysz się": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "You are learning" } }
+      }
+    },
+    "Opanowane": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Learned" } }
+      }
+    },
+    "zamiast „%@”": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "instead of “%@”" } }
+      }
+    },
+    "Nie proponuj": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Do not suggest" } }
+      }
+    },
+    "wobec poprzednich %lld dni": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "vs the previous %lld days" } }
+      }
+    },
+    "Podyktuj co najmniej 50 słów jednego dnia, a pojawi się tu wykres.": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Dictate at least 50 words in one day and a chart will appear here." } }
+      }
+    },
+    "Ile z każdych 50 kolejnych słów jest różnych. Odmiany jednego słowa liczą się jako to samo słowo. 100% znaczy, że nic się nie powtarza: to kierunek, nie wynik do osiągnięcia.": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "How many of every 50 words in a row are different. Forms of one word count as the same word. 100% means nothing repeats: a direction, not a score to reach." } }
+      }
+    },
+    "Użyj słowa 3 razy w dyktowaniu, a będzie opanowane.": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Use a word 3 times while dictating and it counts as learned." } }
+      }
+    },
+    "Słowa, których jeszcze nie używasz. Kliknij jedno, żeby się go uczyć. Nie każde pasuje do każdego zdania.": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Words you do not use yet. Click one to learn it. Not every word fits every sentence." } }
+      }
+    },
+    "Liczę słowa…": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Counting words…" } }
+      }
+    },
+    "Nie udało się policzyć słów.": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The words could not be counted." } }
+      }
+    },
+    "Bogactwo słów liczy się z historii, a jej zapisywanie jest wyłączone. Włącz „Zapisuj historię” w Ustawieniach.": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Word variety is counted from your history, and saving it is off. Turn on “Save history” in Settings." } }
+      }
+    },
     "Ten skrót ma już notatka „%@”.": {
       "localizations": {
         "en": { "stringUnit": { "state": "translated", "value": "The note “%@” already has this shortcut." } }

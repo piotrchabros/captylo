@@ -5,7 +5,7 @@ import SwiftUI
 /// column with a hairline on its right, the "captylo" wordmark on top, the seven sections as white
 /// icon + label rows with a brighter glass pill under the selection that slides between them,
 /// the Free plan support card, version and captylo.com at the bottom.
-/// Keyboard: Cmd+1...7 jump to a section; with the sidebar focused, the arrow keys move.
+/// Keyboard: Cmd+1...9 jump to a section; with the sidebar focused, the arrow keys move.
 @MainActor
 struct MainSidebar: View {
     @Binding var selection: MainSection

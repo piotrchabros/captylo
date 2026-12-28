@@ -53,6 +53,8 @@ final class AppState {
 
     // Text and data
     @ObservationIgnored let dictionary: DictionaryStore
+    /// "Bogactwo słów": words being learned and hidden suggestions.
+    @ObservationIgnored let vocabulary: VocabularyStore
     /// Self-learning memory and rules (Słownik "Nauczone", Ustawienia "Ucz się z moich poprawek").
     @ObservationIgnored let learning: SelfLearning
     /// "Popraw" on selected text (⌃⌥⌘P and the Services menu).
@@ -268,6 +270,10 @@ final class AppState {
 
         // Text and data
         dictionary = DictionaryStore(fileURL: overrides.dictionaryURL ?? AppPaths.dictionaryJSON, paragraphs: settings.paragraphs)
+        vocabulary = VocabularyStore(
+            fileURL: overrides.dictionaryURL.map { $0.deletingLastPathComponent().appending(path: "vocabulary.json") }
+                ?? AppPaths.vocabularyJSON
+        )
         let (container, isFallback) = overrides.modelContainer.map { ($0, false) } ?? Store.makeContainer()
         modelContainer = container
         storeIsFallback = isFallback

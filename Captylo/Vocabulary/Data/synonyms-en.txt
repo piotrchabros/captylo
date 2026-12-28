@@ -1,0 +1,194 @@
+good: solid, valuable, excellent, worthwhile
+well: smoothly, properly, successfully
+bad: poor, awful, harmful, inferior
+big: large, substantial, considerable, sizeable
+great: excellent, superb, outstanding, remarkable
+small: little, tiny, modest, compact
+new: fresh, recent, novel, modern
+old: ancient, former, outdated, aged
+important: crucial, essential, significant, vital
+nice: pleasant, delightful, lovely, charming
+beautiful: gorgeous, stunning, elegant, graceful
+interesting: fascinating, intriguing, engaging, compelling
+hard: difficult, demanding, tough, challenging
+difficult: challenging, demanding, tricky
+easy: simple, effortless, straightforward
+easily: effortlessly, readily, smoothly
+simple: plain, straightforward, basic
+fast: quick, rapid, swift, speedy
+quick: rapid, swift, prompt, brisk
+quickly: rapidly, swiftly, promptly
+slow: gradual, sluggish, unhurried
+slowly: gradually, steadily, leisurely
+strong: powerful, robust, sturdy
+weak: feeble, fragile, frail
+happy: glad, delighted, cheerful, pleased
+sad: gloomy, sorrowful, downcast
+angry: furious, irate, annoyed
+tired: exhausted, weary, drained
+funny: amusing, hilarious, comical
+strange: odd, peculiar, unusual
+smart: clever, bright, astute
+clear: obvious, evident, transparent
+different: distinct, diverse, dissimilar
+similar: comparable, alike, analogous
+main: primary, principal, chief
+whole: entire, complete, full
+wrong: incorrect, mistaken, inaccurate
+possible: likely, viable, potential
+useful: helpful, handy, practical
+necessary: required, essential, indispensable
+common: widespread, frequent, usual
+special: exceptional, unique, distinctive
+expensive: costly, pricey, dear
+cheap: inexpensive, affordable, economical
+safe: secure, protected, harmless
+sure: certain, confident, convinced
+ready: prepared, set, available
+current: present, ongoing, contemporary
+amazing: astonishing, astounding, incredible, extraordinary
+cool: neat, impressive, stylish
+awesome: impressive, magnificent, superb
+very: extremely, remarkably, highly, exceptionally
+really: truly, genuinely, indeed
+actually: truly, indeed, factually
+basically: essentially, fundamentally, primarily
+probably: likely, presumably, doubtless
+maybe: perhaps, possibly, conceivably
+always: constantly, invariably, consistently
+often: frequently, regularly, repeatedly
+sometimes: occasionally, periodically
+usually: typically, generally, normally
+now: currently, presently, today
+later: afterwards, subsequently, eventually
+finally: ultimately, eventually, lastly
+almost: nearly, virtually, practically
+completely: entirely, totally, fully, thoroughly
+exactly: precisely, accurately, literally
+definitely: certainly, undoubtedly, absolutely
+especially: particularly, notably, chiefly
+make: create, produce, build, craft
+get: obtain, receive, acquire, gain
+give: provide, offer, grant, supply
+take: grab, seize, accept
+go: travel, proceed, head
+come: arrive, approach, appear
+say: state, mention, remark, declare
+tell: inform, notify, explain
+speak: talk, converse, communicate
+talk: chat, converse, discuss
+think: believe, consider, reckon, suppose
+know: understand, recognize, realize
+see: notice, observe, spot, perceive
+look: glance, gaze, peer
+want: desire, wish, crave
+need: require, demand, lack
+love: adore, cherish, treasure
+hate: despise, loathe, detest
+use: utilize, employ, apply
+work: function, operate, labor
+try: attempt, strive, endeavor
+help: assist, support, aid
+show: display, demonstrate, reveal, present
+start: begin, launch, initiate, commence
+begin: start, commence, launch
+stop: cease, halt, quit
+end: finish, conclude, terminate
+finish: complete, conclude, finalize
+change: alter, modify, adjust, transform
+add: include, append, attach
+remove: delete, eliminate, discard
+check: verify, inspect, examine
+fix: repair, mend, resolve, correct
+break: shatter, fracture, damage
+improve: enhance, refine, upgrade
+send: dispatch, transmit, forward
+write: compose, draft, pen
+read: study, peruse, scan
+ask: inquire, request, question
+answer: reply, respond, retort
+call: phone, ring, summon
+meet: encounter, gather, greet
+wait: linger, pause, await
+buy: purchase, acquire, obtain
+sell: trade, market, vend
+pay: settle, reimburse, compensate
+find: discover, locate, uncover
+keep: retain, preserve, maintain
+leave: depart, exit, abandon
+move: shift, relocate, transfer
+put: place, set, position
+run: sprint, operate, manage
+walk: stroll, wander, march
+build: construct, assemble, erect
+create: produce, design, generate
+plan: intend, schedule, arrange
+choose: select, pick, opt
+decide: determine, resolve, conclude
+understand: grasp, comprehend, realize
+learn: study, master, discover
+explain: clarify, describe, illustrate
+describe: depict, portray, outline
+suggest: propose, recommend, advise
+allow: permit, enable, authorize
+let: permit, enable, allow
+increase: boost, raise, expand
+reduce: decrease, lower, cut, diminish
+grow: expand, increase, flourish
+happen: occur, arise, transpire
+seem: appear, look
+feel: sense, experience, perceive
+hope: wish, expect, aspire
+believe: trust, think, maintain
+remember: recall, recollect, reminisce
+forget: overlook, neglect, omit
+open: unlock, unseal, launch
+close: shut, seal, conclude
+hold: grip, grasp, clutch
+bring: deliver, carry, fetch
+win: triumph, prevail, succeed
+lose: misplace, forfeit
+thing: object, item, matter
+stuff: material, belongings, gear
+problem: issue, difficulty, obstacle, challenge
+issue: matter, concern, problem
+idea: concept, notion, proposal
+question: query, inquiry, doubt
+job: task, occupation, position
+task: assignment, duty, chore
+project: venture, undertaking, initiative
+goal: objective, aim, target
+way: method, manner, approach
+result: outcome, consequence, effect
+reason: cause, motive, rationale
+example: instance, illustration, sample
+part: piece, portion, section
+group: team, cluster, crew
+team: crew, squad, group
+company: firm, business, enterprise
+customer: client, buyer, shopper
+person: individual, human, somebody
+people: folks, public, crowd
+friend: companion, pal, ally
+boss: manager, supervisor, chief
+place: location, spot, site
+house: home, residence, dwelling
+car: vehicle, automobile, auto
+money: cash, funds, currency
+price: cost, rate, fee
+mistake: error, slip, blunder
+error: mistake, fault, flaw
+meeting: conference, gathering, session
+conversation: discussion, dialogue, chat
+message: note, notice, memo
+information: data, detail, fact
+opinion: view, belief, stance
+choice: option, selection, alternative
+chance: opportunity, possibility, prospect
+moment: instant, minute
+type: kind, category, class
+list: catalog, inventory, register
+tool: instrument, device, utility
+feature: attribute, trait, characteristic
+version: edition, variant, release
+lot: plenty, abundance, heap

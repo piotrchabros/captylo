@@ -150,7 +150,8 @@ targets:
 
   # iOS: the Captylo app that records and transcribes on the phone for the Captylo keyboard
   # (CaptyloMobile/, see the "iOS keyboard" section of docs/architecture.md). Of the Mac code it
-  # compiles only Log.swift, the shared text rules and the dictionary (the paths below).
+  # compiles only Log.swift, AppLocale.swift, the shared text rules, the dictionary and "Bogactwo słów"
+  # (the paths below).
   CaptyloMobile:
     type: application
     platform: iOS
@@ -158,6 +159,8 @@ targets:
       - path: CaptyloMobile/App
       - path: CaptyloMobile/Shared
       - path: CaptyloMobile/Resources
+      - path: Captylo/Vocabulary
+      - path: Captylo/App/AppLocale.swift
       - path: Captylo/App/Log.swift
       - path: Captylo/Text/SpokenEdits.swift
       - path: Captylo/Text/TextInsertion.swift

@@ -1,6 +1,270 @@
 {
   "sourceLanguage": "pl",
   "strings": {
+    "Najczęściej: „%@” (%lld×)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Most used: “%@” (%lld×)"
+          }
+        }
+      }
+    },
+    "%@ pkt proc.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ pp"
+          }
+        }
+      }
+    },
+    "Najczęstsze słowa": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Most used words"
+          }
+        }
+      }
+    },
+    "Wariacja": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Variation"
+          }
+        }
+      }
+    },
+    "Spróbuj zamiast": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try instead"
+          }
+        }
+      }
+    },
+    "Uczysz się": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You are learning"
+          }
+        }
+      }
+    },
+    "Opanowane": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Learned"
+          }
+        }
+      }
+    },
+    "zamiast „%@”": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "instead of “%@”"
+          }
+        }
+      }
+    },
+    "Nie proponuj": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Do not suggest"
+          }
+        }
+      }
+    },
+    "wobec poprzednich %lld dni": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "vs the previous %lld days"
+          }
+        }
+      }
+    },
+    "Podyktuj co najmniej 50 słów jednego dnia, a pojawi się tu wykres.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dictate at least 50 words in one day and a chart will appear here."
+          }
+        }
+      }
+    },
+    "Ile z każdych 50 kolejnych słów jest różnych. Odmiany jednego słowa liczą się jako to samo słowo. 100% znaczy, że nic się nie powtarza: to kierunek, nie wynik do osiągnięcia.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How many of every 50 words in a row are different. Forms of one word count as the same word. 100% means nothing repeats: a direction, not a score to reach."
+          }
+        }
+      }
+    },
+    "Użyj słowa 3 razy w dyktowaniu, a będzie opanowane.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use a word 3 times while dictating and it counts as learned."
+          }
+        }
+      }
+    },
+    "Bogactwo słów": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Word variety"
+          }
+        }
+      }
+    },
+    "Dzień": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Day"
+          }
+        }
+      }
+    },
+    "Zakres": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Range"
+          }
+        }
+      }
+    },
+    "Słowa, których jeszcze nie używasz. Stuknij jedno, żeby się go uczyć. Nie każde pasuje do każdego zdania.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Words you do not use yet. Tap one to learn it. Not every word fits every sentence."
+          }
+        }
+      }
+    },
+    "Wariacja i nowe słowa": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Variation and new words"
+          }
+        }
+      }
+    },
+    "Zobacz, jak bogato mówisz z dnia na dzień i czym zastąpić słowa, które powtarzasz.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See how varied your words are from day to day and what could replace the ones you repeat."
+          }
+        }
+      }
+    },
+    "%lld dni": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld days"
+          }
+        }
+      }
+    },
+    "Licz słowa z dyktowania": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Count dictated words"
+          }
+        }
+      }
+    },
+    "Usuń zebrane dane": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete collected data"
+          }
+        }
+      }
+    },
+    "Usunąć policzone słowa ze wszystkich dni?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete the counted words of every day?"
+          }
+        }
+      }
+    },
+    "Captylo liczy tylko słowa podyktowane, nie wpisane. Zapisuje na tym iPhonie, ile razy padło każde słowo, a z ostatniego dnia także 50 końcowych słów.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Captylo counts only dictated words, not typed ones. It saves on this iPhone how many times each word was used, and the last 50 words of the latest day."
+          }
+        }
+      }
+    },
     "1. Ustawienia > Ogólne > Klawiatura > Klawiatury > Dodaj nową klawiaturę > Captylo.": {
       "extractionState": "manual",
       "localizations": {

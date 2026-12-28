@@ -8,6 +8,7 @@ enum MainSection: String, CaseIterable, Identifiable, Sendable {
     case historia
     case plik
     case slownik
+    case bogactwo
     case modele
     case ustawienia
 
@@ -21,6 +22,7 @@ enum MainSection: String, CaseIterable, Identifiable, Sendable {
         case .historia: return String(localized: "Historia")
         case .plik: return String(localized: "Transkrypcja pliku")
         case .slownik: return String(localized: "Słownik")
+        case .bogactwo: return String(localized: "Bogactwo słów")
         case .modele: return String(localized: "Modele")
         case .ustawienia: return String(localized: "Ustawienia")
         }
@@ -34,6 +36,7 @@ enum MainSection: String, CaseIterable, Identifiable, Sendable {
         case .historia: return "clock.arrow.circlepath"
         case .plik: return "doc.badge.plus"
         case .slownik: return "character.book.closed"
+        case .bogactwo: return "chart.line.uptrend.xyaxis"
         case .modele: return "cpu"
         case .ustawienia: return "gearshape"
         }

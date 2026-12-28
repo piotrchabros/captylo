@@ -15,6 +15,7 @@ Captylo is a minimalist, open source dictation app for macOS. Hold a hotkey, spe
 - Learns from your corrections: fix a word once and Captylo remembers it, on your Mac.
 - Dictionary: vocabulary hints and replacement rules for names and terms.
 - History with audio playback, search and CSV export; dashboard with words, sessions and time saved.
+- Word variety: how varied your dictated words are from day to day, and words to try instead of the ones you repeat (Polish and English, counted on the device).
 - File transcription: drop an audio or video file (including WhatsApp/Telegram voice notes, with or without a name extension) or use "Otwórz za pomocą" in Finder.
 - Meeting notes: records the call (mic + system audio, no bot) and transcribes it live on your Mac (⌃⌥⌘M starts and ends it); it notices when a call app starts or ends and asks whether to record; in Pro: a more accurate cloud transcript, AI fixes of misheard words (the original can be restored), speaker labels and AI notes.
 - Meeting search: find anything said in any meeting, whatever the Polish word form ("oferta" also finds "ofertę"), with the matching lines under each meeting; a click jumps to that moment in the transcript.
