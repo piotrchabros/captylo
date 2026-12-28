@@ -130,7 +130,7 @@ struct WordSyncPanel: View {
             .fixedSize(horizontal: false, vertical: true)
     }
 
-    private static func qrCode(_ text: String) -> NSImage? {
+    static func qrCode(_ text: String) -> NSImage? {
         let filter = CIFilter.qrCodeGenerator()
         filter.message = Data(text.utf8)
         guard let output = filter.outputImage else { return nil }

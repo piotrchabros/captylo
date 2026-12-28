@@ -1,3 +1,5 @@
+import AppKit
+import CoreImage
 import Foundation
 import Testing
 @testable import Captylo
@@ -160,6 +162,121 @@ struct WordSyncTests {
         for text in ["captylo://keyboard/start", "captylo://sync?server=https://sync.example.com&code=a&key=YQ==", ""] {
             #expect(throws: SyncError.badCode) { try SyncLink(text: text) }
         }
+    }
+
+    @MainActor
+    @Test func theQRCodeHoldsTheLink() throws {
+        let link = try SyncLink(address: "sync.example.com/slowa", accessCode: "a+b/c=&d")
+        let drawn = try #require(WordSyncPanel.qrCode(link.text))
+        let size = NSSize(width: 380, height: 380)
+        let image = NSImage(size: size, flipped: false) { rect in
+            NSColor.white.setFill()
+            rect.fill()
+            NSGraphicsContext.current?.imageInterpolation = .none
+            drawn.draw(in: rect.insetBy(dx: 16, dy: 16))
+            return true
+        }
+        let picture = try #require(image.cgImage(forProposedRect: nil, context: nil, hints: nil))
+        let detector = try #require(CIDetector(ofType: CIDetectorTypeQRCode, context: nil, options: [CIDetectorAccuracy: CIDetectorAccuracyHigh]))
+        let codes = detector.features(in: CIImage(cgImage: picture)).compactMap { ($0 as? CIQRCodeFeature)?.messageString }
+        #expect(codes == [link.text])
+    }
+
+    // MARK: WordSync
+
+    /// What a test decides about the Keychain, the network and the words said here.
+    private actor World {
+        var saved: String?
+        var records: [SyncRecord] = []
+        var loads = 0
+        var sends = 0
+        var holdsLoads = false
+        var holdsSends = false
+
+        func save(_ text: String) { saved = text }
+        func say(_ text: String) { records.append(SyncRecord(kind: .dictation, id: UUID().uuidString, date: .now, text: text)) }
+        func hold(loads: Bool = false, sends: Bool = false) { (holdsLoads, holdsSends) = (loads, sends) }
+
+        func load() async -> String? {
+            loads += 1
+            let link = saved
+            while holdsLoads { try? await Task.sleep(for: .milliseconds(5)) }
+            return link
+        }
+
+        func remove() async {
+            saved = nil
+            // The Keychain answers a waiting read while the item goes away.
+            holdsLoads = false
+            try? await Task.sleep(for: .milliseconds(100))
+        }
+
+        func passSend() async throws {
+            sends += 1
+            while holdsSends { try await Task.sleep(for: .milliseconds(5)) }
+        }
+    }
+
+    @MainActor
+    private static func wordSync(_ world: World, _ server: Server, fileURL: URL) -> WordSync {
+        WordSync(
+            fileURL: fileURL,
+            secrets: WordSync.Secrets(load: { await world.load() }, save: { await world.save($0) }, remove: { await world.remove() }),
+            send: { request in
+                try await world.passSend()
+                return try await server.answer(request)
+            },
+            local: { SyncLocal(records: await world.records) },
+            apply: { _ in }
+        )
+    }
+
+    private static func wait(for condition: () async -> Bool) async throws {
+        for _ in 0..<400 {
+            if await condition() { return }
+            try await Task.sleep(for: .milliseconds(5))
+        }
+        Issue.record("Timed out")
+    }
+
+    @MainActor
+    @Test(arguments: [true, false])
+    func disconnectingDuringASyncLeavesNothing(whileReadingTheKeychain: Bool) async throws {
+        let (world, server) = (World(), Server())
+        let fileURL = FileManager.default.temporaryDirectory.appending(path: "sync-\(UUID().uuidString)/sync.json")
+        let sync = Self.wordSync(world, server, fileURL: fileURL)
+        await sync.connect(try Self.link())
+        #expect(sync.isConnected)
+        await world.say("jeden")
+        let (loads, sends) = (await world.loads, await world.sends)
+        await world.hold(loads: whileReadingTheKeychain, sends: !whileReadingTheKeychain)
+        let running = Task { await sync.sync() }
+        try await Self.wait { whileReadingTheKeychain ? await world.loads > loads : await world.sends > sends }
+        await sync.disconnect()
+        await world.hold()
+        await running.value
+        #expect(!sync.isConnected && !sync.isSyncing && sync.error == nil)
+        #expect(SyncEngine.load(fileURL) == nil)
+        #expect(await server.items.isEmpty)
+    }
+
+    @MainActor
+    @Test func whatIsSaidDuringASyncGoesOutRightAfterIt() async throws {
+        let (world, server) = (World(), Server())
+        let fileURL = FileManager.default.temporaryDirectory.appending(path: "sync-\(UUID().uuidString)/sync.json")
+        let sync = Self.wordSync(world, server, fileURL: fileURL)
+        await sync.connect(try Self.link())
+        await world.say("jeden")
+        let sends = await world.sends
+        await world.hold(sends: true)
+        let running = Task { await sync.sync() }
+        try await Self.wait { await world.sends > sends }
+        await world.say("dwa")
+        await sync.sync()
+        await world.hold()
+        await running.value
+        #expect(await server.items.count == 2)
+        #expect(sync.error == nil)
     }
 
     @Test func daysCountedApartAddUp() {

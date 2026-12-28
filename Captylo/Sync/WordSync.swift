@@ -28,17 +28,20 @@ final class WordSync {
     @ObservationIgnored private let engine: SyncEngine
     @ObservationIgnored private let secrets: Secrets
     @ObservationIgnored private let isOffline: Bool
+    @ObservationIgnored private let send: SyncClient.Send
     @ObservationIgnored private let isPaused: @MainActor () -> Bool
     @ObservationIgnored private let local: @Sendable () async throws -> SyncLocal
     @ObservationIgnored private let apply: @Sendable ([SyncRecord]) async throws -> Void
     @ObservationIgnored private var loop: Task<Void, Never>?
     @ObservationIgnored private var running: Task<Void, any Error>?
     @ObservationIgnored private var runsAgain = false
+    @ObservationIgnored private var isDisconnecting = false
 
     init(
         fileURL: URL,
         secrets: Secrets,
         isOffline: Bool = false,
+        send: @escaping SyncClient.Send = SyncClient.overNetwork,
         isPaused: @escaping @MainActor () -> Bool = { false },
         local: @escaping @Sendable () async throws -> SyncLocal,
         apply: @escaping @Sendable ([SyncRecord]) async throws -> Void
@@ -46,6 +49,7 @@ final class WordSync {
         engine = SyncEngine(fileURL: fileURL)
         self.secrets = secrets
         self.isOffline = isOffline
+        self.send = send
         self.isPaused = isPaused
         self.local = local
         self.apply = apply
@@ -79,7 +83,7 @@ final class WordSync {
 
     /// Connected once the first run went through; a failed one leaves nothing behind.
     func connect(_ link: SyncLink) async {
-        guard !isOffline, !isConnected, !isSyncing else { return }
+        guard !isOffline, !isConnected, !isSyncing, !isDisconnecting else { return }
         isSyncing = true
         defer { isSyncing = false }
         error = nil
@@ -96,11 +100,14 @@ final class WordSync {
 
     /// Stops here; the server and the other devices keep what they have.
     func disconnect() async {
+        isDisconnecting = true
+        defer { isDisconnecting = false }
+        // First: a sync that waits for the Keychain must not start a run after the clean-up.
+        server = nil
         running?.cancel()
         _ = await running?.result
         await engine.forget()
         await secrets.remove()
-        server = nil
         syncedAt = nil
         error = nil
     }
@@ -132,12 +139,12 @@ final class WordSync {
     }
 
     private func run(_ link: SyncLink) async throws {
-        let (engine, local, apply) = (engine, local, apply)
+        let (engine, send, local, apply) = (engine, send, local, apply)
         let applied: @Sendable ([SyncRecord]) async throws -> Void = { [weak self] records in
             try await apply(records)
             await self?.landed()
         }
-        let task = Task { try await engine.run(client: SyncClient(link: link), local: local, apply: applied) }
+        let task = Task { try await engine.run(client: SyncClient(link: link, send: send), local: local, apply: applied) }
         running = task
         isSyncing = true
         defer {

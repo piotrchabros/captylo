@@ -27,7 +27,9 @@ struct SyncClient: Sendable {
     }()
 
     let link: SyncLink
-    var send: Send = { try await SyncClient.session.data(for: $0) }
+    var send: Send = overNetwork
+
+    static let overNetwork: Send = { try await session.data(for: $0) }
 
     func changes(after seq: Int) async throws -> Page {
         try await call(query: [URLQueryItem(name: "after", value: String(seq))], body: nil)

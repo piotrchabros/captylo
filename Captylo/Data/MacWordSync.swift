@@ -4,7 +4,7 @@ import Foundation
 /// being learned.
 @MainActor
 enum MacWordSync {
-    static let keychainAccount = "word-sync"
+    nonisolated static let keychainAccount = "word-sync"
 
     static func make(
         fileURL: URL,
